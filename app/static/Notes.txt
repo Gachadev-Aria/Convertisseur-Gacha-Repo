@@ -1,0 +1,115 @@
+front hair 259, 260 et 321 n'existent pas.
+
+front hair 93, 154, 224, 125, 253 n'ont pas de couleur d'accessoire.
+
+rear hair 70, 72, 73, 114, 117, 127, 190, 191, 208, 212, 218, 227 et 228 n'existent pas.
+
+back hair 51 n'existe pas.
+
+ponytail 6, 35, 42, 68 et 83 sont légèrement différents.
+
+ponytail 67 n'existe pas.
+
+Highlight hair 1 est parfois plus épais et est légèrement différent.
+
+Highlight hair 1 pour front hair 265, 267, 270, 273, 274, 276, 280, 281, 282, 283, 284, 285, 286, 289, 290, 293, 294, 295, 299 n'existe pas.
+
+Highlight hair 2 n'existe pas sauf pour front hair où highight hair est fixe.
+
+Pour front hair 299, highlight n existe pas.
+
+Highlight 3 pour front hair 265, 267, 270, 273, 274, 276, 280, 281, 282, 283,
+
+284, 285, 286, 289, 290, 293, 294, 295, 313, 317, 322, 328 n'existe pas.
+
+Highlight 3 pour front hair 3, 62, 158, 176, 204, 318, 319, 326, 338 est légèrement différent.
+
+Highlight 4 pour front hair 4, 9, 18, 26, 28, 32, 41, 56, 77, 78, 83, 96, 98,
+
+108, 120, 124, 137, 146, 152, 158, 164, 166, 185, 186, 187, 192, 196, 205, 207,
+
+210, 210, 222, 223, 237, 240, 241, 243, 245, 246, 247, 248, 249, 250, 251, 254,
+
+265, 267, 270, 273, 274, 276, 280, 281, 282, 283, 284, 285, 286, 289, 290, 293,
+
+294, 295, 300, 301, 302, 303, 304, 305, 306, 307, 308, 310, 311, 312, 313, 314,
+
+315, 316, 317, 318, 319, 320, 322, 324, 325, 326, 330, 335, 336, 299 n'existe pas.
+
+Highlight 4 pour front hair 75, 155, 157, 202, 203, 208, 221, 230, 236, 239,
+
+242, 255, 261, 272, 331, 333, 337 est légèrement différent.
+
+Highlight 5 pour front hair 224, 237, 240, 265, 267, 270, 273, 274, 276, 280,
+
+281, 282, 283, 284, 285, 286, 289, 293, 294, 295, 299, 326, 330, 334, 335, 336,
+
+337 n'existe pas.
+
+Highlight 5 pour front hair 10, 24, 43, 53, 62, 93, 107, 123, 125, 129, 138,
+
+147, 148, 162, 167, 174, 179, 180, 185, 197, 204, 208, 210, 229, 245, 246, 249,
+
+262, 302, 312, 315, 318, 322, 325, 327, 331 est légèrement différent.
+
+Pour eyes GC 9, 75, 76, 80, 84, 86, 87, 88, 126, 111, l'iris est légèrement différent.
+
+Eyes 66, 69, 70, 97, 100, 111, 119, 124 sont légèrement différents.
+
+Eyes 16, 28, 29, 30, 47, 60, 95, 98, 102, 106 n'existent pas.
+
+Pupil 42 n a pas de outline.
+
+Pupils ont une échelle par défaut
+
+Mouth 85, 116 sont légèrement différents.
+
+Mouth 217, 218, 219, de 222 à 240 n'existent pas
+
+Hat 28, 54, 63, 70, 71, 72, 73, 75, 81, 84, 85, 86, 88, 91, 95, 104, 111, 112, 120 sont légèrement différents.
+
+Hat de 55 à 58, 60, 61, 64, de 113 à 114, 119, 126, 127 n'existent pas.
+
+Accessory 36, 101, 81, 90, 97, 98, 105, 115 sont légèrement différents.
+
+Accessory 162, 190, 193, 211, 214, 216, 217, 225, 226, 227, 228, 233 n'existe pas.
+
+Glasses 24 sont légèrement différentes.
+
+Glasses 53 n'existe pas.
+
+Face accessory 36, 39, 99, 103, 127, 135, 137 sont légèrement différents.
+
+Si eyes 13 et 23, alors pas de blush ni shadow face.
+
+Scarf 3, 24, 34, 35, 58, 59 sont différents.
+
+Scarf 29 n existe pas.
+
+Shirt 35, 55, 61 sont différents.
+
+Shirt 62 n'existe pas.
+
+Sleeve 32, 34, 36, 37, 54, 56, 76 sont différents.
+
+Gloves de 7 à 10, 11, 13 à 15 n'existent pas.
+
+Pants 14 et 29 sont légèrement différents.
+
+Socks 78, 79, 80, 123 sont légèrement différents.
+
+Shoes 38 et 41 sont légèrement différents.
+
+Belt/skirt 63 est différent.
+
+Props 121, 205 sont légèrement différents.
+
+Props 288 n existe pas.
+
+Tail 66, 99, 101 sont légèrement différents.
+
+Tail 72, 73, 77 et 86 n existent pas.
+
+Pas d'effect.
+
+Pas de bouclier.
