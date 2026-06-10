@@ -108,12 +108,21 @@
 		}
 
 		.navbar {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 10px 20px;
-        }
-
+		    display: flex;
+		    justify-content: space-between;
+		    align-items: center;
+		    padding: 10px 20px;
+		    flex-wrap: wrap; /* Permet au contenu de s'enrouler */
+		}
+		
+		#titre {
+		    font-size: 24px;
+		    margin: 0;
+		    white-space: normal; /* Permet au texte de s'enrouler */
+		    text-align: center; /* Centre le texte */
+		    width: 100%; /* Prend toute la largeur disponible */
+		}
+		
 		.title {
             text-align: center;
             flex-grow: 1;
@@ -216,6 +225,24 @@
             border-radius: 4px;
             border: 1px solid #ccc;
         }
+		/* Style pour mobile */
+		@media (max-width: 768px) {
+		    .navbar {
+		        flex-direction: column;
+		        padding: 10px;
+		        text-align: center;
+		    }
+		
+		    #titre {
+		        font-size: 18px; /* Taille adaptée pour mobile */
+		    }
+		
+		    #langue-select {
+		        width: 100%;
+		        margin-top: 10px;
+		        font-size: 16px;
+		    }
+		}
 			  
     </style>
   </head>
