@@ -676,7 +676,7 @@ def custom_pose(a: str, questions: dict, data_gc: dict, lg: str) -> str:
     """
     
     try:
-        with open("GC_poses.txt", "r", encoding="utf-8-sig") as fichier:
+        with open("app/services/GC_poses.txt", "r", encoding="utf-8-sig") as fichier:
             contenu = fichier.read()
 
         poses_base = ast.literal_eval(contenu)
