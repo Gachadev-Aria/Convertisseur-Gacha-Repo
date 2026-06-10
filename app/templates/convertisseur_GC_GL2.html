@@ -402,9 +402,9 @@
 					}
 					const data = await response.json();
 					window.doc = data;
-					window.index = data.index;
+					window.gc_gl2 = data.gc_gl2;
 					window.captcha = data.captcha;
-					window.rapport = data.rapport;
+					window.rapport_GC_GL2 = data.rapport_GC_GL2;
 					console.log("JSON chargé avec succès :", window.doc);
 				} catch (error) {
 					console.error("Erreur lors du chargement du JSON :", error);
@@ -421,9 +421,9 @@
 				try {
 					const langue = localStorage.getItem("langue") || "fr";
 					window.langueActuelle = langue;
-					// Vérifie que window.index existe et a une propriété 'fr'
-					if (!window.index || !window.index[langue]) {
-						console.error("window.index ou window.index[langue] est undefined !");
+					// Vérifie que window.GC_GL2 existe et a une propriété 'fr'
+					if (!window.GC_GL2 || !window.GC_GL2[langue]) {
+						console.error("window.GC_GL2 ou window.GC_GL2[langue] est undefined !");
 						window.langueActuelle = "fr";
 						initialiserLangue();
 					} else {
@@ -447,7 +447,7 @@
 
 			// Fonction pour appliquer la langue
 			function appliquerLangue(langue) {
-				const trad = window.index[langue] || window.index.fr;
+				const trad = window.GC_GL2[langue] || window.GC_GL2.fr;
 				window.traductionsActuelles = trad; // ✅ Met à jour les traductions actuelles
 				
 				// Met à jour les éléments HTML
@@ -455,7 +455,7 @@
 				document.getElementById("caracteristique").innerHTML = trad.caracteristique;
 				document.getElementById("CodeGC").textContent = trad.CodeGC;
 				document.getElementById("button1").textContent = trad.button1;
-				document.getElementById("rapport").textContent = trad.rapport;
+				document.getElementById("rapport").textContent = trad.rapport_GC_GL2;
 				document.getElementById("button3").textContent = trad.button3;
 				document.getElementById("CodeGL2").textContent = trad.CodeGL2;
 				document.getElementById("button2").textContent = trad.button2;
@@ -505,7 +505,7 @@
 				document.getElementById("YouTube").innerHTML = 
 					`${trad.YouTube} <a href="https://www.youtube.com/@gach-aria" target="_blank">°Gach-Aria°</a>`;
 				document.getElementById("Mail").innerHTML = 
-					`${trad.Mail} <a href="mailto:aria.and.idriss@gmail.com">aria.and.idriss@gmail.com</a>`;
+					`${trad.Mail} <a href="mailto:aria.and.idriss@gmail.com" target="_blank">aria.and.idriss@gmail.com</a>`;
 				document.getElementById("Insta").innerHTML = 
 					`${trad.Insta} <a href="https://www.instagram.com/aria._.idr/" target="_blank">@aria._.idr</a>`;
 				
@@ -567,7 +567,7 @@
 				chargerTraductions(); // Charge les traductions si ce n'est pas déjà fait
 				
 				const langue = window.langueActuelle || "fr";
-				const trad = window.rapport[langue];
+				const trad = window.rapport_GC_GL2[langue];
 
 				// Initialise le contenu des resultat
 				document.getElementById("resultat1Textarea").value = ""
@@ -656,7 +656,7 @@
 
     <footer>
 		<h5 id="YouTube">Chaîne YouTube: <a href="https://www.youtube.com/@gach-aria" target="_blank">°Gach-Aria°</a></h5>
-		<h5 id="Mail">Adresse mail: <a href="mailto:aria.and.idriss@gmail.com">aria.and.idriss@gmail.com</a></h5>
+		<h5 id="Mail">Adresse mail: <a href="mailto:aria.and.idriss@gmail.com" target="_blank">aria.and.idriss@gmail.com</a></h5>
 		<h5 id="Insta">Instagram: <a href="https://www.instagram.com/aria._.idr/" target="_blank">@aria._.idr</a></h5>
 		<h5 id="version">Version: v0.1.0-alpha</h5>
     </footer>
