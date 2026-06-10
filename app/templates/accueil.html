@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <title>Convertisseurs de codes internes</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@300..700&display=swap" rel="stylesheet">
+
+    <style>
+		body {
+			font-family: 'Comfortaa', sans-serif;
+			font-size: 20px;
+			color: black;
+			background-color: #9fbed0;
+			margin: 25px;
+			padding: 0;
+		}
+
+		footer {
+			background-color: white;
+			text-align: center;
+			min-height: 100px;
+			padding: 20px 0;
+			display: flex;
+			flex-direction: column;
+			justify-content: center;
+			border-radius: 10px;
+		}
+
+		footer h5 {
+			margin: 5px 0;
+			color: black;
+		}
+
+		footer a {
+			color: inherit;
+			text-decoration: none;
+			margin-top: 10px;
+		}
+
+		footer a:hover {
+			text-decoration: underline;
+		}
+
+		h1 {
+			font-size: 40px;
+			text-align: center;
+			margin: 0;
+			padding: 20px 0;
+			color: #1b193a;
+			text-shadow: 3px 3px 1px #57a4d0;
+			background-color: #9fbed0;
+		}
+
+		#button_parametres {
+			background-size: cover; /* ou 'contain' selon tes besoins */
+			border: none;
+			cursor: pointer;
+			color: #9fbed0;
+			border-radius: 20px;
+			}
+
+		#button_GC_GL2,
+		#button_GL_GC,
+		#button_GL_GL2 {
+			background-color: #1b193a;
+			color: rgb(255, 255, 255);
+			border: none;
+			padding: 10px 20px;
+			font-family: 'Comfortaa', sans-serif;
+			font-size: 16px;
+			border-radius: 5px;
+			cursor: pointer;
+			margin-top: 5px;
+			width: fit-content;
+		}
+
+
+		p,
+		li {
+			line-height: 1.5;
+			letter-spacing: 1px;
+		}
+
+		* {
+			box-sizing: border-box;
+		}
+			
+		img {
+			display: block;
+			margin: 0 auto;
+			max-width: 100%;
+		}
+		input {
+			margin: 0.2rem;
+		}
+		
+		.conteneur-parent {
+			display: flex;
+			margin-bottom: 20px;
+			gap: 90px; /* Espace entre les conteneurs et le footer */
+			margin-top: 10px;
+			font-size: 17px;
+		}
+
+		.navbar {
+		    display: flex;
+		    justify-content: space-between;
+		    align-items: center;
+		    padding: 10px 20px;
+		    flex-wrap: wrap; /* Permet au contenu de s'enrouler */
+			gap: 30px;
+		}
+		
+		#titre {
+		    font-size: 32px;
+		    margin: 0;
+		    white-space: normal; /* Permet au texte de s'enrouler */
+		    text-align: center; /* Centre le texte */
+		    width: 100%; /* Prend toute la largeur disponible */
+		}
+		
+		.title {
+            text-align: center;
+            flex-grow: 1;
+        }
+
+		.langue {
+            position: relative;
+            display: inline-block;
+			max-width: 100px;
+        }
+			
+		.pack {
+			display: flex;
+			gap: 200px; /* Espace entre les boutons */
+			margin-top: 110px;
+			margin-bottom: 110px;
+			justify-content: center;
+		}
+
+		select {
+            padding: 8px;
+            font-size: 16px;
+            border-radius: 4px;
+            border: 1px solid #ccc;
+        }
+		/* Style pour mobile */
+		@media (max-width: 768px) {
+		    .navbar {
+		        flex-direction: column;
+		        padding: 10px;
+		        text-align: center;
+		    }
+		
+		    #titre {
+		        font-size: 18px; /* Taille adaptée pour mobile */
+		    }
+		
+		    #langue-select {
+		        width: 100%;
+		        margin-top: 10px;
+		        font-size: 16px;
+		    }
+		}
+			  
+    </style>
+  </head>
+
+  <body>
+	<div class="navbar">
+		<div class="title">
+			<h1 id="titre">Convertisseurs de codes internes Gacha</h1>
+		</div>	
+		<button id="button_parametres">
+			<img src="..\assets\bouton_paramètres.png" width="25" height="35" alt="Infos supplémentaires" title="Licence CC0 - Aria">
+		</button>
+		<select id="langue-select" onchange="changerLangue()">
+			<option value="fr">Français</option>
+			<option value="en">English</option>
+		</select>
+	</div>
+	
+	<div class="pack">
+		<button id="button_GL_GC">Gacha Life à Gacha Club</button>
+		<button id="button_GC_GL2" onclick="rediriger_GC_GL2()">Gacha Club à Gacha Life 2</button>
+		<button id="button_GL_GL2">Gacha Life à Gacha Life 2</button>
+	</div>
+    
+		<script>
+			document.addEventListener('DOMContentLoaded', async function() {
+				try {
+					const response = await fetch('../static/document.json');
+					if (!response.ok) {
+						throw new Error(`Fichier JSON introuvable (${response.status})`);
+					}
+					const data = await response.json();
+					window.doc = data;
+					window.index = data.index;
+					window.captcha = data.captcha;
+					window.rapport = data.rapport;
+					console.log("JSON chargé avec succès :", window.doc);
+				} catch (error) {
+					console.error("Erreur lors du chargement du JSON :", error);
+				}
+
+				// ✅ Déclare langueActuelle dans window AVANT toute utilisation
+				window.langueActuelle = "fr"; // Valeur par défaut
+				window.traductionsActuelles = {}; // Initialise aussi traductionsActuelles
+
+				chargerTraductions();
+			});
+
+			async function chargerTraductions() {
+				try {
+					const langue = localStorage.getItem("langue") || "fr";
+					window.langueActuelle = langue;
+					// Vérifie que window.index existe et a une propriété 'fr'
+					if (!window.index || !window.index[langue]) {
+						console.error("window.index ou window.index[langue] est undefined !");
+						window.langueActuelle = "fr";
+						initialiserLangue();
+					} else {
+						window.langueActuelle = langue;
+						initialiserLangue();
+					}
+				} catch (error) {
+					console.error("Erreur :", error);
+					window.langueActuelle = "fr";
+					initialiserLangue();
+				}		
+			}
+			
+			// Fonction pour changer la langue
+			function changerLangue() {
+				const select = document.getElementById("langue-select");
+				const langue = select.value;
+				localStorage.setItem("langue", langue);
+				appliquerLangue(langue);
+			}
+
+			// Fonction pour appliquer la langue
+			function appliquerLangue(langue) {
+				const trad = window.index[langue] || window.index.fr;
+				window.traductionsActuelles = trad; // ✅ Met à jour les traductions actuelles
+				
+				// Met à jour les éléments HTML
+				document.getElementById("YouTube").innerHTML = 
+				document.getElementById("YouTube").innerHTML = 
+					`${trad.YouTube} <a href="https://www.youtube.com/@gach-aria" target="_blank">°Gach-Aria°</a>`;
+				document.getElementById("Mail").innerHTML = 
+					`${trad.Mail} <a href="mailto:aria.and.idriss@gmail.com">aria.and.idriss@gmail.com</a>`;
+				document.getElementById("Insta").innerHTML = 
+					`${trad.Insta} <a href="https://www.instagram.com/aria._.idr/" target="_blank">@aria._.idr</a>`;
+				
+				// Met à jour les messages d'erreur dans ton code existant
+				// Exemple : dans ta fonction de conversion
+				window.traductionsActuelles = trad; // Stocke les traductions actuelles dans une variable globale
+				localStorage.setItem('userLanguage', langue);
+			}
+
+			// Fonction pour initialiser la langue
+			function initialiserLangue() {
+				const langue = localStorage.getItem("langue") || "fr";
+				window.langueActuelle = langue; // ✅ Met à jour la variable globale
+				document.getElementById("langue-select").value = langue;
+				appliquerLangue(langue);
+			}
+
+			function rediriger_GC_GL2() {
+				window.location.href = 'GC_GL2'
+			}
+		
+		</script>
+
+    <footer>
+		<h5 id="YouTube">Chaîne YouTube: <a href="https://www.youtube.com/@gach-aria" target="_blank">°Gach-Aria°</a></h5>
+		<h5 id="Mail">Adresse mail: <a href="mailto:aria.and.idriss@gmail.com">aria.and.idriss@gmail.com</a></h5>
+		<h5 id="Insta">Instagram: <a href="https://www.instagram.com/aria._.idr/" target="_blank">@aria._.idr</a></h5>
+		<h5 id="version">Version: v0.1.0-alpha</h5>
+    </footer>
+	
+  </body>
+</html>
