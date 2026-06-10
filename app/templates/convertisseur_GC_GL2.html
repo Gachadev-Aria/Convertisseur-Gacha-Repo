@@ -396,7 +396,7 @@
 		<script>
 			document.addEventListener('DOMContentLoaded', async function() {
 				try {
-					const response = await fetch('/static/document.json');
+					const response = await fetch('../static/document.json');
 					if (!response.ok) {
 						throw new Error(`Fichier JSON introuvable (${response.status})`);
 					}
@@ -422,8 +422,8 @@
 					const langue = localStorage.getItem("langue") || "fr";
 					window.langueActuelle = langue;
 					// Vérifie que window.GC_GL2 existe et a une propriété 'fr'
-					if (!window.GC_GL2 || !window.GC_GL2[langue]) {
-						console.error("window.GC_GL2 ou window.GC_GL2[langue] est undefined !");
+					if (!window.gc_gl2 || !window.gc_gl2[langue]) {
+						console.error("window.gc_gl2 ou window.gc_gl2[langue] est undefined !");
 						window.langueActuelle = "fr";
 						initialiserLangue();
 					} else {
@@ -447,7 +447,7 @@
 
 			// Fonction pour appliquer la langue
 			function appliquerLangue(langue) {
-				const trad = window.GC_GL2[langue] || window.GC_GL2.fr;
+				const trad = window.gc_gl2[langue] || window.gc_gl2.fr;
 				window.traductionsActuelles = trad; // ✅ Met à jour les traductions actuelles
 				
 				// Met à jour les éléments HTML
@@ -658,7 +658,7 @@
 		<h5 id="YouTube">Chaîne YouTube: <a href="https://www.youtube.com/@gach-aria" target="_blank">°Gach-Aria°</a></h5>
 		<h5 id="Mail">Adresse mail: <a href="mailto:aria.and.idriss@gmail.com" target="_blank">aria.and.idriss@gmail.com</a></h5>
 		<h5 id="Insta">Instagram: <a href="https://www.instagram.com/aria._.idr/" target="_blank">@aria._.idr</a></h5>
-		<h5 id="version">Version: v0.1.0-alpha</h5>
+		<h5 id="version">Version: v0.2.0-alpha</h5>
     </footer>
 	
   </body>
