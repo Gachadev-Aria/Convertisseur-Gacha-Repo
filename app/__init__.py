@@ -3,6 +3,7 @@
 ### ----------------------------------------------------------------------- ###
 from flask import Flask
 from config import Config
+import os
 
 def create_app():
   static_folder = os.path.join(os.path.dirname(os.path.abspath(__file__)), '.', 'static')
