@@ -1,15 +1,15 @@
 # 🌐 Convertisseur de code Gacha Club à Gacha Life 2
 
-##Description##: 
-	Un site web permettant de réussir l'exportation
-	de vos personnages Gacha Club dans Gacha Life 2.
-
+## Description: 
+Un site web permettant de réussir l'exportation
+de vos personnages Gacha Club dans Gacha Life 2.
+Le projet a commencé au mois de novembre 2025.
 ---
 
 ## 📸 Aperçu
-![Capture d'écran 1 du site](assets/capture1_site.png)
-![Capture d'écran 2 du site](assets/capture2_site.png)
-![Capture d'écran 3 du site](assets/capture3_site.png)
+![Capture d'écran 1 du site](app/assets/capture1_site.png)
+![Capture d'écran 2 du site](app/assets/capture2_site.png)
+![Capture d'écran 3 du site](app/assets/capture3_site.png)
 
 ---
 
@@ -26,18 +26,6 @@
 - **Déploiement** : Render (Backend) + GitHub Pages (Frontend, si séparé)
 
 ---
+## 📧 Contact
 
-## 🛠️ **Prérequis**
-Pour exécuter ce projet localement, tu auras besoin de :
-- [Python 3.10+](https://www.python.org/downloads/) (recommandé)
-- [Git](https://git-scm.com/downloads)
-- Un environnement virtuel (`venv`)
-
----
-
-## 🚀 **Installation et exécution**
-
-### 1️⃣ Cloner le dépôt
-```bash
-git clone [https://github.com/ton-utilisateur/Convertisseur-de-Gacha-Club-Gacha-Life-2.git](https://github.com/Gachadev-Aria/Convertisseur-de-code-Gacha-Club-Gacha-Life-2)
-cd Convertisseur
+Vous pouvez me contacter par mail: aria.and.idriss.com
