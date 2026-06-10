@@ -17,28 +17,16 @@ from app.services.json import lb
 # Création du Blueprint (sans instance Flask ici !)
 main_bp = Blueprint('main', __name__)
 
-@main_bp.route('/debug-static')
-def debug_static():
-    return f"Static folder: {current_app.static_folder}"
-
-@main_bp.route('/debug-list-static')
-def list_static():
-    try:
-        static_folder = current_app.static_folder
-        print(f"[DEBUG] Dossier statique : {static_folder}")
-        files = os.listdir(static_folder)
-        print(f"[DEBUG] Fichiers : {files}")
-        return jsonify({"static_folder": static_folder, "files": files})
-    except Exception as e:
-        print(f"[ERROR] Erreur : {str(e)}")
-        return jsonify({"error": str(e)}), 500
-
 @main_bp.route("/captcha")
 def captcha():
     return render_template("captcha.html")
 
 @main_bp.route("/")
 def index():
+    return render_template("accueil.html")  # Doit être dans templates/
+
+@main_bp.route("/GC_GL2")
+def GC_GL2():
     return render_template("convertisseur_GC_GL2.html")  # Doit être dans templates/
 
 @main_bp.route("/convertir", methods=["POST"])
