@@ -24,7 +24,7 @@
 			"code_poseGL2": "Code Gacha Life 2 de la custom pose:",
 			"V1": "Oui", "V2": "Oui", "V3": "Oui", "V4": "Oui", "V5": "Oui", "V6": "Oui", "V7": "Oui", "V8": "Oui", "V9": "Oui", "V10": "Oui", "V11": "Oui", "V12": "Oui",
 			"placeholder_pronouns": "Ex: elle", "placeholder_rapport": "Evite ces symboles dans le code à convertir: * et -.",
-			"YouTube": "Chaîne YouTube", "Mail": "Adresse mail", "Insta": "Instagram",
+			"YouTube": "Chaîne YouTube:", "Mail": "Adresse mail:", "Insta": "Instagram:",
 			"explications": "<p>Attention, certains élements ne peuvent pas être transcrits pour plusieurs raisons. Il peut y avoir des éléments inexistants, impossible à transcrire ou inutiles.</p><p>La transcription des poses n'est pas encore terminée: il n'y a que les 20 premiers.</p><p>Lors de la conversion, je ne reçois aucun code, que ce soient ceux que tu as tapé ou reçus.</p><p>En cas de problème de conversion, tu peux répondre à ce <a href='captcha' target='_blank'>formulaire</a> qui me sera transmis par mail. Je ferai de son possible pour résoudre le problème dans les meilleurs délais.</p><p>Une fois le problème réglé, je ferai une story Instagram en précisant la date à laquelle le mail a été envoyé. Donc lorsque que tu remplis le formulaire, note la date et l'heure.</p>"
 		},
 		"en": {
@@ -51,7 +51,7 @@
 			"code_poseGL2": "Gacha Life 2 code for custom pose:",
 			"V1": "Yes", "V2": "Yes", "V3": "Yes", "V4": "Yes", "V5": "Yes", "V6": "Yes", "V7": "Yes", "V8": "Yes", "V9": "Yes", "V10": "Yes", "V11": "Yes", "V12": "Yes",
 			"placeholder_pronouns": "Ex: she/her", "placeholder_rapport": "Exclude these symbols from the code to convert: * and -.",
-			"YouTube": "YouTube Chanel", "Mail": "Email adress", "Insta": "Instagram",
+			"YouTube": "YouTube Chanel:", "Mail": "Email adress:", "Insta": "Instagram:",
 			"explications": "<p>Be careful, some elements are not convertible due to several reasons. Take care, some elements do not exist, are impossible to convert or are useless.</p><p>The transcription of the poses isn't finished yet: there are only the first twenty.</p><p>During conversion, I don't get any codes, whether the codes you typed or received.</p><p>In case of conversion problem, you can fill out this <a href='captcha' target='_blank'>form</a> and it will be forwarded to me via email. I will do all my best to resolve the problem as quickly as possible.</p><p>Once the problem is done, I will do an Instagram story precising the date the mail was sent.</p><p>So keep in note, the hour and the date when you fill out the form.</p>"
 		}
 	},
