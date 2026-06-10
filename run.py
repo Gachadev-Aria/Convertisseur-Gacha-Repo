@@ -22,11 +22,6 @@ from app import create_app
 
 app = create_app()
 
-# Route de test
-@app.route('/api/convert', methods=['POST', 'GET'])
-def convert():
-    return jsonify({"result": "ok"})
-
 # Route de déboggage
 @app.route('/debug-templates')
 def debug_templates():
