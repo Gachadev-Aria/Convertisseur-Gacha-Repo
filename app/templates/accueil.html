@@ -62,9 +62,9 @@
 			border-radius: 20px;
 			}
 
-		#button_GC_GL2,
-		#button_GL_GC,
-		#button_GL_GL2 {
+		#button1,
+		#button2,
+		#button3 {
 			background-color: #1b193a;
 			color: rgb(255, 255, 255);
 			border: none;
@@ -184,9 +184,9 @@
 	</div>
 	
 	<div class="pack">
-		<button id="button_GL_GC">Gacha Life à Gacha Club</button>
-		<button id="button_GC_GL2" onclick="rediriger_GC_GL2()">Gacha Club à Gacha Life 2</button>
-		<button id="button_GL_GL2">Gacha Life à Gacha Life 2</button>
+		<button id="button1">Gacha Life à Gacha Club</button>
+		<button id="button2" onclick="rediriger_GC_GL2()">Gacha Club à Gacha Life 2</button>
+		<button id="button3">Gacha Life à Gacha Life 2</button>
 	</div>
     
 		<script>
@@ -199,8 +199,6 @@
 					const data = await response.json();
 					window.doc = data;
 					window.index = data.index;
-					window.captcha = data.captcha;
-					window.rapport = data.rapport;
 					console.log("JSON chargé avec succès :", window.doc);
 				} catch (error) {
 					console.error("Erreur lors du chargement du JSON :", error);
@@ -247,7 +245,9 @@
 				window.traductionsActuelles = trad; // ✅ Met à jour les traductions actuelles
 				
 				// Met à jour les éléments HTML
-				document.getElementById("YouTube").innerHTML = 
+				document.getElementById("button1").innerHTML = trad.button1
+				document.getElementById("button2").innerHTML = trad.button2
+				document.getElementById("button3").innerHTML = trad.button3
 				document.getElementById("YouTube").innerHTML = 
 					`${trad.YouTube} <a href="https://www.youtube.com/@gach-aria" target="_blank">°Gach-Aria°</a>`;
 				document.getElementById("Mail").innerHTML = 
