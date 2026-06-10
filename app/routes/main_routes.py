@@ -15,12 +15,7 @@ from app.services.json import lb
 ### ----------------------------------------------------------------------- ###
 
 # Création du Blueprint (sans instance Flask ici !)
-main_bp = Blueprint(
-    'main', __name__,
-    static_folder="app/static",
-    static_url_path='/static',
-    template_folder="app/templates"
-    )
+main_bp = Blueprint('main', __name__)
 
 @main_bp.route('/debug-static')
 def debug_static():
