@@ -11,10 +11,6 @@ def create_app():
         static_url_path='/static',
         template_folder="app/templates"
     )
-
-    # Configuration CORS
-    # CORS(appli, resources={r"/api/*": {"origins": "*"}})
-
     from app.routes.main_routes import main_bp
 
     appli.register_blueprint(main_bp)
