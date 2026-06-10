@@ -5,18 +5,21 @@ from flask import Flask
 from config import Config
 
 def create_app():
-    appli = Flask(
-        __name__,
-        static_folder="app/static",
-        static_url_path='/static',
-        template_folder="app/templates"
-    )
-    from app.routes.main_routes import main_bp
+  static_folder = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'static')
+  template_folder = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'templates')
+    
+  appli = Flask(
+      __name__,
+      static_folder=static_folder,
+      static_url_path='/static',
+      template_folder=template_folder
+  )
+  from app.routes.main_routes import main_bp
 
-    appli.register_blueprint(main_bp)
+  appli.register_blueprint(main_bp)
 
-    # Configuration de l'application
-    appli.config.from_object(Config)
+  # Configuration de l'application
+  appli.config.from_object(Config)
 
-    return appli
+  return appli
 
