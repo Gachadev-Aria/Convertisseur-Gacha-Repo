@@ -15,9 +15,9 @@ def create_app():
     # Configuration CORS
     # CORS(appli, resources={r"/api/*": {"origins": "*"}})
 
-    from app.routes import main_routes
+    from app.routes.main_routes import main_bp
 
-    appli.register_blueprint(main_routes)
+    appli.register_blueprint(main_bp)
 
     # Configuration de l'application
     appli.config.from_object(Config)
