@@ -25,6 +25,11 @@ Le projet a commencé au mois de novembre 2025.
 - **Frontend** : HTML, CSS, JavaScript
 - **Déploiement** : Render (Backend) + GitHub Pages (Frontend, si séparé)
 
+## 📜 Licence
+**Tous droits réservés** – © Aria 2026
+
+Toute utilisation, reproduction ou modification de ce site web est strictement interdite sans autorisation écrite de l'auteur.
+
 ---
 ## 📧 Contact
 
