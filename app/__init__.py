@@ -5,8 +5,8 @@ from flask import Flask
 from config import Config
 
 def create_app():
-  static_folder = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'static')
-  template_folder = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'templates')
+  static_folder = os.path.join(os.path.dirname(os.path.abspath(__file__)), '.', 'static')
+  template_folder = os.path.join(os.path.dirname(os.path.abspath(__file__)), '.', 'templates')
     
   appli = Flask(
       __name__,
