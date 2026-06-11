@@ -82,6 +82,7 @@
 		li {
 			line-height: 1.5;
 			letter-spacing: 1px;
+			text-align: center;
 		}
 
 		* {
@@ -95,14 +96,6 @@
 		}
 		input {
 			margin: 0.2rem;
-		}
-		
-		.conteneur-parent {
-			display: flex;
-			margin-bottom: 20px;
-			gap: 90px; /* Espace entre les conteneurs et le footer */
-			margin-top: 10px;
-			font-size: 17px;
 		}
 
 		.navbar {
@@ -141,6 +134,10 @@
 			justify-content: center;
 		}
 
+		button:hover {
+			background-color: #b8b5f0;
+		}
+
 		select {
             padding: 8px;
             font-size: 16px;
@@ -165,7 +162,7 @@
 		        font-size: 16px;
 		    }
 		}
-			  
+
     </style>
   </head>
 
@@ -182,11 +179,20 @@
 			<option value="en">English</option>
 		</select>
 	</div>
-	
-	<div class="pack">
-		<button id="button1">Gacha Life à Gacha Club</button>
-		<button id="button2" onclick="rediriger_GC_GL2()">Gacha Club à Gacha Life 2</button>
-		<button id="button3">Gacha Life à Gacha Life 2</button>
+
+	<div class="navbar">
+		<div>
+			<button id="button1">Gacha Life à Gacha Club</button>
+			<p id="suite1">A venir</p>
+		</div>
+		<div>
+			<button id="button2" onclick="rediriger_GC_GL2()">Gacha Club à Gacha Life 2</button>
+			<p id="suite2">Version partielle</p>
+		</div>
+		<div>
+			<button id="button3">Gacha Life à Gacha Life 2</button>
+			<p id="suite3">A venir</p>
+		</div>
 	</div>
     
 		<script>
@@ -249,6 +255,10 @@
 				document.getElementById("button1").innerHTML = trad.button1
 				document.getElementById("button2").innerHTML = trad.button2
 				document.getElementById("button3").innerHTML = trad.button3
+				document.getElementById("suite1").innerHTML = trad.suite1
+				document.getElementById("suite2").innerHTML = trad.suite2
+				document.getElementById("suite3").innerHTML = trad.suite3
+				
 				document.getElementById("YouTube").innerHTML = 
 					`${trad.YouTube} <a href="https://www.youtube.com/@gach-aria" target="_blank">°Gach-Aria°</a>`;
 				document.getElementById("Mail").innerHTML = 
