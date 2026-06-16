@@ -54,13 +54,21 @@
 			background-color: #9fbed0;
 		}
 
+		h2,
+		h5 {
+			text-align: center;
+		}
+
 		#button_parametres {
 			background-size: cover; /* ou 'contain' selon tes besoins */
 			border: none;
 			cursor: pointer;
-			color: #9fbed0;
-			border-radius: 20px;
-			}
+			color: #000000;
+			border-radius: 5px;
+			font-family: 'Comfortaa', sans-serif;
+			font-size: 18px;
+			padding: 5px 10px;
+		}
 
 		#button1,
 		#button2,
@@ -76,8 +84,6 @@
 			margin-top: 5px;
 			width: fit-content;
 		}
-
-
 		p,
 		li {
 			line-height: 1.5;
@@ -144,6 +150,84 @@
             border-radius: 4px;
             border: 1px solid #ccc;
         }
+
+		.modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.8);
+            overflow: auto;
+        }
+
+        /* Contenu de la modale */
+        .modal-content {
+            background-color: #fefefe;
+            margin: 5% auto;
+            padding: 20px;
+            border-radius: 10px;
+            width: 80%;
+            max-width: 600px;
+            position: relative;
+        }
+
+		.close {
+            color: #aaa;
+            position: absolute;
+            top: 5px;
+            right: 20px;
+			bottom: 20px;
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        .close:hover {
+            color: black;
+        }
+
+        /* Carrousel */
+        .carousel {
+            position: relative;
+            width: 100%;
+            height: 400px;
+            overflow: hidden;
+        }
+        .carousel-inner {
+            display: flex;
+            transition: transform 0.5s ease;
+            height: 100%;
+        }
+        .carousel-item {
+            min-width: 100%;
+            height: 100%;
+        }
+        /* Boutons de navigation */
+        .carousel-control {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(0, 0, 0, 0.5);
+            color: white;
+            border: none;
+            padding: 10px;
+            cursor: pointer;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .prev {
+            left: 10px;
+        }
+        .next {
+            right: 10px;
+		}
+
 		/* Style pour mobile */
 		@media (max-width: 768px) {
 		    .navbar {
@@ -171,9 +255,7 @@
 		<div class="title">
 			<h1 id="titre">Convertisseurs de codes internes Gacha</h1>
 		</div>	
-		<button id="button_parametres">
-			<img src="..\assets\bouton_paramètres.png" width="25" height="35" alt="Infos supplémentaires" title="Licence CC0 - Aria">
-		</button>
+		<button id="button_parametres">+</button>
 		<select id="langue-select" onchange="changerLangue()">
 			<option value="fr">Français</option>
 			<option value="en">English</option>
@@ -193,6 +275,54 @@
 			<button id="button3">Gacha Life à Gacha Life 2</button>
 			<p id="suite3">A venir</p>
 		</div>
+	</div>
+
+	<!-- Modale -->
+    <div id="page+" class="modal">
+        <div class="modal-content">
+            <span class="close" id="closeModal">&times;</span>
+            <div class="carousel">
+                <div class="carousel-inner" id="carouselInner">
+					<div class="carousel-item" id="testeurs">
+                        <h2 id="cred">Crédits</h2>
+						<ul>
+							<li><a href="https://www.youtube.com/@Emadow_sokai">Emadow lunar</a></li>
+						</ul>
+                    </div>
+                    <div class="carousel-item" id="testeurs">
+                        <h2 id="test">Beta-testeurs</h2>
+						<ul>
+							<li>Hajar</li>
+						</ul>
+                    </div>
+                    <div class="carousel-item" id="outils">
+                        <h2 id="tools">Outils utilisés</h2>
+						<ul>
+							<li>Gacha Club, Gacha Life 2</li>
+							<li><a href="https://chat.mistral.ai/chat">Le Chat Mistral</a></li>
+							<li><a href="https://imagecolorpicker.com/">ImageColorPicker</a></li>
+							<li><a href="https://github.com/">GitHub</a></li>
+							<li><a href="https://render.com/">Render</a></li>
+							<li>Visual Code Studio</li>
+							<li>Python, HTML, JavaScript, CSS</li>
+							<li>Google Forms, Apps Script</li>
+							<li><a href="https://designer.microsoft.com/">Microsoft Designer</a></li>
+						</ul>
+                    </div>
+					<div class="carousel-item" id="testeurs">
+                        <ul>
+							<h5 id="version">Version: v0.2.0-alpha</h5>
+						</ul>
+                    </div>
+                </div>
+                <button class="carousel-control prev" id="prevBtn">&#10094;</button>
+                <button class="carousel-control next" id="nextBtn">&#10095;</button>
+				<p id="stepCounter">1/3</p>
+            </div>
+        </div>
+    </div>
+
+	<div class="navbar">
 	</div>
     
 		<script>
@@ -258,6 +388,9 @@
 				document.getElementById("suite1").innerHTML = trad.suite1
 				document.getElementById("suite2").innerHTML = trad.suite2
 				document.getElementById("suite3").innerHTML = trad.suite3
+				document.getElementById("cred").innerHTML = trad.cred
+				document.getElementById("test").innerHTML = trad.test
+				document.getElementById("tools").innerHTML = trad.tools
 				
 				document.getElementById("YouTube").innerHTML = 
 					`${trad.YouTube} <a href="https://www.youtube.com/@gach-aria" target="_blank">°Gach-Aria°</a>`;
@@ -283,14 +416,65 @@
 			function rediriger_GC_GL2() {
 				window.location.href = 'GC_GL2'
 			}
-		
+
+			const modal = document.getElementById("page+");
+			const button_parametres = document.getElementById("button_parametres");
+			const closeModal = document.getElementById("closeModal");
+			const carouselInner = document.getElementById("carouselInner");
+			const prevBtn = document.getElementById("prevBtn");
+			const nextBtn = document.getElementById("nextBtn");
+
+			// Variables pour le carrousel
+			let currentStep = 0;
+			const totalSteps = carouselInner.children.length;
+
+
+			// Ouvrir la modale
+			button_parametres.addEventListener("click", () => {
+				modal.style.display = "block";
+			});
+
+			// Fermer la modale
+			closeModal.addEventListener("click", () => {
+				modal.style.display = "none";
+			});
+
+			// Fermer la modale en cliquant en dehors
+			window.addEventListener("click", (event) => {
+				if (event.target === modal) {
+					modal.style.display = "none";
+				}
+			});
+
+			// Navigation dans le carrousel
+			function updateCarousel() {
+				carouselInner.style.transform = `translateX(-${currentStep * 100}%)`;
+				stepCounter.textContent = `${currentStep + 1}/${totalSteps}`;
+			}
+
+			prevBtn.addEventListener("click", () => {
+				if (currentStep > 0) {
+					currentStep--;
+					updateCarousel();
+				}
+			});
+
+			nextBtn.addEventListener("click", () => {
+				if (currentStep < totalSteps - 1) {
+					currentStep++;
+					updateCarousel();
+				}
+			});
+
+			// Initialisation
+			updateCarousel();
+			
 		</script>
 
     <footer>
 		<h5 id="YouTube">Chaîne YouTube: <a href="https://www.youtube.com/@gach-aria" target="_blank">°Gach-Aria°</a></h5>
 		<h5 id="Mail">Adresse mail: <a href="mailto:aria.and.idriss@gmail.com">aria.and.idriss@gmail.com</a></h5>
 		<h5 id="Insta">Instagram: <a href="https://www.instagram.com/aria._.idr/" target="_blank">@aria._.idr</a></h5>
-		<h5 id="version">Version: v0.2.0-alpha</h5>
     </footer>
 	
   </body>
