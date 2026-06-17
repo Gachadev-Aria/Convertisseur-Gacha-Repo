@@ -264,15 +264,15 @@
 
 	<div class="navbar">
 		<div>
-			<button id="button1">Gacha Life à Gacha Club</button>
+			<button class="tracked-button" data-action="button1_click" id="button1">Gacha Life à Gacha Club</button>
 			<p id="suite1">A venir</p>
 		</div>
 		<div>
-			<button id="button2" onclick="rediriger_GC_GL2()">Gacha Club à Gacha Life 2</button>
+			<button class="tracked-button" data-action="button2_click" id="button2" onclick="rediriger_GC_GL2()">Gacha Club à Gacha Life 2</button>
 			<p id="suite2">Version partielle</p>
 		</div>
 		<div>
-			<button id="button3">Gacha Life à Gacha Life 2</button>
+			<button class="tracked-button" data-action="button3_click" id="button3">Gacha Life à Gacha Life 2</button>
 			<p id="suite3">A venir</p>
 		</div>
 	</div>
@@ -335,7 +335,7 @@
 					const data = await response.json();
 					window.doc = data;
 					window.index = data.index;
-					console.log("JSON chargé avec succès");
+					console.log("JSON chargé avec succès :", window.doc);
 				} catch (error) {
 					console.error("Erreur lors du chargement du JSON :", error);
 				}
@@ -414,9 +414,28 @@
 			}
 
 			function rediriger_GC_GL2() {
+				logAction("button_click")
 				window.location.href = 'GC_GL2'
 			}
+			
+			// URL de ton API Apps Script (à remplacer)
+			const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyVw6Wm07Ivepp9Dr1MtCi_3tvQLxfmdy7W7_NrIXSCDRxV_RtW6xOlwAi_H55nr39dpQ/exec";
 
+			function logAction(action) {
+				// Envoyer les données à Google Apps Script
+				fetch(APPS_SCRIPT_URL, {
+				method: "POST",
+				mode: "no-cors", // Important pour éviter les erreurs CORS
+				headers: {
+					"Content-Type": "application/json",
+				},
+				body: JSON.stringify({
+					action: action,
+					pageUrl: window.location.href // URL de la page actuelle
+				}),
+				}).catch(error => console.error("Erreur :", error));
+			}
+			
 			const modal = document.getElementById("page+");
 			const button_parametres = document.getElementById("button_parametres");
 			const closeModal = document.getElementById("closeModal");
