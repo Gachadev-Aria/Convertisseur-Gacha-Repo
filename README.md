@@ -33,4 +33,4 @@ Toute utilisation, reproduction ou modification de ce site web est strictement i
 ---
 ## 📧 Contact
 
-Vous pouvez me contacter par mail: aria.and.idriss.com
+Vous pouvez me contacter par mail: aria.and.idriss@gmail.com
