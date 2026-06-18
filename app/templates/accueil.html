@@ -420,15 +420,26 @@
 				window.location.href = 'GC_GL2'
 			}
 			
+			
 			function logAction(action) {
-				const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbximxV1y6A52aSpYt8SqDtKAOaIvnvZ0DSSsaXX-vsRCdAwlqRMYCpMkZ30lqQaXDW43Q/exec";
-				const data = JSON.stringify({
-					action: action,
-					pageUrl: window.location.href
-				});
-				const blob = new Blob([data], { type: "application/json" });
-				navigator.sendBeacon(APPS_SCRIPT_URL, blob);
-				}
+				// Remplace l'URL par celle de ta Web App Apps Script
+				const webAppUrl = "https://script.google.com/macros/s/AKfycbzz2jjXCOzOmqM7FA7FvL1itgGCxG-B0lwjl85KB1LcdulNynAet06AxyibWOswy5nNdQ/exec";
+
+				fetch(webAppUrl, {
+					method: "POST",
+					mode: "no-cors",
+					headers: {
+						"Content-Type": "application/json",
+					},
+					body: JSON.stringify({
+						action: action,
+						timestamp: new Date().toISOString(),
+						userAgent: navigator.userAgent,
+					}),
+				})
+				.then(() => console.log("Action enregistrée !"))
+				.catch(error => console.error("Erreur :", error));
+        	}
 
 			const modal = document.getElementById("page+");
 			const button_parametres = document.getElementById("button_parametres");
