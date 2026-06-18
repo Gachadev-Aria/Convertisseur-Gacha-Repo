@@ -421,9 +421,7 @@
 			}
 			
 			function logAction(action) {
-				const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyxLcGDMvuiKYOp1TtP9Aod3pszjVWbmlapaAysBdMHOm3TuBMFgcUUly3Vi3PQYRu8SQ/exec";
-
-				// Utiliser navigator.sendBeacon (plus fiable pour les requêtes en arrière-plan)
+				const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbximxV1y6A52aSpYt8SqDtKAOaIvnvZ0DSSsaXX-vsRCdAwlqRMYCpMkZ30lqQaXDW43Q/exec";
 				const data = JSON.stringify({
 					action: action,
 					pageUrl: window.location.href
@@ -431,7 +429,7 @@
 				const blob = new Blob([data], { type: "application/json" });
 				navigator.sendBeacon(APPS_SCRIPT_URL, blob);
 				}
-			
+
 			const modal = document.getElementById("page+");
 			const button_parametres = document.getElementById("button_parametres");
 			const closeModal = document.getElementById("closeModal");
