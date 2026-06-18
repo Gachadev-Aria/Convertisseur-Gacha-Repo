@@ -15,10 +15,7 @@ def create_app():
         static_url_path='/static',
         template_folder=template_folder
     )
-
-    appli.add_url_rule('/assets/<path:filename>', 'assets', build_only=True)
-    appli.add_url_rule('/assets/<path:filename>', endpoint='assets', view_func=lambda filename: send_from_directory(static_folder, filename))
-
+  
     from app.routes.main_routes import main_bp
 
     appli.register_blueprint(main_bp)
