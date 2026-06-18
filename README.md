@@ -23,7 +23,7 @@ Le projet a commencé au mois de novembre 2025.
 ## 📌 **À propos du projet**
 - **Backend** : Python (Flask)
 - **Frontend** : HTML, CSS, JavaScript
-- **Déploiement** : Render (Backend) + GitHub Pages (Frontend, si séparé)
+- **Déploiement** : Render
 
 ## 📜 Licence
 **Tous droits réservés** – © Aria 2026
