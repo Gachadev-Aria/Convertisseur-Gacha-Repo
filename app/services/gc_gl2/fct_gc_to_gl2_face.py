@@ -328,6 +328,8 @@ def fix_r_eye(a: str, data_gc: dict, lg: str) -> tuple:
         z = int(a) - 44
     if int(a) == 128:
         z = 83
+    if 129 <= int(a) <= 135:
+        z = int(a) - 45
     
     if int(a) in [11, 20, 23]:
         scelera = 'EEEEEE'
