@@ -847,15 +847,20 @@
 					return;
 				}
 
-				try {
-					// Envoie les données pour conversion et attend la réponse
+				// Envoie les données pour conversion et attend la réponse
 					const response = await fetch('/convertir-GC-GL2', {
 						method: "POST",
 						headers: { "Content-Type": "application/json" },
-						body: JSON.stringify({langue: langue, code_gc: codeGC, data: data})
+						body: JSON.stringify({ langue: langue, code_gc: codeGC, data: data})
 					});
 
-					const retour = await response.json();
+					// Affiche le statut et le contenu brut
+					console.log("Statut HTTP :", response.status);
+					const text = await response.json();
+					console.log("Réponse brute :", text);
+
+				try {
+					const retour = JSON.parse(text);
 
 					if (retour.error) {
 						resultat3Textarea += `${trad.code_gc_non_reçu}\n${retour.error}\n\n`;
