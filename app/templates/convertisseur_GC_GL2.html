@@ -881,7 +881,7 @@
 
 				} catch (error) {
 					// Gère les erreurs réseau (ex: problème de connexion)
-					resultat3Textarea += `${trad.erreur.reseau} ${error.message}\n\n`;
+					resultat3Textarea += `${trad.erreur.reseau} ${error}\n\n`;
 					document.getElementById("resultat3Textarea").value = resultat3Textarea.trim();
 				}
 			}
