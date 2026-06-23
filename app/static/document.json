@@ -427,7 +427,8 @@
 	"rapport_GL_GC":{
 		"fr": {
 			"erreur": {
-				"reseau": "❌ ERREUR RESEAU:"
+				"reseau": "❌ ERREUR RESEAU:",
+				"conversion": "❌ ERREUR:"
 			},
 			"message": "✅ MESSAGE",
 			"code_gl_non_reçu": "Erreur: aucune donnée reçue.",
@@ -454,7 +455,8 @@
 		},
 		"en": {
 			"erreur": {
-				"reseau": "❌ NETWORK ERROR:"
+				"reseau": "❌ NETWORK ERROR:",
+				"conversion": "❌ ERROR"
 			},
 			"message": "✅ MESSAGE",
 			"code_gl_non_reçu": "Error: no data received.",
