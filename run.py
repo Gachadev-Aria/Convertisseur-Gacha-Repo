@@ -6,14 +6,7 @@
             ### Importations de modules internes et externes ###
 ### ----------------------------------------------------------------------- ###
 
-# Importations de modules externes
-from flask import Flask, request, jsonify
-import os, json
-from pathlib import Path
-
 # Importations de modules internes
-from config import Config
-from app.routes.main_routes import main_bp
 from app import create_app
 
 ### ----------------------------------------------------------------------- ###
@@ -22,10 +15,5 @@ from app import create_app
 
 app = create_app()
 
-# Route de déboggage
-@app.route('/debug-templates')
-def debug_templates():
-    return f"Template folder: {app.template_folder}"
-
 if __name__ == "__main__":
-    app.run(host="0.0.0.0", port=10000)
+    app.run(host="0.0.0.0", port=10000, debug=True)
