@@ -857,6 +857,13 @@
 
 					// Affiche le statut et le contenu brut
 					console.log("Statut HTTP :", response.status);
+					if (!response.ok) {
+						// Récupère le message d'erreur du backend
+						const errorData = await response.json();
+						resultat3Textarea = `${trad.erreur.reseau} ${errorData.error}\n\n`;
+						document.getElementById("resultat3Textarea").value = resultat3Textarea.trim();
+						return;
+					}
 					const text = await response.json();
 				
 				try {
@@ -882,7 +889,7 @@
 
 				} catch (error) {
 					// Gère les erreurs réseau (ex: problème de connexion)
-					resultat3Textarea += `${trad.erreur.reseau} ${JSON.stringify(error)}\n\n`;
+					resultat3Textarea += `${trad.erreur.reseau} ${error.message}\n\n`;
 					document.getElementById("resultat3Textarea").value = resultat3Textarea.trim();
 				}
 			}
