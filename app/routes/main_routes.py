@@ -5,6 +5,7 @@
     # Importations de modules extrnes
 from flask import Blueprint, request, render_template, current_app, jsonify
 import os
+from flask_cors import CORS
 
     # Importation de module interne
 from app.services.gc_to_gl2 import gc_to_gl2
@@ -16,6 +17,7 @@ from app.services.json import lb
 
 # Création du Blueprint (sans instance Flask ici !)
 main_bp = Blueprint('main', __name__)
+CORS(main_bp)
 
 @main_bp.route("/captcha")
 def captcha():
