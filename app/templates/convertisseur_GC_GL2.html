@@ -846,7 +846,8 @@
 					alert("Erreurs:\n" + errors.join("\n"));
 					return;
 				}
-
+				console.log("Données envoyées :", { langue: langue, code_gc: codeGC, questions: data });
+				
 				// Envoie les données pour conversion et attend la réponse
 					const response = await fetch('/GC_GL2/convertir-GC-GL2', {
 						method: "POST",
