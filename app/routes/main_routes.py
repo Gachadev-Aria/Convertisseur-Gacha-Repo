@@ -44,7 +44,10 @@ def convertirGCGL2():
 
         if not code_gc:
             return jsonify({"error": lb.get(lg, {}).get('code_gc_vide', )}), 400
-
+                    
+        if 'questions' not in data:
+            return jsonify({"error": "Clé 'questions' manquante"}), 400
+                    
         data_options = data.get('questions', {})
         options = {
             "pronouns": data_options.get('pronouns'),
@@ -76,4 +79,4 @@ def convertirGCGL2():
     except ValueError as e:
         return jsonify({"error": f"Valeur invalide : {str(e)}"}), 400
     except Exception as e:
-        return jsonify({"error": "Erreur interne du serveur"}), 500
+        return jsonify({"error": f"Erreur interne du serveur {str(e)}"}), 500
