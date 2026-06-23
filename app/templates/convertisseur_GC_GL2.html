@@ -839,7 +839,7 @@
 					if (input.required && !input.value.trim()) {
 						errors.push(`Le champ ${input.name} est requis.`);
 					}
-					data[input.name] = input.value.trim() || (input.name === "pronouns" ? trad.placeholder_pronouns : "");
+					data[input.name] = input.value.trim() || (input.name === "pronouns" ? "" : "");
 				});
 
 				if (errors.length > 0) {
