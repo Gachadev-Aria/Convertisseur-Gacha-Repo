@@ -69,9 +69,9 @@ def convertirGCGL2():
             "rapport": rapport
         })
 
-   except KeyError as e:
+    except KeyError as e:
         return jsonify({"error": f"Clé manquante : {str(e)}"}), 400
-   except ValueError as e:
+    except ValueError as e:
         return jsonify({"error": f"Valeur invalide : {str(e)}"}), 400
-   except Exception as e:
+    except Exception as e:
         return jsonify({"error": "Erreur interne du serveur"}), 500
