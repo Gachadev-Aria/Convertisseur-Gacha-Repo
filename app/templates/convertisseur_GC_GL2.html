@@ -832,7 +832,7 @@
 					if (input.required && !input.value) {
 						errors.push(`Le champ ${input.name} est requis.`);
 					}
-					data[input.name] = input.value || (input.name === "custom_pose" ? "18" : "");
+					data[input.name] = input.value || (input.name === "custom_pose" ? "18" : "18");
 				});
 
 				textInputs.forEach(input => {
