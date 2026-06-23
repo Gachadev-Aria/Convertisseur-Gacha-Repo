@@ -129,7 +129,8 @@
 	"rapport_GC_GL2": {
 		"fr": {
 			"erreur": {
-				"reseau": "❌ ERREUR RESEAU:"
+				"reseau": "❌ ERREUR RESEAU:",
+				"conversion": "❌ ERREUR:"
 			},
 			"message": "✅ MESSAGE",
 			"code_gc_non_reçu": "Erreur: aucune donnée reçue.",
@@ -277,7 +278,8 @@
 		},
 		"en": {
 			"erreur": {
-				"reseau": "❌ NETWORK ERROR:"
+				"reseau": "❌ NETWORK ERROR:",
+				"conversion": "❌ ERREUR:"
 			},
 			"message": "✅ MESSAGE",
 			"code_gc_non_reçu": "Error: no data received.",
