@@ -29,7 +29,7 @@ def index():
 def GC_GL2():
     return render_template("convertisseur_GC_GL2.html")  # Doit être dans templates/
 
-@main_bp.route("/convertir-GC-GL2", methods=["POST"])
+@main_bp.route("/GC_GL2/convertir-GC-GL2", methods=["POST"])
 def convertirGCGL2():
     try:
         data = request.get_json()
