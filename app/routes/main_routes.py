@@ -43,7 +43,7 @@ def convertirGCGL2():
         if not code_gc:
             return jsonify({"error": lb.get(lg, {}).get('code_gc_vide', )}), 400
 
-        data_options = data.get('data', {})
+        data_options = data.get('questions', {})
         options = {
             "pronouns": data_options.get('pronouns'),
             "ears": data_options.get('ears'),
