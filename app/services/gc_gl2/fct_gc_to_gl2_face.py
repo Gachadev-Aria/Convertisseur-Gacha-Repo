@@ -1731,7 +1731,7 @@ def fix_eyes_highlight(a: str, data_gc: dict, lg: str) -> tuple:
         if a == 117:
             z, x, y, ys = 1, '-3', '-3', '18'
         if a == 118:
-            z, x, y, xs, ys = 6, '-3', '-4', '25'
+            z, x, y, xs, ys = 6, '-3', '-4', '25', '26'
         if a == 121:
             z, x, y, rotat, xs, ys = 39, '1', '-6', '36', '8', '7'
         if a == 123:
