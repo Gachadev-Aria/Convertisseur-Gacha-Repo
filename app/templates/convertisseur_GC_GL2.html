@@ -848,7 +848,7 @@
 				}
 
 				// Envoie les données pour conversion et attend la réponse
-					const response = await fetch(window.location.origin +'/convertir-GC-GL2', {
+					const response = await fetch('/convertir-GC-GL2', {
 						method: "POST",
 						headers: { "Content-Type": "application/json" },
 						body: JSON.stringify({ langue: langue, code_gc: codeGC, questions: data})
