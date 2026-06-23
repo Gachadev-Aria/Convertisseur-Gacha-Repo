@@ -851,7 +851,7 @@
 					const response = await fetch('/convertir-GC-GL2', {
 						method: "POST",
 						headers: { "Content-Type": "application/json" },
-						body: JSON.stringify({ langue: langue, code_gc: codeGC, data: data})
+						body: JSON.stringify({ langue: langue, code_gc: codeGC, questions: data})
 					});
 
 					// Affiche le statut et le contenu brut
