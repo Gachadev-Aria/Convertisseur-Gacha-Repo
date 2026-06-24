@@ -3,7 +3,8 @@
 ### ----------------------------------------------------------------------- ###
 
     # Importation de module externe
-import math
+import math, json
+from pathlib import Path
 
     # Importation de module interne
 from app.services.json import lb
@@ -15,10 +16,11 @@ from app.services.json import lb
 def fix_xs_ys(a: str, lg: str) -> str:
     """
     Fonction permettant de transcrire la valeur de l'échelle x et y GC dans GL2.
-    Args: 
-        a, valeur de l'échelle x ou y GC.
-        lg, langue du siteweb.
-    Return: valeur de l'échelle x ou y GL2
+    Args:
+        a: valeur de l'échelle x ou y GC.
+        lg: langue du siteweb.
+    Returns:
+        str: valeur de l'échelle x ou y GL2.
     """
     dico_xs_ys = { 
         '12': '11', '13': '12', '14': '13', '15': '14', '16': '15', '17': '16', 
@@ -34,11 +36,12 @@ def fix_xs_ys(a: str, lg: str) -> str:
 def fix_x_y(a: str, type: str, lg: str) -> str:
     """
     Fonction permettant de transcrire la valeur des coordonnées x ou y GC dans GL2.
-    Args: 
-        a, valeur de la coordonnée x ou y GC.
-        type, type de coordonnée 'x' ou 'y'.
-        lg, langue du siteweb.
-    Return: valeur de la coordonnées x ou y GL2
+    Args:
+        a: valeur de la coordonnée x ou y GC.
+        type: type de coordonnée 'x' ou 'y'.
+        lg: langue du siteweb.
+    Returns:
+        str: valeur de la coordonnées x ou y GL2.
     """
     try:
         if type == 'x':
@@ -73,11 +76,12 @@ def fix_x_y_hair_tip(a: str, type: str, lg: str) -> str:
     """
     Fonction permettant de transcrire la valeur des coordonnées x ou y de l'ahoge 
     GC dans GL2.
-    Args: 
-        a, valeur de la coordonnée x ou y de l'ahoge GC.
-        type, type de coordonnée 'x' ou 'y'.
-        lg, langue du siteweb.
-    Return: valeur de la coordonnées x ou y  du hair tip GL2.
+    Args:
+        a: valeur de la coordonnée x ou y de l'ahoge GC.
+        type: type de coordonnée 'x' ou 'y'.
+        lg: langue du siteweb.
+    Returns: 
+        str: valeur de la coordonnées x ou y du hair tip GL2.
     """
     try:
         if type == 'x':
@@ -121,10 +125,11 @@ def fix_xs_head(a: str, lg: str) -> str:
     Fonction permettant d'adapter la valeur de l'échelle de l'axe de abscisse
     de la taille (de la tête) GC à celle GL2.
     L'ordre de l'échelle x GC est assez différente de celle GL2.
-    Args: 
-        a, valeur de l'échelle x GC.
-        lg, langue du siteweb.
-    Return: valeur de l'échelle x GL2.
+    Args:
+        a: valeur de l'échelle x GC.
+        lg: langue du siteweb.
+    Returns: 
+        str: valeur de l'échelle x GL2.
     """
     dico_xs_head = { 
         25: 6, 24: 7, 23: 8, 22: 9, 21: 10, 20: 19, 19: 18, 18: 17, 17: 16, 16: 15, 
@@ -140,10 +145,11 @@ def fix_head_rotation(a: str, data_gc: dict, lg: str) -> str:
     """
     Fonction permettant de transcrire la valeur de la rotation de la tête GC
     dans GL2.
-    Args: 
-        a, valeur de l'échelle x ou y de la tête GC.
-        data_gc, dictionnaire des éléments du personnage.
-    Return: valeur de l'échelle x ou y GL2
+    Args:
+        a: valeur de l'échelle x ou y de la tête GC.
+        data_gc: dictionnaire des éléments du personnage.
+    Returns: 
+        str: valeur de l'échelle x ou y GL2.
     """
     dico_head_rotation = {
         2: 5, 3: 10, 4: 15, 5: 20, 6: 25, 7: 335, 8: 340, 9: 345, 10: 350, 
@@ -162,10 +168,11 @@ def fix_rotation_skew(a: str, lg: str) -> tuple:
     """
     Fonction permettant d'adapter la valeur de la rotation GC à celle GL2.
     En effet, il n'y a que 30 types de rotation possibles pour certains éléments.
-    Args: 
-        a, valeur du type de rotation GC.
-        lg, langue du siteweb.
-    Return: valeur la rotation GL2, xskew et yskew.
+    Args:
+        a: valeur du type de rotation GC.
+        lg: langue du siteweb.
+    Returns:
+        tuple: valeur la rotation GL2, xskew et yskew.
     """
     if int(a) == 1 or int(a) == 21 or int(a) == 27:
         rotation, xskew, yskew = '0', '0', '0'
@@ -222,10 +229,10 @@ def fix_rotation(a: str, lg: str) -> str:
     Fonction permettant d'adapter la valeur de la rotation sur une base 360.
     Parfois la valeur de la rotation dépasse 360, donc on détermine le reste de
     la division euclidienne par 360.
-    Args: 
-        a, valeur de la rotation.
-        lg, langue du siteweb.
-    Return: valeur la rotation sur une base 360.
+    Args:
+        a: valeur de la rotation.
+        lg: langue du siteweb.
+    Returns: valeur la rotation sur une base 360.
     """
     if 0 <= int(a) <= 360:
         rotation = a
@@ -246,10 +253,11 @@ def hex_to_rgb(hex_code: str, lg: str) -> tuple:
     """
     Fonction permettant de passer du code héxadécimale d'une couleur à son code
     RGB.
-    Args: 
-        hex_code, code hexadécimal de la couleur.
-        lg, langue du siteweb.
-    Return, code RGB de la couleur.
+    Args:
+        hex_code: code hexadécimal de la couleur.
+        lg: langue du siteweb.
+    Returns:
+        tuple: code RGB de la couleur.
     """
     rvb = tuple(int(hex_code[i:i+2], 16) for i in (0, 2, 4))
     r, v, b = rvb
@@ -263,10 +271,13 @@ def rgb_to_hex(r: str, v: str, b: str, lg: str) -> str:
     """
     Fonction permettant de passer du code RGB d'une couleur à son code
     héxadécimal.
-    Args: 
-        r, v, b, parties du code RGB de la couleur.
-        lg, langue du siteweb.
-    Return: code hexadécimal de la couleur.
+    Args:
+        r: partie rouge du code RGB de la couleur
+        v: partie verte du code RGB de la couleur 
+        b: partie bleue du code RGB de la couleur.
+        lg: langue du siteweb.
+    Returns: 
+        str: code hexadécimal de la couleur.
     """
     code_hex = "#{:02x}{:02x}{:02x}".format(r, v, b)
     couleur = code_hex.lstrip('#')
@@ -280,10 +291,11 @@ def fix_trim_iris1(a: str, lg: str) -> str:
     """
     Fonction permettant de foncer la couleur de la base de l'iris de l'oeil
     (droit) 1 avec un facteur fixe de 0,75.
-    Args: 
-        a, code hexadécimal de la couleur à foncer.
-        lg, langue du siteweb.
-    Return: code hexadécimal de la couleur foncée.
+    Args:
+        a: code hexadécimal de la couleur à foncer.
+        lg: langue du siteweb.
+    Returns: 
+        str: code hexadécimal de la couleur foncée.
     """
     r, v, b = hex_to_rgb(a, lg)
     r = r * 0.75
@@ -300,10 +312,11 @@ def fix_shade_iris(a: str, lg: str) -> str:
     """
     Fonction permettant d'éclaircir la couleur de la base de l'iris de l'oeil
     (droit) avec des facteurs fixes.
-    Args: 
-        a, code hexadécimal de la couleur à éclaircir.
-        lg, langue du siteweb.
-    Return: code hexadécimal de la couleur éclaircie.
+    Args:
+        a: code hexadécimal de la couleur à éclaircir.
+        lg: langue du siteweb.
+    Returns:
+        str: code hexadécimal de la couleur éclaircie.
     """
     r, v, b = hex_to_rgb(a, lg)
     r = min(255, r + 2)
@@ -320,10 +333,12 @@ def fix_base_iris69(main: str, sub: str, lg: str) -> str:
     """
     Fonction permettant de déterminer la base pour l'oeil (droit) GC 69 version
     GL2 selon le main et le sub originaux.
-    Args: 
-        main, sub, codes héxadécimaux des couleurs de l'oeil (droit) 69.
-        lg, langue du siteweb.
-    Return: code hexadécimal de la base de l'oeil (droit) GC 69 version GL2.
+    Args:
+        main: code héxadécimal de la couleur principale de l'oeil (droit) 69 
+        sub: code héxadécimal de la couleur secondaire de l'oeil (droit) 69.
+        lg: langue du siteweb.
+    Returns:
+        str: code hexadécimal de la base de l'oeil (droit) GC 69 version GL2.
     """
     main_r, main_v, main_b = hex_to_rgb(main, lg)
     sub_r, sub_v, sub_b = hex_to_rgb(sub, lg)
@@ -353,10 +368,11 @@ def fix_line_iris80(line: str, lg: str) -> str:
     """
     Fonction permettant d'éclaircir la couleur de la ligne de l'iris de l'oeil
     (droit) 80 avec des facteurs fixes.
-    Args: 
-        a, code hexadécimal de la couleur à éclaircir.
-        lg, langue du siteweb.
-    Return: code hexadécimal de la couleur éclaircie.
+    Args:
+        line: code hexadécimal de la couleur du contour à éclaircir.
+        lg: langue du siteweb.
+    Returns:
+        str: code hexadécimal de la couleur éclaircie.
     """
     r, v, b = hex_to_rgb(line, lg)
 
@@ -407,10 +423,11 @@ def fix_base_iris93(trim: str, lg: str) -> str:
     """
     Fonction permettant d'éclaircir la couleur du trim de l'iris de l'oeil
     (droit) 93 avec des facteurs fixes.
-    Args: 
-        a, code hexadécimal de la couleur à éclaircir.
-        lg, langue du siteweb.
-    Return: code hexadécimal de la couleur éclaircie.
+    Args:
+        trim: code hexadécimal de la couleur à éclaircir.
+        lg: langue du siteweb.
+    Returns:
+        str: code hexadécimal de la couleur éclaircie.
     """
     r_trim, g_trim, b_trim = hex_to_rgb(trim, lg)
 
@@ -418,7 +435,7 @@ def fix_base_iris93(trim: str, lg: str) -> str:
         """
         Sous-fonction permettant de modifier une partie du code RGB avec des
         facteurs fixes.
-        Args: c, partie du code RGB
+        Args:c, partie du code RGB
         """
         if c < 0x3F:
             return min(c + 0x3D, 0xFF)
@@ -440,10 +457,11 @@ def fix_trim_iris123(base: str, lg: str) -> str:
     """
     Fonction permettant de foncer la couleur de la base de l'iris de l'oeil
     (droit) 123 avec des facteurs fixes.
-    Args: 
-        a, code hexadécimal de la couleur à foncer.
-        lg, langue du siteweb.
-    Return: code hexadécimal de la couleur foncée.
+    Args:
+        base: code hexadécimal de la couleur à foncer.
+        lg: langue du siteweb.
+    Returns:
+        str: code hexadécimal de la couleur foncée.
     """
     r_base, g_base, b_base = hex_to_rgb(base, lg)
 
@@ -451,7 +469,7 @@ def fix_trim_iris123(base: str, lg: str) -> str:
         """
         Sous-fonction permettant de déterminer le quotient de la division
         euclidienne d'une partie du code RGB par 5.
-        Args: c, partie du code RGB
+        Args:c, partie du code RGB
         """
         return max(c // 5, 0)
 
@@ -470,10 +488,10 @@ def fix_shade_mouth72(main: str, lg: str) -> str:
     """
     Fonction permettant de foncer la couleur de la base de la bouche 72 avec un
     facteur fixe de 0,66.
-    Args: 
-        a, code hexadécimal de la couleur à foncer.
+    Args:
+        main: code hexadécimal de la couleur à foncer.
         lg, langue du siteweb.
-    Return: code hexadécimal de la couleur foncée.
+    Returns: code hexadécimal de la couleur foncée.
     """
     r_main, g_main, b_main = hex_to_rgb(main, lg)
 
@@ -492,10 +510,11 @@ def fix_shade_mouth102(main: str, lg: str) -> str:
     """
     Fonction permettant de foncer la couleur de la base de la bouche 102 avec
     des facteurs fixes.
-    Args: 
-        a, code hexadécimal de la couleur à foncer.
-        lg, langue du siteweb.
-    Return: code hexadécimal de la couleur foncée.
+    Args:
+        main: code hexadécimal de la couleur à foncer.
+        lg: langue du siteweb.
+    Returns:
+        str: code hexadécimal de la couleur foncée.
     """
     r_main, g_main, b_main = hex_to_rgb(main, lg)
 
@@ -510,14 +529,15 @@ def fix_shade_mouth102(main: str, lg: str) -> str:
     except Exception as e:
         raise Exception(f"{lb.get(lg).get("fix_shade_mouth102")} {e}")
 
-def fix_trim1_jacket61(main: str, lg) -> str:
+def fix_trim1_jacket61(main: str, lg: str) -> str:
     """
     Fonction permettant de foncer la couleur de la base de la veste 61 avec des
     facteurs fixes.
-    Args: 
-        a, code hexadécimal de la couleur à foncer.
-        lg, langue du siteweb.
-    Return: code hexadécimal de la couleur foncée.
+    Args:
+        main: code hexadécimal de la couleur à foncer.
+        lg: langue du siteweb.
+    Returns: 
+        str: code hexadécimal de la couleur foncée.
     """
     r_main, g_main, b_main = hex_to_rgb(main, lg)
 
@@ -536,10 +556,12 @@ def fix_x_y_l_prop(x_gc: str, y_gc: str, lg: str) -> tuple:
     """
     Fonction permettant d'adapter les coordoonées x et y GC à celles GL2 pour
     l'accessoire gauche.
-    Args: 
-        x, y ; coordonnées de l'accessoire gauche GC.
-        lg, langue du siteweb.
-    Return: tuple, coordonnées de l'accessoire gauche GL2.
+    Args:
+        x: coordonnée x de l'accessoire gauche GC.
+        y: coordonnée y de l'accessoire gauche GC.
+        lg: langue du siteweb.
+    Returns: 
+        tuple: coordonnées de l'accessoire gauche GL2.
     """
     x_gc, y_gc = int(x_gc), int(y_gc)
 
@@ -560,10 +582,12 @@ def fix_x_y_r_prop(x_gc: str, y_gc: str, lg: str) -> tuple:
     """
     Fonction permettant d'adapter les coordoonées x et y GC à celles GL2 pour
     l'accessoire droit.
-    Args: 
-        x, y ; coordonnées de l'accessoire droit GC.
-        lg, langue du siteweb.
-    Return: tuple, coordonnées de l'accessoire droit GL2.
+    Args:
+        x: coordonnée x de l'accessoire droit GC.
+        y: coordonnée y de l'accessoire droit GC.
+        lg: langue du siteweb.
+    Returns:
+        tuple: coordonnées de l'accessoire droit GL2.
     """
     x_gc, y_gc = int(x_gc), int(y_gc)
 
@@ -584,11 +608,12 @@ def fix_color_effect(color_5: str, effect_tint_color: str, tint: str, lg: str) -
     """
     Fonction permettant de faire une interpolation linéaire entre 2 couleurs.
     Args:
-        color, code hexadécimal de la couleur à interpoler à 5%.
-        effect_tint_color, code hexadécimal de la couleur cible.
-        tint, valeur de la teinte.
-        lg, langue du siteweb.
-    Return: code hexadécimal de la couleur interpolée.
+        color: code hexadécimal de la couleur à interpoler à 5%.
+        effect_tint_color: code hexadécimal de la couleur cible.
+        tint: valeur de la teinte.
+        lg: langue du siteweb.
+    Returns:
+        str: code hexadécimal de la couleur interpolée.
     """
     t = tint / 20
 
@@ -624,10 +649,11 @@ def fix_trim_skin(base: str, lg: str) -> str:
     """
     Fonction permettant de faire une interpolation linéaire entre une couleur
     et le noir.
-    Args: 
-        base, code hexadécimal de la couleur à interpoler.
-        lg, langue du siteweb.
-    Return: code hexadécimal de la couleur interpolée.
+    Args:
+        base: code hexadécimal de la couleur à interpoler.
+        lg: langue du siteweb.
+    Returns:
+        str: code hexadécimal de la couleur interpolée.
     """
     r, g, b = hex_to_rgb(base, lg)
     pourcentage = 5
@@ -647,10 +673,11 @@ def create_message(data_gc: dict, lg: str) -> str:
     """
     Fonction permettant de faire un message d'alerte sur les différences notables
     lors de la converstion.
-    Args: 
-        data_gc, dictionnaire des données du personnage.
-        lg, langue du siteweb.
-    Return: message d'alerte.
+    Args:
+        data_gc: dictionnaire des données du personnage.
+        lg: langue du siteweb.
+    Returns:
+        str: message d'alerte.
     """
     absence = ""
     difference = ""
@@ -838,3 +865,24 @@ def create_message(data_gc: dict, lg: str) -> str:
         return message
     except Exception as e:
         raise Exception(f"{lb.get(lg).get("create_message")} {e}")
+    
+def lire_fichier_static(nom_fichier: str) -> dict:
+    """
+    Fonction permettant d'ouvrir un fichier dans static depuis fct_gc_to_gl2_body.
+    Args:
+        nom_fichier: nom du fichier à ouvrir.
+    Returns:
+        dict: contenu du fichier JSON.
+    """
+    # Construit le chemin vers le fichier dans static/
+    current_file = Path(__file__).resolve()
+    static_dir = current_file.parent.parent / 'static'
+    fichier_path = static_dir / nom_fichier
+
+    # Vérifie que le fichier existe
+    if not fichier_path.exists():
+        raise FileNotFoundError(f"Le fichier {fichier_path} n'existe pas.")
+
+    # Lit le fichier JSON
+    with open(fichier_path, 'r', encoding='utf-8') as f:
+        return json.load(f)
