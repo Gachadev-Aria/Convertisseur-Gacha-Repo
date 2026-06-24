@@ -17,10 +17,11 @@ def fix_height(a: str, lg: str) -> str:
     """
     Fonction permettant d'adapter la valeur de la taille GC à la taille GL2.
     11 est la taille minimum dans GC contrairement à 1 dans GL2.
-    Args: 
-        a, valeur de la taille GC.
-        lg, langue du siteweb.
-    Return: valeur de la taille GL2
+    Args:
+        a: valeur de la taille GC.
+        lg: langue du siteweb.
+    Returns:
+        str: valeur de la taille GL2.
     """
     if int(a) > 10:
         z = int(a) - 10
@@ -35,10 +36,11 @@ def fix_xs_height(a: str, lg: str) -> str:
     """
     Fonction permettant d'adapter la valeur de l'échelle de la  taille GC 
     à celle GL2.
-    Args: 
-        a, valeur de l'échelle de la taille GC.
-        lg, langue du siteweb.
-    Return: valeur de l'échelle de la taille GL2
+    Args:
+        a: valeur de l'échelle de la taille GC.
+        lg: langue du siteweb.
+    Returns:
+        str: valeur de l'échelle de la taille GL2
     """
     dico_xs_height = { 
         25: 1, 24: 2, 23: 3, 22: 4, 21: 5, 11: 6, 12: 7, 13: 8, 14: 9, 15: 10, 
@@ -57,10 +59,11 @@ def fix_xs_height(a: str, lg: str) -> str:
 def fix_skin_colors(data_gc: dict, lg: str) -> tuple:
     """
     Fonction permettant retourner les couleurs de la peau GC dans GL2.
-    Args: 
-        data_gc, dictionnaire des données du peronnage.
-        lg, langue du siteweb.
-    Return: codes hexadécimaux des couleurs de la peau
+    Args:
+        data_gc: dictionnaire des données du peronnage.
+        lg: langue du siteweb.
+    Returns:
+        tuple: codes hexadécimaux des couleurs de la peau.
     """
     base = data_gc.get('main_skin')
     trim = fix_trim_skin(base, lg)
@@ -76,10 +79,11 @@ def fix_headshape(a: str, lg: str) -> str:
     Fonction permettant d'adapter la valeur du menton GC à la forme de la tête
     GL2.
     Il existe seulement 5 mentons transcribles dans GL2.
-    Args: 
-        a, valeur du menton GC.
-        lg, langue du siteweb.
-    Return: valeur de la forme de la tête GL2
+    Args:
+        a: valeur du menton GC.
+        lg: langue du siteweb.
+    Returns:
+        str: valeur de la forme de la tête GL2.
     """
 
     dico_headshape = { 1: 2, 2: 4, 3: 6, 4: 8, 10: 9 }
@@ -97,11 +101,12 @@ def fix_ears(question: str, data_gc: dict, lg: str) -> tuple:
     """
     Fonction permettant de déterminer la valeur des oreilles GL2 grâce aux à
     certaines caractéristiques GC.
-    Args: 
-        question, "Le personnage a-t-il des oreilles humaines ou non ?"
-        data_gc, dictionnaire des données du peronnage.
-        lg, langue du siteweb.
-    Return: valeurs des oreilles et leurs caractéristiques GL2.
+    Args:
+        question: "Le personnage a-t-il des oreilles humaines ou non ?"
+        data_gc: dictionnaire des données du peronnage.
+        lg: langue du siteweb.
+    Returns:
+        tuple: valeurs des oreilles et leurs caractéristiques GL2.
     """
     z1 = z2 = 1
     x1 = x2 = y1 = y2 = '0'
@@ -250,11 +255,12 @@ def fix_shadow(shadow: str, data_gc: dict, lg: str) -> tuple:
     """
     Fonction permettant d'adapter l'ombre GC à celle GL2.
     Toutes les ombres GC sont la 1ère ombre GL2.
-    Args: 
-        shadow, valeur de l'ombre GC.
-        data_gc, dictionnaire des données du peronnage.
-        lg, langue du siteweb.
-    Return: caractéristiques de l'ombre GL2.
+    Args:
+        shadow: valeur de l'ombre GC.
+        data_gc: dictionnaire des données du peronnage.
+        lg: langue du siteweb.
+    Returns:
+        tuple: caractéristiques de l'ombre GL2.
     """
     a = int(shadow)
     base = data_gc.get('main_shadow')
@@ -335,13 +341,14 @@ def fix_shadow(shadow: str, data_gc: dict, lg: str) -> tuple:
 
 def fix_hand(r: str, l: str, data_gc: dict, lg: str) -> tuple:
     """
-    Fonction permettant d'adapter la valeur des mains droite et gauche GC dans
-    GL2.
-    Args: 
-        r, l; valeur des mains droite et gauche GC.
-        data_gc, dictionnaire des éléments du personnage.
-        lg, langue du siteweb.
-    Return: valeur des mains droite et gauche GL2.
+    Fonction permettant d'adapter la valeur des mains droite et gauche GC dans GL2.
+    Args:
+        r: valeur de la main droite GC.
+        l: valeur de la main gauche GC.
+        data_gc: dictionnaire des éléments du personnage.
+        lg: langue du siteweb.
+    Returns:
+        tuple: valeur des mains droite et gauche GL2.
     """
     x_l = x_r = y_l = y_r = rotation_l = rotation_r = '0'
     ys_l = ys_r = xs_l = xs_r = '20'
@@ -368,16 +375,14 @@ def fix_hand(r: str, l: str, data_gc: dict, lg: str) -> tuple:
 
 def fix_forearms(question_l: str, question_r: str, data_gc: dict, lg: str) -> tuple:
     """
-    Fonction permettant de positionner les avant-bras droit et gauche GC dans
-    GL2.
+    Fonction permettant de positionner les avant-bras droit et gauche GC dans GL2.
     Args:
-        question_l, "S'il n'a pas l'avant-bras de devant, les vêtements sont-ils
-            présents ?"
-        question_r, "S'il n'a pas l'avant-bras de derrière, les vêtements
-            sont-ils présents ?"
-        data_gc, dictionnaire des données du peronnage.
-        lg, langue du siteweb.
-    Return: caractéristiques des avant-bras droit et gauche GL2.
+        question_l: "S'il n'a pas l'avant-bras de devant, les vêtements sont-ils présents ?"
+        question_r: "S'il n'a pas l'avant-bras de derrière, les vêtements sont-ils présents ?"
+        data_gc: dictionnaire des données du peronnage.
+        lg: langue du siteweb.
+    Returns:
+        tuple: caractéristiques des avant-bras droit et gauche GL2.
     """
     x_l, y_l, rotat_l = '1', '0', '0'
     xs_l, ys_l = '20', '20'
@@ -403,12 +408,11 @@ def fix_arms(question_l_arm: str, question_r_arm: str, data_gc: dict, lg: str) -
     """
     Fonction permettant de positionner les bras droit et gauche GC dans GL2.
     Args:
-        question_l_arm, "S'il n'a pas le bras de devant, les vêtements sont-ils
-            présents ?"
-        question_r_arm, "S'il n'a pas le bras de derrière, les vêtements sont-ils
-            présents ?"
-        lg, langue du siteweb.
-    Return: caractéristiques des bras droit et gauche GL2.
+        question_l_arm: "S'il n'a pas le bras de devant, les vêtements sont-ils présents ?"
+        question_r_arm: "S'il n'a pas le bras de derrière, les vêtements sont-ils présents ?"
+        lg: langue du siteweb.
+    Returns:
+        tuple: caractéristiques des bras droit et gauche GL2.
     """
     x_l, y_l, rotat_l = '1', '0', '0'
     xs_l, ys_l = '20', '20'
@@ -436,13 +440,12 @@ def fix_thighs(question_l: str, question_r: str, data_gc: dict, lg: str) -> tupl
     """
     Fonction permettant de positionner les cuisses droite et gauche GC dans GL2.
     ARgs:
-        question_l, "S'il n'a pas la cuisse de devant, les vêtements sont-ils
-            présents ?"
-        question_r, "S'il n'a pas la cuisse de derrière, les vêtements sont-ils
-            présents ?"
-        data_gc, dictionnaire des données du peronnage.
-        lg, langue du siteweb.
-    Return: caractéristiques des cuisses droite et gauche GL2.
+        question_l: "S'il n'a pas la cuisse de devant, les vêtements sont-ils présents ?"
+        question_r: "S'il n'a pas la cuisse de derrière, les vêtements sont-ils présents ?"
+        data_gc: dictionnaire des données du peronnage.
+        lg: langue du siteweb.
+    Returns:
+        tuple: caractéristiques des cuisses droite et gauche GL2.
     """
     x_l, y_l, rotat_l = '0', '0', '0'
     xs_l, ys_l = '20', '20'
@@ -468,13 +471,12 @@ def fix_calfs(question_l_calf: str, question_r_calf: str, data_gc: dict, lg: str
     """
     Fonction permettant de positionner les mollets droit et gauche GC dans GL2.
     Args:
-        question_l_calf, "S'il n'a pas le mollet de devant, les vêtements sont-ils
-            présents ?"
-        question_r_calf, "S'il n'a pas le mollet de derrière, les vêtements sont-ils
-            présents ?"
-        data_gc, dictionnaire des données du peronnage.
-        lg, langue du siteweb.
-    Return: tuple, caractéristiques des mollets droit et gauche GL2.
+        question_l_calf: "S'il n'a pas le mollet de devant, les vêtements sont-ils présents ?"
+        question_r_calf: "S'il n'a pas le mollet de derrière, les vêtements sont-ils présents ?"
+        data_gc: dictionnaire des données du peronnage.
+        lg: langue du siteweb.
+    Returns:
+        tuple: caractéristiques des mollets droit et gauche GL2.
     """
     x_l, y_l, rotat_l = '-1', '0', '0'
     xs_l, ys_l = '20', '20'
@@ -500,10 +502,11 @@ def fix_head(question: str, data_gc: dict, lg) -> tuple:
     """
     Fonction permettant de positionner la tête GC dans GL2.
     Args:
-        question, "Si sa tête n'est pas présente, les cheveux, le visage et les
-            accessoires sont-ils présents ?"
-        data_gc, dictionnaire des données du peronnage.
-    Return: tuple, caractéristiques de la tête GL2.
+        question: "Si sa tête n'est pas présente, les cheveux, le visage et les accessoires sont-ils présents ?"
+        data_gc: dictionnaire des données du peronnage.
+        lg: langue du siteweb.
+    Returns:
+        tuple: caractéristiques de la tête GL2.
     """
     x, y = '0', '0'
     ys = '20'
@@ -526,11 +529,12 @@ def fix_torso(question: str, data_gc: dict, lg: str) -> tuple:
     """
     Fonction permettant de positionner le torse GC dans GL2.
     Args:
-        question, "Si le torse n'est pas présent, les vêtements sont-ils
+        question: "Si le torse n'est pas présent, les vêtements sont-ils
             présents ?"
-        data_gc, dictionnaire des données du peronnage.
-        lg, langue du siteweb.
-    Return: caractéristiques du torse GL2.
+        data_gc: dictionnaire des données du peronnage.
+        lg: langue du siteweb.
+    Returns:
+        tuple: caractéristiques du torse GL2.
     """
     x, y, rotat = '0', '0', '0'
     xs, ys = '20', '20'
@@ -548,10 +552,11 @@ def fix_blink(a: str, lg: str) -> str:
     """
     Fonction permettant d'adapter la valeur du clignement des yeux GC à
     celle GL2.
-    Args: 
-        a, valeur du clignement GC.
-        lg, langue du siteweb.
-    Return: valeur du clignement GL2.
+    Args:
+        a: valeur du clignement GC.
+        lg: langue du siteweb.
+    Returns:
+        str: valeur du clignement GL2.
     """
     dico_blink = { 0: 0, 5: 5, 3: 4, 2: 3, 1: 1, 4: 2, 6: 6 }
 
@@ -564,12 +569,12 @@ def fix_ani_hair_cape_tail_wings(a: str, lg: str) -> str:
     """
     Fonction permettant d'adapter la valeur de l'animation des cheveux de devant
     et de derrière, de la cape,  de la queue et des ailes à celle GL2.
-    Args: 
-        a, valeur de l'animation des cheveux de devant ou de derrière, de la cape, 
-            de la queue ou des ailes GC.
-        lg, langue du siteweb.
-    Return: valeur de l'animation des cheveux de devant ou de derrière, de la
-        cape, de la queue ou des ailes GL2.
+    Args:
+        a: valeur de l'animation des cheveux de devant ou de derrière, de la cape, de la queue ou des ailes GC.
+        lg: langue du siteweb.
+    Returns:
+        str: valeur de l'animation des cheveux de devant ou de derrière, de la
+            cape, de la queue ou des ailes GL2.
     """
     dico_ani_hair_cape_tail_wings = { 0: 0, 3: 3, 5: 2, 7: 3 }
 
@@ -581,10 +586,11 @@ def fix_ani_hair_cape_tail_wings(a: str, lg: str) -> str:
 def fix_skin_display(data_gc: dict, lg: str) -> str:
     """
     Fonction permettant traduire l'affichage ou non du corps GC dans GL2.
-    Args: 
-        data_gc, dictionnaire des données du peronnage.
-        lg, langue du siteweb.
-    Return: valeur de l'affichage ou non du corps dans GL2.
+    Args:
+        data_gc: dictionnaire des données du peronnage.
+        lg: langue du siteweb.
+    Returns:
+        str: valeur de l'affichage ou non du corps dans GL2.
     """
     skin_display = 0
     display = [
@@ -635,10 +641,11 @@ def fix_skin_display(data_gc: dict, lg: str) -> str:
 def fix_face_layer(a: str, lg: str) -> str:
     """
     Fonction permettant traduire l'affichage des parties du viasge GC dans GL2.
-    Args: 
-        a, valeur de l'affichage des parties du visage.
-        lg, langue du siteweb.
-    Return: valeur de l'affichage des parties du visage GL2.
+    Args:
+        a: valeur de l'affichage des parties du visage.
+        lg: langue du siteweb.
+    Returns:
+        str: valeur de l'affichage des parties du visage GL2.
     """
     dico_face_layer = { 1: 3, 2: 1, 3: 2 }
 
@@ -650,10 +657,11 @@ def fix_face_layer(a: str, lg: str) -> str:
 def fix_line_opacity(a: str, lg: str) -> str:
     """
     Fonction permettant traduire l'affichage des lignes de dessin GC dans GL2.
-    Args: 
-        a, valeur binaire de la présence ou non des outlines.
-        lg, langue du siteweb.
-    Return: valeur de l'opacité des lignes GL2.
+    Args:
+        a: valeur binaire de la présence ou non des outlines.
+        lg: langue du siteweb.
+    Returns:
+        str: valeur de l'opacité des lignes GL2.
     """
     try:
         if a == '0':
@@ -668,15 +676,17 @@ def custom_pose(a: str, questions: dict, data_gc: dict, lg: str) -> str:
     """
     Fonction permettant traduire la pose GC dans GL2.
     Args:
-        a, valeur de la pose.
-        questions, reponses aux questions concernant le corps.
-        data_gc, dictionnaire des données du peronnage.
-        lg, langue du siteweb.
-    Return: caractéristiques de la pose GL2.
+        a: valeur de la pose.
+        questions: réponses aux questions concernant le corps.
+        data_gc: dictionnaire des données du peronnage.
+        lg: langue du siteweb.
+    Returns:
+        str: caractéristiques de la pose GL2.
     """
     
     try:
-        with open("..\static\GC_poses.txt", "r", encoding="utf-8-sig") as fichier:
+        chemin = "../../static/GC_poses.txt"
+        with open(chemin, "r", encoding="utf-8-sig") as fichier:
             contenu = fichier.read()
 
         poses_base = ast.literal_eval(contenu)
