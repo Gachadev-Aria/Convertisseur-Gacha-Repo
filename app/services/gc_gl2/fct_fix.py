@@ -865,24 +865,3 @@ def create_message(data_gc: dict, lg: str) -> str:
         return message
     except Exception as e:
         raise Exception(f"{lb.get(lg).get("create_message")} {e}")
-    
-def lire_fichier_static(nom_fichier: str) -> dict:
-    """
-    Fonction permettant d'ouvrir un fichier dans static depuis fct_gc_to_gl2_body.
-    Args:
-        nom_fichier: nom du fichier à ouvrir.
-    Returns:
-        dict: contenu du fichier JSON.
-    """
-    # Construit le chemin vers le fichier dans static/
-    current_file = Path(__file__).resolve()
-    static_dir = current_file.parent.parent / 'static'
-    fichier_path = static_dir / nom_fichier
-
-    # Vérifie que le fichier existe
-    if not fichier_path.exists():
-        raise FileNotFoundError(f"Le fichier {fichier_path} n'existe pas.")
-
-    # Lit le fichier JSON
-    with open(fichier_path, 'r', encoding='utf-8') as f:
-        return json.load(f)
