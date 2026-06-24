@@ -319,7 +319,7 @@ def fix_r_eye(a: str, data_gc: dict, lg: str) -> tuple:
     if int(a) in [99, 100, 101]:
         z = int(a) - 40
     if int(a) == 103:
-        z + 113
+        z = int(a) + 113
     if 104 <= int(a) <= 119 and int(a) != 106:
         z = int(a) - 42
     if int(a) == 120:
@@ -355,7 +355,7 @@ def fix_r_eye(a: str, data_gc: dict, lg: str) -> tuple:
     if int(a) == 8:
         x, y, xs, ys = int(x) + 2, int(y) + 2, int(xs) - 2, int(ys) + 2
     if int(a) == 9:
-        x, y, xs, ys = int(x) + 2, int(xs) - 1, int(ys) + 2
+        x, xs, ys = int(x) + 2, int(xs) - 1, int(ys) + 2
     if int(a) == 10:
         xs, ys =int(xs) - 1, int(ys) + 1
     if int(a) == 11:
@@ -445,7 +445,7 @@ def fix_r_eye(a: str, data_gc: dict, lg: str) -> tuple:
     if int(a) == 56:
         x, y, xs, ys = int(x) - 1, int(y) - 5, int(xs) - 2, int(ys) + 1
     if int(a) == 57:
-        x, y, xs, ys = int(y) - 5, int(xs) - 2, int(ys) + 1
+        y, xs, ys = int(y) - 5, int(xs) - 2, int(ys) + 1
     if int(a) == 58:
         x, y, xs, ys = int(x) + 1, int(y) - 5, int(xs) - 2, int(ys) + 2
     if int(a) == 59:
@@ -574,7 +574,7 @@ def fix_r_eye(a: str, data_gc: dict, lg: str) -> tuple:
         base = trim = line = data_gc.get('outline_r_eye')
         scelera = data_gc.get('main_r_eye')
     if int(a) == 120:
-        x, y, xs, ys = int(x) - 1, int(y) - 3, int(xs) - 4, int(xs) + 2
+        x, y, xs, ys = int(x) - 1, int(y) - 3, int(xs) - 4, int(ys) + 2
     if int(a) == 121:
         x, y, xs, ys = int(x) + 1, int(y) - 3, int(xs) - 3, int(ys) + 2
     if int(a) == 122:
@@ -1612,9 +1612,7 @@ def fix_eyes_highlight(a: str, data_gc: dict, lg: str) -> tuple:
             z, x, y, xs, ys = 3, '-16', '-21', '22', '25'
         if a == 14:
             z, y, ys = 3, '1', '16'
-        if a == 15:
-            z, x, xs, ys = 1, '-5', '23', '14'
-        if a == 15:
+        if a in [15, 16]:
             z, x, xs, ys = 1, '-5', '23', '14'
         if a == 17:
             z, x, rotat, xs, ys = 4, '-3', '345', '25', '21'
@@ -1723,7 +1721,7 @@ def fix_eyes_highlight(a: str, data_gc: dict, lg: str) -> tuple:
         if a == 113:
             z, x, y, xs, ys = 44, '9', '-14', '-16', '23'
         if a == 114:
-            x, ys = 3, '-5', '13'
+            z, x, ys = 3, '-5', '13'
         if a in [115, 119, 120, 122, 124]:
             z = 0
         if a == 116:
@@ -1731,7 +1729,7 @@ def fix_eyes_highlight(a: str, data_gc: dict, lg: str) -> tuple:
         if a == 117:
             z, x, y, ys = 1, '-3', '-3', '18'
         if a == 118:
-            z, x, y, xs, ys = 6, '-3', '-4', '25', '26'
+            z, x, y, xs, ys = 6, '-3', '-4', '25', "26"
         if a == 121:
             z, x, y, rotat, xs, ys = 39, '1', '-6', '36', '8', '7'
         if a == 123:
@@ -1938,7 +1936,7 @@ def fix_r_eye_highlight(a: str, data_gc: dict, lg: str) -> tuple:
         if a == 126:
             z, x, y, xs, ys = 43, '5', '1', '11', '13'
         if a in [127, 128]:
-            z, x, y, xs, ys = '3', '-2', '14', '11'
+            z, x, y, xs, ys = 3, '3', '-2', '14', '11'
         if a == 129:
             z, x, y, rotat, xs, ys = 3, '-1', '-2', '22', '14', '10'
         if a == 130:
@@ -1952,7 +1950,7 @@ def fix_r_eye_highlight(a: str, data_gc: dict, lg: str) -> tuple:
         if a == 134:
             z, x, y, xs, ys = 4, '2', '3', '13', '13'
         if a == 135:
-            z, x, y, xs, ys = '-3', '4', '15', '13'
+            z, x, y, xs, ys = 1, '-3', '4', '15', '13'
 
     else:
         z = 0
@@ -2011,7 +2009,7 @@ def fix_pupils(a: str, data_gc: dict, lg: str) -> tuple:
         if b == 1:
             x, y, xs, ys = x + 1, y + 1, xs - 7, ys - 2
         if b == 2:
-            x, y, xs, ys = xs - 6, ys - 1
+            xs, ys = xs - 6, ys - 1
     if a == 5:
         xs = xs + 3
     if a == 6:
@@ -2033,7 +2031,7 @@ def fix_pupils(a: str, data_gc: dict, lg: str) -> tuple:
     if a == 11:
         if b == 1:
             y, xs, ys = y + 1, xs - 4, ys - 3
-    if a == 11 and b == 2 or a == 70:
+    if (a == 11 and b == 2) or (a == 70):
         y, xs, ys = y + 2, xs - 4, ys - 3
     if a == 12:
         y, xs, ys = y + 1, xs - 5, ys - 3 
@@ -2258,14 +2256,14 @@ def fix_r_pupil(a: str, data_gc: dict, lg: str) -> tuple:
         if b == 1:
             y, xs, ys = y - 1, xs - 4, ys - 7
         if b == 2:
-            x, y, ys, xs = x - 3, y - 3, xs - 4, ys - 7
+            x, y, xs, ys = x - 3, y - 3, xs - 4, ys - 7
     if a == 24:
         y, xs, ys = y + 1, xs + 4, ys - 5
     if a == 27:
         if b == 1:
-            x, y, ys, xs = x - 1, y + 3, xs + 5, ys - 7
+            x, y, xs, ys = x - 1, y + 3, xs + 5, ys - 7
         if b == 2:
-            x, y, ys, xs = x - 3, y + 3, xs + 5, ys - 7
+            x, y, xs, ys = x - 3, y + 3, xs + 5, ys - 7
     if a == 30:
         xs, ys = xs + 3, ys - 7
     if a == 31:
