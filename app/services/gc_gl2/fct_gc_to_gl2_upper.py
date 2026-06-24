@@ -17,9 +17,9 @@ def fix_shirt(a: str, data_gc: dict, lg: str) -> tuple:
     """
     Fonction permettant de transcrire la valeur du haut GC dans GL2.
     Args: 
-        a, valeur du haut GC.
-        data_gc, dictionnaire des données du peronnage.
-        lg, langue du siteweb.
+        a: valeur du haut GC.
+        data_gc: dictionnaire des données du peronnage.
+        lg: langue du siteweb.
     Return: valeur du haut GL2 et de sa longueur GL2 et leurs caractéristiques.
     """
 
@@ -121,9 +121,9 @@ def fix_jacket(a: str, data_gc: dict, lg: str) -> tuple:
     """
     Fonction permettant de transcrire la valeur de la veste GC dans GL2.
     Args: 
-        a, valeur de la veste GC.
-        data_gc, dictionnaire des données du peronnage.
-        lg, langue du siteweb.
+        a: valeur de la veste GC.
+        data_gc: dictionnaire des données du peronnage.
+        lg: langue du siteweb.
     Return: valeur de la veste GL2 et de sa longueur GL2 et leurs
         caractéristiques.
     """
@@ -178,9 +178,9 @@ def fix_sleeve(a: str, data_gc: dict, lg: str) -> tuple:
     """
     Fonction permettant de transcrire la valeur du manche (droit) GC dans GL2.
     Args: 
-        a, côté du manche ("sleeves" ou "r_sleeve") GC.
-        data_gc, dictionnaire des données du peronnage.
-        lg, langue du siteweb.
+        a: côté du manche ("sleeves" ou "r_sleeve") GC.
+        data_gc: dictionnaire des données du peronnage.
+        lg: langue du siteweb.
     Return: tuple, valeur du manche (droit) GL2 et ses caractéristiques.
     """
     if a == 'sleeves':
@@ -214,9 +214,9 @@ def fix_glove(a: str, data_gc: dict, lg: str) -> tuple:
     """
     Fonction permettant de transcrire la valeur du gant (droit) GC dans GL2.
     Args: 
-        a, côté du gant ("gloves" ou "r_glove") GC.
-        data_gc, dictionnaire des données du peronnage.
-        lg, langue du siteweb.
+        a: côté du gant ("gloves" ou "r_glove") GC.
+        data_gc: dictionnaire des données du peronnage.
+        lg: langue du siteweb.
     Return: tuple, valeur du gant (droit) GL2 et ses caractéristiques.
     """
 
@@ -251,9 +251,9 @@ def fix_wrist(a: str, data_gc: dict, lg: str) -> tuple:
     Fonction permettant de transcrire la valeur de l'accessoire du poignet
     (droit) GC dans GL2.
     Args: 
-        a, côté de l'accessoire du poignet ("wrists" ou "r_wrist") GC.
-        data_gc, dictionnaire des données du peronnage.
-        lg, langue du siteweb.
+        a: côté de l'accessoire du poignet ("wrists" ou "r_wrist") GC.
+        data_gc: dictionnaire des données du peronnage.
+        lg: langue du siteweb.
     Return: tuple, valeur de l'accessoire du poignet (droit) GL2 et ses
     caractéristiques.
     """
@@ -295,9 +295,9 @@ def fix_shoulder(a: str, data_gc: dict, lg: str) -> tuple:
     Fonction permettant de transcrire la valeur de l'accessoire de l'épaule
     (droite) GC dans GL2.
     Args: 
-        a, côté de l'accessoire de l'épaule ("shoulders" ou "r_shoulder") GC.
-        data_gc, dictionnaire des données du peronnage.
-        lg, langue du siteweb.
+        a: côté de l'accessoire de l'épaule ("shoulders" ou "r_shoulder") GC.
+        data_gc: dictionnaire des données du peronnage.
+        lg: langue du siteweb.
     Return: valeur de l'accessoire de l'épaule (droite) GL2 et ses caractéristiques.
     """
     if a == 'shoulders':
