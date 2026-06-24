@@ -685,7 +685,7 @@ def custom_pose(a: str, questions: dict, data_gc: dict, lg: str) -> str:
     """
     
     try:
-        chemin = "../../static/GC_poses.txt"
+        chemin = lire_fichier_static("GC_poses.json")
         with open(chemin, "r", encoding="utf-8-sig") as fichier:
             contenu = fichier.read()
 
