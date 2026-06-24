@@ -16,11 +16,13 @@ from random import choice
 def fix_shirt(a: str, data_gc: dict, lg: str) -> tuple:
     """
     Fonction permettant de transcrire la valeur du haut GC dans GL2.
-    Args: 
+    Args:
         a: valeur du haut GC.
         data_gc: dictionnaire des données du peronnage.
         lg: langue du siteweb.
-    Return: valeur du haut GL2 et de sa longueur GL2 et leurs caractéristiques.
+
+    Returns:
+        tuple: liste des caractéristiques du haut en GL2.
     """
 
     a = int(a)
@@ -41,15 +43,13 @@ def fix_shirt(a: str, data_gc: dict, lg: str) -> tuple:
         z1, z2 = a, 2
     if a in [12, 13, 14, 15]:
         z1, z2 = a, 0
-    if a in [19, 21, 22, 23]:
-        z1, z2 = a - 1, 0
     if a == 16:
         z1, z2 = a, 3
     if a == 17:
         z1, z2 = a, 4
     if a == 18:
         z1, z2 = a - 1, 5
-    if a in [19, 21, 22, 23, 28, 29, 30, 59] or 33 <= a <= 47 or 50 <= a <= 57:
+    if a in [19, 21, 22, 23, 25, 26, 28, 29, 30, 59] or 33 <= a <= 47 or 50 <= a <= 57:
         z1, z2 = a - 1, 0
     if a == 20:
         z1, z2 = a - 1, 6
@@ -124,8 +124,8 @@ def fix_jacket(a: str, data_gc: dict, lg: str) -> tuple:
         a: valeur de la veste GC.
         data_gc: dictionnaire des données du peronnage.
         lg: langue du siteweb.
-    Return: valeur de la veste GL2 et de sa longueur GL2 et leurs
-        caractéristiques.
+    Returns:
+        tuple: liste des caractéristiques de la veste en GL2.
     """
     a = int(a)
     x2, y2, rotation2 = '0', '0', '0'
@@ -177,11 +177,12 @@ def fix_jacket(a: str, data_gc: dict, lg: str) -> tuple:
 def fix_sleeve(a: str, data_gc: dict, lg: str) -> tuple:
     """
     Fonction permettant de transcrire la valeur du manche (droit) GC dans GL2.
-    Args: 
+    Args:
         a: côté du manche ("sleeves" ou "r_sleeve") GC.
         data_gc: dictionnaire des données du peronnage.
         lg: langue du siteweb.
-    Return: tuple, valeur du manche (droit) GL2 et ses caractéristiques.
+    Returns:
+        tuple: liste des caractéristiques du manche (droit) en GL2.
     """
     if a == 'sleeves':
         b = int(data_gc.get('sleeves'))
@@ -213,11 +214,12 @@ def fix_sleeve(a: str, data_gc: dict, lg: str) -> tuple:
 def fix_glove(a: str, data_gc: dict, lg: str) -> tuple:
     """
     Fonction permettant de transcrire la valeur du gant (droit) GC dans GL2.
-    Args: 
+    Args:
         a: côté du gant ("gloves" ou "r_glove") GC.
         data_gc: dictionnaire des données du peronnage.
         lg: langue du siteweb.
-    Return: tuple, valeur du gant (droit) GL2 et ses caractéristiques.
+    Returns:
+        tuple: liste des caractéristiques du gant (droit) en GL2.
     """
 
     dico_gloves = { 
@@ -250,12 +252,12 @@ def fix_wrist(a: str, data_gc: dict, lg: str) -> tuple:
     """
     Fonction permettant de transcrire la valeur de l'accessoire du poignet
     (droit) GC dans GL2.
-    Args: 
+    Args:
         a: côté de l'accessoire du poignet ("wrists" ou "r_wrist") GC.
         data_gc: dictionnaire des données du peronnage.
         lg: langue du siteweb.
-    Return: tuple, valeur de l'accessoire du poignet (droit) GL2 et ses
-    caractéristiques.
+    Returns:
+        tuple: liste des caractéristiques de l'accessoire du poignet (droit) en GL2.
     """
     if a == 'wrists':
         c = 'gloves'
@@ -294,11 +296,12 @@ def fix_shoulder(a: str, data_gc: dict, lg: str) -> tuple:
     """
     Fonction permettant de transcrire la valeur de l'accessoire de l'épaule
     (droite) GC dans GL2.
-    Args: 
+    Args:
         a: côté de l'accessoire de l'épaule ("shoulders" ou "r_shoulder") GC.
         data_gc: dictionnaire des données du peronnage.
         lg: langue du siteweb.
-    Return: valeur de l'accessoire de l'épaule (droite) GL2 et ses caractéristiques.
+    Returns:
+        tuple: liste des caractéristiques de l'accessoire de l'épaule (droite) en GL2.
     """
     if a == 'shoulders':
         b = data_gc.get('shoulders')
