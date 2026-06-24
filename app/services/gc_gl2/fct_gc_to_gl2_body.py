@@ -7,7 +7,7 @@ from app.services.gc_gl2.fct_fix import *
 from app.services.json import lb
 
     # Importation de module externe
-import ast
+import ast, os
 
 ### ----------------------------------------------------------------------- ###
                     ### Fonctions de convertion du corps ###
@@ -685,7 +685,7 @@ def custom_pose(a: str, questions: dict, data_gc: dict, lg: str) -> str:
     """
     
     try:
-        chemin = "app/services/static/GC_poses.json"
+        chemin = os.path.join('..', '..', 'static', 'GC_poses.txt')
         with open(chemin, "r", encoding="utf-8-sig") as fichier:
             contenu = fichier.read()
 
