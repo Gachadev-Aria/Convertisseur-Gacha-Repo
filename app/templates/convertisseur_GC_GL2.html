@@ -383,7 +383,7 @@
 			  	<form id="formOptions" class="form-horizontal">
 					<div class="question-container">
 						<p id="qpronoms">Quels sont les pronoms du personnage ?</p>
-						<textarea type="text" id="pronouns" name="pronouns" placeholder="Ex: elle" min="1" ></textarea>
+						<textarea type="text" id="pronouns" name="pronouns" placeholder="Ex: elle"></textarea>
 					</div>
 					
 					<div class="question-container">
@@ -395,7 +395,7 @@
 					
 					<div class="question-container">
 						<p id="qcustom_pose">Pour éviter de supprimer une de tes custom pose, tape un numéro de custom pose.</p>
-						<textarea type="text" id="custom_pose" name="custom_pose" placeholder="Ex: 18" min="1"></textarea>
+						<textarea type="text" id="custom_pose" name="custom_pose" placeholder="Ex: 18"></textarea>
 					</div>
 
 					<div class="question-container">
@@ -572,6 +572,7 @@
             <p id="stepCounter">1/3</p>
         </div>
     </div>
+
 		<script>
 			const modal = document.getElementById("tutorialModal");
 			const buttoninfo = document.getElementById("buttoninfo");
@@ -832,14 +833,14 @@
 					if (input.required && !input.value) {
 						errors.push(`Le champ ${input.name} est requis.`);
 					}
-					data[input.name] = input.value || (input.name === "custom_pose" ? "18" : "18");
+					data[input.name] = input.value || (input.name === "custom_pose" ? "18":"");
 				});
 
 				textInputs.forEach(input => {
 					if (input.required && !input.value.trim()) {
 						errors.push(`Le champ ${input.name} est requis.`);
 					}
-					data[input.name] = input.value.trim() || (input.name === "pronouns" ? "" : "");
+					data[input.name] = input.value.trim() || (input.name === "pronouns" ? "":"");
 				});
 
 				if (errors.length > 0) {
@@ -847,30 +848,32 @@
 					return;
 				}
 				console.log("Données envoyées :", { langue: langue, code_gc: codeGC, questions: data });
-				
 				// Envoie les données pour conversion et attend la réponse
-					const response = await fetch('/GC_GL2/convertir-GC-GL2', {
+					const response = await fetch('GC_GL2/convertir-GC-GL2', {
 						method: "POST",
 						headers: { "Content-Type": "application/json" },
-						body: JSON.stringify({ langue: langue, code_gc: codeGC, questions: data})
+						body: JSON.stringify({langue: langue, code_gc: codeGC, questions: data})
 					});
 
 					// Affiche le statut et le contenu brut
 					console.log("Statut HTTP :", response.status);
 					if (!response.ok) {
 						// Récupère le message d'erreur du backend
-						const errorData = await response.json();
-						resultat3Textarea = `${trad.erreur.conversion} ${errorData.error}\n\n`;
+						const errorData = await response.text();
+						resultat3Textarea = `${trad.erreur.reseau} ${errorData.error}\n\n`;
 						document.getElementById("resultat3Textarea").value = resultat3Textarea.trim();
 						return;
 					}
+
 					const text = await response.json();
+					console.log("Données reçues :", text);
 				
+					
 				try {
 					const retour = JSON.parse(text);
 
 					if (retour.error) {
-						resultat3Textarea += `${trad.code_gc_non_reçu}\n${retour.error}\n\n`;
+						resultat3Textarea += `${trad.code_gc_non_reçu} ${retour.error}\n\n`;
 					}
 				
 					// Ajoute le message si il existe
