@@ -30,6 +30,8 @@ Le projet a commencé au mois de novembre 2025.
 - **Frontend** : HTML, CSS, JavaScript
 - **Déploiement** : Render
 
+---
+
 ## 🤖 Utilisation de l'IA
 
 Ce projet a été développé avec l'aide d'outils d'intelligence artificielle (Mistral AI).
