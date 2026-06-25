@@ -865,13 +865,12 @@
 						return;
 					}
 
-					const text = await response.json();
-					console.log("Données reçues :", text);
+					const retour = await response.json();
+					console.log("Données reçues :", retour);
 				
 					
 				try {
-					const retour = JSON.parse(text);
-
+					
 					if (retour.error) {
 						resultat3Textarea += `${trad.code_gc_non_reçu} ${retour.error}\n\n`;
 					}
