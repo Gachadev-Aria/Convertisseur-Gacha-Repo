@@ -8,9 +8,13 @@ Le projet a commencé au mois de novembre 2025.
 ---
 
 ## 📸 Aperçu
-![Capture d'écran 1 du site](app/assets/capture1_site.png)
-![Capture d'écran 2 du site](app/assets/capture2_site.png)
-![Capture d'écran 3 du site](app/assets/capture3_site.png)
+### Accueil
+![Capture d'écran 1 du site](app/assets/capture_site_accueil.png)
+
+### Page secondaire
+![Capture d'écran 1 du site](app/assets/capture1_gc_gl2.png)
+![Capture d'écran 2 du site](app/assets/capture2_gc_gl2.png)
+![Capture d'écran 3 du site](app/assets/capture3_gc_gl2.png)
 
 ---
 
@@ -35,7 +39,7 @@ Ce projet a été développé avec l'aide d'outils d'intelligence artificielle (
 - La logique métier et les fonctionnalités principales.
 - Les tests et la documentation.
 
-**Licence** : [MIT](LICENSE) (ou autre licence choisie).
+**Licence** : [MIT](LICENSE).
 © 2026 [Aria](https://github.com/Gachadev-Aria)
 
 ---
