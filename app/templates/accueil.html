@@ -203,6 +203,8 @@
         .carousel-item {
             min-width: 100%;
             height: 100%;
+			overflow-y: auto; /* Always show vertical scrollbar */
+            overflow-x: hidden; /* Hide horizontal scrollbar */
         }
         /* Boutons de navigation */
         .carousel-control {
@@ -264,7 +266,7 @@
 
 	<div class="navbar">
 		<div>
-			<button class="tracked-button" data-action="button1_click" id="button1">Gacha Life à Gacha Club</button>
+			<button class="tracked-button" data-action="button1_click" id="button1" onclick="rediriger_GL_GC()">Gacha Life à Gacha Club</button>
 			<p id="suite1">A venir</p>
 		</div>
 		<div>
@@ -337,7 +339,7 @@
 					const data = await response.json();
 					window.doc = data;
 					window.index = data.index;
-					console.log("JSON chargé avec succès");
+					console.log("JSON chargé avec succès :", window.doc);
 				} catch (error) {
 					console.error("Erreur lors du chargement du JSON :", error);
 				}
@@ -417,6 +419,10 @@
 
 			function rediriger_GC_GL2() {
 				window.location.href = 'GC_GL2'
+			}
+
+			function rediriger_GL_GC() {
+				window.location.href = 'GL_GC'
 			}
 
 			const modal = document.getElementById("page+");
