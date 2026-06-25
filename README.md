@@ -1,4 +1,5 @@
-# 🌐 Convertisseur de code Gacha Club à Gacha Life 2
+# 🌐 Convertisseur de code interne Gacha
+# De Gacha Club à Gacha Life 2
 
 ## Description: 
 Un site web permettant de réussir l'exportation
@@ -25,10 +26,17 @@ Le projet a commencé au mois de novembre 2025.
 - **Frontend** : HTML, CSS, JavaScript
 - **Déploiement** : Render
 
-## 📜 Licence
-**Tous droits réservés** – © Aria 2026
+## 🤖 Utilisation de l'IA
 
-Toute utilisation, reproduction ou modification de ce site web est strictement interdite sans autorisation écrite de l'auteur.
+Ce projet a été développé avec l'aide d'outils d'intelligence artificielle (Mistral AI).
+**Ma contribution** inclut :
+- L'architecture globale du projet.
+- Une bonne partie du design visuel.
+- La logique métier et les fonctionnalités principales.
+- Les tests et la documentation.
+
+**Licence** : [MIT](LICENSE) (ou autre licence choisie).
+© 2026 [Aria](https://github.com/Gachadev-Aria)
 
 ---
 ## 📧 Contact
