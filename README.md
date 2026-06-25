@@ -2,7 +2,7 @@
 # De Gacha Club à Gacha Life 2
 
 ## Description: 
-Un site web permettant de réussir l'exportation
+Un site web gratuit permettant de réussir l'exportation
 de vos personnages Gacha Club dans Gacha Life 2.
 Le projet a commencé au mois de novembre 2025.
 ---
