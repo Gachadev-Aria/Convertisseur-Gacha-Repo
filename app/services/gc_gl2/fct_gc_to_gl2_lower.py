@@ -17,11 +17,12 @@ def fix_pants(a: str, data_gc: dict, lg: str) -> tuple:
     """
     Fonction permettant de transcrire la valeur du pantalon (du côté droit) GC
     dans GL2.
-    Args: 
-        a, côté du pantalon GC ("pants" ou "r_pants").
-        data_gc, dictionnaire des données du peronnage.
-        lg, langue du siteweb.
-    Return: valeur du pantalon (coté droit) GL2 et ses caractéristiques.
+    Args:
+        a: côté du pantalon GC ("pants" ou "r_pants").
+        data_gc: dictionnaire des données du peronnage.
+        lg: langue du siteweb.
+    Returns:
+        tuple: valeur du pantalon (coté droit) GL2 et ses caractéristiques.
     """
     if a == 'pants':
         b = int(data_gc.get('pants'))
@@ -55,11 +56,12 @@ def fix_sock(a: str, data_gc: dict, lg: str) -> tuple:
     """
     Fonction permettant de transcrire la valeur de la chaussette (droite) GC
     dans GL2.
-    Args: 
-        a, type de chaussette GC ("socks" ou "r_sock").
-        data_gc, dictionnaire des données du peronnage.
-        lg, langue du siteweb.
-    Return: valeur de la chaussette (droite) GL2 et ses caractéristiques.
+    Args:
+        a: type de chaussette GC ("socks" ou "r_sock").
+        data_gc: dictionnaire des données du peronnage.
+        lg: langue du siteweb.
+    Returns:
+        tuple: valeur de la chaussette (droite) GL2 et ses caractéristiques.
     """
     if a == 'socks':
         b = int(data_gc.get('socks'))
@@ -89,11 +91,12 @@ def fix_shoe(a: str, data_gc: dict, lg: str) -> tuple:
     """
     Fonction permettant de transcrire la valeur de la chaussure (droite) GC
     dans GL2.
-    Args: 
-        a, type de chaussure GC ("shoes" ou "r_shoe").
-        data_gc, dictionnaire des données du peronnage.
-        lg, langue du siteweb.
-    Return: tuple, valeur de la chaussure (droite) GL2 et ses caractéristiques.
+    Args:
+        a: type de chaussure GC ("shoes" ou "r_shoe").
+        data_gc: dictionnaire des données du peronnage.
+        lg: langue du siteweb.
+    Returns:
+        tuple: valeur de la chaussure (droite) GL2 et ses caractéristiques.
     """
     if a == 'shoes':
         b = int(data_gc.get('shoes'))
@@ -126,12 +129,13 @@ def fix_belt_skirt(a: str, data_gc: dict, lg: str) -> tuple:
     """
     Fonction permettant de transcrire la valeur de la ceinture/jupe (de devant
     ou de derrière) GC dans GL2.
-    Args: 
-        a, type de ceinture/jupe ('front' ou 'behind') GC.
-        data_gc, dictionnaire des données du peronnage.
-        lg, langue du siteweb.
-    Return: valeur de la ceinture/jupe (de devant ou de derrière) GL2 et ses
-        caractéristiques.
+    Args:
+        a: type de ceinture/jupe ('front' ou 'behind') GC.
+        data_gc: dictionnaire des données du peronnage.
+        lg: langue du siteweb.
+    Returns:
+        tuple: valeur de la ceinture/jupe (de devant ou de derrière) GL2 et ses
+            caractéristiques.
     """
     if a == 'front':
         c = 'belt_skirt1'
@@ -173,8 +177,9 @@ def fix_thigh_acc(lg: str) -> tuple:
     """
     Fonction permettant de donner les valeurs de l'accessoire de cuisse (droite
     et gauche) par défault dans GL2.
-    Args: lg, langue du siteweb.
-    Return: valeur de l'accessoire de cuisse (droite et gauche) GL2 et ses caractéristiques.
+    Args:lg: langue du siteweb.
+    Returns:
+        tuple: valeur de l'accessoire de cuisse (droite et gauche) GL2 et ses caractéristiques.
     """
     z1 = z2 = '0'
     x1, y1, rotation1 = '0', '0', '0'
@@ -199,12 +204,13 @@ def fix_foot_acc(a: str, data_gc: dict, lg: str) -> tuple:
     """
     Fonction permettant de transcrire la valeur de l'accessoire de genou (droit
     ou gauche) GC dans GL2.
-    Args: 
-        a, type d'accessoire de genou ('knee' ou 'r_knee') GC.
-        data_gc, dictionnaire des données du peronnage.
-        lg, langue du siteweb.
-    Return: tuple, valeur de l'accessoire de pied (droit ou gauche) GL2 et ses
-    caractéristiques.
+    Args:
+        a: type d'accessoire de genou ('knee' ou 'r_knee') GC.
+        data_gc: dictionnaire des données du peronnage.
+        lg: langue du siteweb.
+    Return:
+        tuple: valeur de l'accessoire de pied (droit ou gauche) GL2 et ses
+            caractéristiques.
     """
     if a == 'knees':
         b = int(data_gc.get('knees'))
