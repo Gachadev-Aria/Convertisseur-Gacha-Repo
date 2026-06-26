@@ -17,11 +17,12 @@ from random import choice
 def fix_hat(a: str, data_gc: dict, lg: str) -> tuple:
     """
     Fonction permettant de transcrire le chapeau GC dans GL2.
-    Args: 
-        a, valeur du chapeau GC.
-        data_gc, dictionnaire des données du peronnage.
-        lg, langue du siteweb.
-    Return: valeur du chapeau (devant ou derrière) GL2 et ses caractéristiques.
+    Args:
+        a: valeur du chapeau GC.
+        data_gc: dictionnaire des données du peronnage.
+        lg: langue du siteweb.
+    Returns:
+        tuple: valeur du chapeau (devant ou derrière) GL2 et ses caractéristiques.
     """
     a = int(a)
     z2 = 0
@@ -90,11 +91,12 @@ def fix_other(a: str, question: str, data_gc: dict, lg: str) -> tuple:
     Fonction permettant de transcrire l'accessoire (de devant, du milieu1, du
     milieu 2 ou de derrière) GC dans GL2.
     Args:
-        a, type d'accessoire (devant, milieu1, milieu2 ou derrière) GC.
-        question, "Le personnage a-t-il des oreilles humaines ou non ?"
-        data_gc, dictionnaire des données du peronnage.
-        lg, langue du siteweb.
-    Return: valeur du l'accessoire (1, 2, 3 ou 4) GL2 et ses caractéristiques.
+        a: type d'accessoire (devant, milieu1, milieu2 ou derrière) GC.
+        question: "Ton personnage a-t-il des oreilles humaines ou non ?"
+        data_gc: dictionnaire des données du peronnage.
+        lg: langue du siteweb.
+    Returns: 
+        tuple: valeur du l'accessoire (1, 2, 3 ou 4) GL2 et ses caractéristiques.
     """
 
     b = int(data_gc.get(a))
@@ -187,12 +189,12 @@ def fix_other(a: str, question: str, data_gc: dict, lg: str) -> tuple:
 def fix_glasses(a: str, data_gc: dict, lg: str) -> tuple:
     """
     Fonction permettant de transcrire les lunettes GC dans GL2.
-    Args: 
-        a, valeur des lunettes GC.
-        data_gc, dictionnaire des données du peronnage.
-        lg, langue du personnage.
-    Return: tuple, valeur des lunettes (de devant ou de derrière) GL2 et ses
-    caractéristiques.
+    Args:
+        a: valeur des lunettes GC.
+        data_gc: dictionnaire des données du peronnage.
+        lg: langue du personnage.
+    Returns:
+        tuple: valeur des lunettes (de devant ou de derrière) GL2 et ses caractéristiques.
     """
     a = int(a)
     z2 = 0
@@ -240,19 +242,20 @@ def fix_face_acc(a: str, data_gc: dict, question: str, lg: str) -> tuple:
     """
     Fonction permettant de transcrire l'accessoire du visage (de devant, du
     milieu ou de derrière) GC dans GL2.
-    Args: 
-        a, type d'accessoire du visage (de devant, du milieu ou de derrière) GC.
-        data_gc, dictionnaire des données du peronnage.
-        question, "Le blush a-t-il la priorité sur l'ombre du visage ?"
-        lg, langue du siteweb.
-    Return: tuple, valeur du l'accessoire du visage (de devant, de derrière, 3
-    ou 4) GL2 et ses caractéristiques.
+    Args:
+        a: type d'accessoire du visage (de devant, du milieu ou de derrière) GC.
+        data_gc: dictionnaire des données du peronnage.
+        question: "Le blush a-t-il la priorité sur l'ombre du visage ?"
+        lg: langue du siteweb.
+    Returns:
+        tuple: valeur du l'accessoire du visage (de devant, de derrière, 3 ou 4) 
+            GL2 et ses caractéristiques.
     """
 
     def blush() -> tuple:
         """
         Sous-fonction permettant de transcrire le blush GC dans GL2.
-        Return: tuple, valeur du blush (accessoire du visage 4) GL2 et ses
+        Returns: valeur du blush (accessoire du visage 4) GL2 et ses
         caractéristiques.
         """
         dico_blush_position = {
@@ -288,10 +291,9 @@ def fix_face_acc(a: str, data_gc: dict, question: str, lg: str) -> tuple:
 
     def face_shadow() -> tuple:
         """
-        Sous-fonction permettant de transcrire l'ombre du visage GC dans
-        GL2.
-        Return: tuple, valeur de l'ombre du visage (accessoire du visage 4)
-        GL2 et ses caractéristiques.
+        Sous-fonction permettant de transcrire l'ombre du visage GC dans GL2.
+        Returns: valeur de l'ombre du visage (accessoire du visage 4) GL2 
+        et ses caractéristiques.
         """
         x, y, rotation = '0', '0', '0'
         xs, ys = '20', '20'
@@ -335,7 +337,7 @@ def fix_face_acc(a: str, data_gc: dict, question: str, lg: str) -> tuple:
         """
         Sous-fonction permettant de transcrire l'accessoire des yeux 23 ou
         13 GC dans GL2.
-        Return: tuple, valeur de l'accessoire (accessoire du visage 4) GL2
+        Returns: valeur de l'accessoire (accessoire du visage 4) GL2
         et ses caractéristiques.
         """
         if data_gc.get('eyes') == 13:
@@ -362,7 +364,7 @@ def fix_face_acc(a: str, data_gc: dict, question: str, lg: str) -> tuple:
     def default() -> tuple:
         """
         Sous-fonction permettant de donner des valeurs pas défault.
-        Return: tuple, valeurs par défault (accessoire du visage 4) GL2.
+        Returns: valeurs par défault (accessoire du visage 4) GL2.
         """
         z = '0'
         x, y, rotation = '0', '0', '0'
@@ -436,12 +438,13 @@ def fix_neck(a: str, data_gc: dict, lg: str) -> tuple:
     """
     Fonction permettant de transcrire l'accessoire du cou (de devant ou de
     derrière) GC dans GL2.
-    Args: 
-        a, type de l'accessoire du cou (devant, "1" ou derrière, "2") GC.
-        data_gc, dictionnaire des données du peronnage.
-        lg, langue du siteweb.
-    Return: valeur de l'accessoire du cou (de devant de derrière) GL2 et ses
-        caractéristiques.
+    Args:
+        a: type de l'accessoire du cou (devant, "1" ou derrière, "2") GC.
+        data_gc: dictionnaire des données du peronnage.
+        lg: langue du siteweb.
+    Returns: 
+        tuple: valeur de l'accessoire du cou (de devant de derrière) GL2 et ses
+            caractéristiques.
     """
     b = int(data_gc.get('scarf' + a))
     x, y, rotation = '0', '0', '0'
