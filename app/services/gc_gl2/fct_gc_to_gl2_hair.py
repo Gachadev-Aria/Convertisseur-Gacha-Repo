@@ -12,11 +12,12 @@ from app.services.json import lb
 def fix_rear_hair(a: str, data_gc: dict, lg: str) -> tuple:
     """
     Fonction permettant de trancrire les cheveux du milieu GC dans GL2.
-    Args: 
-        a, valeur des cheveux du milieu GC.
-        data_gc, dictionnaire des données du peronnage.
-        lg, langue du siteweb.
-    Return: valeur des cheveux du milieu GL2.
+    Args:
+        a: valeur des cheveux du milieu GC.
+        data_gc: dictionnaire des données du peronnage.
+        lg: langue du siteweb.
+    Returns:
+        tuple: valeur des cheveux du milieu GL2 et ses caractéristiques.
     """
     x, y, rotation = '0', '2', '0'
     xs, ys = '20', '20'
@@ -85,11 +86,12 @@ def fix_rear_hair(a: str, data_gc: dict, lg: str) -> tuple:
 def fix_front_hair(a: str, data_gc: dict, lg: str) -> tuple:
     """
     Fonction permettant d'adapter les cheveux de devant GC dans GL2.
-    Args: 
-        a, valeur des cheveux de devant GC.
-        data_gc, dictionnaire des données du peronnage.
-        lg, langue du siteweb.
-    Return: valeur des cheveux de devant GL2 avec caractéristiques.
+    Args:
+        a: valeur des cheveux de devant GC.
+        data_gc: dictionnaire des données du peronnage.
+        lg: langue du siteweb.
+    Returns:
+        tuple: valeur des cheveux de devant GL2 avec caractéristiques.
     """
     xs = fix_xs_ys(data_gc.get('xs_front_hair'), lg)
     ys = fix_xs_ys(data_gc.get('ys_front_hair'), lg)
@@ -176,10 +178,11 @@ def fix_front_hair(a: str, data_gc: dict, lg: str) -> tuple:
 def fix_side_hair(data_gc: dict, lg: str) -> tuple:
     """
     Fonction permettant de donner une valeur de référence GL2.
-    Args: 
-        data_gc, dictionnaire des données du peronnage.
-        lg, langue du siteweb.
-    Return: valeur des cheveux de côté GL2 avec caractéristiques.
+    Args:
+        data_gc: dictionnaire des données du peronnage.
+        lg: langue du siteweb.
+    Returns:
+        tuple: valeur des cheveux de côté GL2 avec caractéristiques.
     """
     z = '0'
     x, y, rotation = '0', '0', '0'
@@ -197,12 +200,12 @@ def fix_side_hair(data_gc: dict, lg: str) -> tuple:
 def fix_hair_tip(a: str, data_gc: dict, lg: str) -> tuple:
     """
     Fonction permettant d'adapter la mèche de cheveux exagérée GC dans GL2.
-    Args: 
-        a, valeur de la mèche de cheveux exagérée GC.
-        data_gc, dictionnaire des données du peronnage.
-        lg, langue du siteweb.
-    Return: valeur de la mèche de cheveux exagérée GL2 avec
-    caractéristiques.
+    Args:
+        a: valeur de la mèche de cheveux exagérée GC.
+        data_gc: dictionnaire des données du peronnage.
+        lg: langue du siteweb.
+    Returns:
+        tuple: valeur de la mèche de cheveux exagérée GL2 avec caractéristiques.
     """
     z = a
     x = fix_x_y_hair_tip(data_gc.get('x_ahoge'), 'x', lg)
@@ -225,11 +228,12 @@ def fix_hair_tip(a: str, data_gc: dict, lg: str) -> tuple:
 def fix_back_hair(a: str, data_gc: dict, lg: str) -> tuple:
     """
     Fonction permettant d'adapter les cheveux de derrièreGC dans GL2.
-    Args: 
-        a, valeur des cheveux de derrière GC.
-        data_gc, dictionnaire des données du peronnage.
-        lg, langue du siteweb.
-    Return: valeur des cheveux de derrière GL2 avec caractéristiques.
+    Args:
+        a: valeur des cheveux de derrière GC.
+        data_gc: dictionnaire des données du peronnage.
+        lg: langue du siteweb.
+    Returns:
+        tuple: valeur des cheveux de derrière GL2 avec caractéristiques.
     """
     if int(a) == 0:
         z = 0
@@ -264,11 +268,12 @@ def fix_back_hair(a: str, data_gc: dict, lg: str) -> tuple:
 def fix_ponytail(a: str, data_gc: dict, lg: str) -> tuple:
     """
     Fonction permettant d'adapter la queue de cheval GC dans GL2.
-    Args: 
-        a, valeur de la queue de cheval GC.
-        data_gc, dictionnaire des données du peronnage.
-        lg, langue du siteweb.
-    Return: tuple, valeur de la queue de cheval GL2 avec caractéristiques.
+    Args:
+        a: valeur de la queue de cheval GC.
+        data_gc: dictionnaire des données du peronnage.
+        lg: langue du siteweb.
+    Returns:
+        tuple: valeur de la queue de cheval GL2 avec caractéristiques.
     """
     z = 0
     x = int(fix_x_y(data_gc.get('x_ponytail'), 'x', lg))
@@ -532,11 +537,12 @@ def fix_ponytail(a: str, data_gc: dict, lg: str) -> tuple:
 def fix_r_ponytail(a: str, data_gc: dict, lg: str) -> tuple:
     """
     Fonction permettant d'adapter la queue de cheval GC dans GL2.
-    Args: 
-        a, valeur de la queue de cheval GC.
-        data_gc, dictionnaire des données du peronnage.
-        lg, langue du siteweb.
-    Return: tuple, valeur de la queue de cheval droite GL2 avec caractéristiques.
+    Args:
+        a: valeur de la queue de cheval GC.
+        data_gc: dictionnaire des données du peronnage.
+        lg: langue du siteweb.
+    Returns: 
+        tuple: valeur de la queue de cheval droite GL2 avec caractéristiques.
     """
     z = 0
     x = int(fix_x_y(data_gc.get('x_ponytail'), 'x', lg))
@@ -677,9 +683,10 @@ def fix_rear_highlight(data_gc: dict, lg: str) -> tuple:
     """
     Fonction permettant de donner le surlignage des cheveux par défaut dans GL2.
     Args:
-        data_gc, dictionnaire des données du personnages.
-        lg, langue du siteweb.
-    Return: tuple, valeur du surlignage GL2 avec caractéristiques.
+        data_gc: dictionnaire des données du personnages.
+        lg: langue du siteweb.
+    Returns: 
+        tuple: valeur du surlignage GL2 avec caractéristiques.
     """
     z = 0
     x, y, rotation = '0', '0', '0'
@@ -695,11 +702,12 @@ def fix_rear_highlight(data_gc: dict, lg: str) -> tuple:
 def fix_front_highlight(a: str, data_gc: dict, lg: str) -> tuple:
     """
     Fonction permettant d'adapter le surlignage des cheveux GC dans GL2.
-    Args: 
-        a, valeur du surlignage GC.
-        data_gc, dictionnaire des données du peronnage.
-        lg, langue du siteweb.
-    Return: tuple, valeur du surlignage GL2 avec caractéristiques.
+    Args:
+        a: valeur du surlignage GC.
+        data_gc: dictionnaire des données du peronnage.
+        lg: langue du siteweb.
+    Returns:
+        tuple: valeur du surlignage GL2 avec caractéristiques.
     """
     x = data_gc.get('x_front_hair')
     y = data_gc.get('y_front_hair')
