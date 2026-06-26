@@ -10,11 +10,12 @@ from app.services.json import lb
 def fix_profil(question: str, data_gc: dict, lg: str) -> tuple:
     """
     Fonction permettant de transcrire le profil GC dans GL2.
-    Args: 
-        question, "Quels sont les pronoms du personnage ?"
+    Args:
+        question: "Quels sont les pronoms de ton personnage ?"
         data_gc: dictionnaire des données du peronnage.
-        lg, langue du siteweb.
-    Return: caractéristiques du profil.
+        lg: langue du siteweb.
+    Returns:
+        tuple: caractéristiques du profil.
     """
     dico_icon = { 1: 2, 2: 20, 3: 4, 4: 29, 5: 13, 6: 24, 7: 5, 8: 26, 9: 7,
         10: 30, 11: 16, 12: 31, 13: 18, 14: 23 }
