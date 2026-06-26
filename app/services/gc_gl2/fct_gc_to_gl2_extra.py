@@ -17,12 +17,12 @@ def fix_props(a: str, data_gc: dict, lg: str) -> tuple:
     """
     Fonction permettant de transcrire l'accessoire (de gauche ou de droite) GC
     dans GL2.
-    Args: 
-        a, type de l'accessoire ("left" ou "right") GC.
-        data_gc, dictionnaire des données du peronnage.
-        lg, langue du siteweb.
-    Return: valeur de l'accessoire (de gauche ou de droite) GL2 et ses
-        caractéristiques.
+    Args:
+        a: type de l'accessoire ("left" ou "right") GC.
+        data_gc: dictionnaire des données du peronnage.
+        lg: langue du siteweb.
+    Returns:
+        tuple: valeur de l'accessoire (de gauche ou de droite) GL2 et ses caractéristiques.
     """
     if a == 'left':
         c = 'l_prop'
@@ -76,11 +76,12 @@ def fix_props(a: str, data_gc: dict, lg: str) -> tuple:
 def fix_cape(a: str, data_gc: dict, lg: str) -> tuple:
     """
     Fonction permettant de transcrire la cape GC dans GL2.
-    Args: 
-        a, valeur de la cape GC.
-        data_gc, dictionnaire des données du peronnage.
-        lg, langue du siteweb.
-    Return: valeur de la cape GL2 et ses caractéristiques.
+    Args:
+        a,:valeur de la cape GC.
+        data_gc: dictionnaire des données du peronnage.
+        lg: langue du siteweb.
+    Returns:
+        tuple: valeur de la cape GL2 et ses caractéristiques.
     """
     z2 = 0
     x1 = x2 = fix_x_y(data_gc.get('x_cape'), 'x', lg)
@@ -130,11 +131,12 @@ def fix_cape(a: str, data_gc: dict, lg: str) -> tuple:
 def fix_tail(a: str, data_gc: dict, lg: str) -> tuple:
     """
     Fonction permettant de transcrire la queue GC dans GL2.
-    Args: 
-        a, valeur de la queue GC.
-        data_gc, dictionnaire des données du peronnage.
-        lg, langue du siteweb.
-    Return: valeur de la queue GL2 et ses caractéristiques.
+    Args:
+        a: valeur de la queue GC.
+        data_gc: dictionnaire des données du peronnage.
+        lg: langue du siteweb.
+    Returns:
+        tuple: liste des caractéristiques de la queue GL2.
     """
     z2 = 0
     x1 = x2 = fix_x_y(data_gc.get('x_tail'), 'x', lg)
@@ -199,12 +201,13 @@ def fix_wing(a: str, data_gc, lg: str) -> tuple:
     """
     Fonction permettant de transcrire l'aile (de gauche ou de droite) GC dans
     GL2.
-    Args: 
-        a, type d'aile ("wings" ou "r_wing") GC.
-        data_gc, dictionnaire des données du personnage.
-        lg, langue du siteweb.
-    Return: valeur de l'aile (de gauche ou de droite) GL2 et ses
-        caractéristiques.
+    Args:
+        a: type d'aile ("wings" ou "r_wing") GC.
+        data_gc: dictionnaire des données du personnage.
+        lg: langue du siteweb.
+    Returns:
+        tuple: valeur de l'aile (de gauche ou de droite) GL2 et ses
+            caractéristiques.
     """
     if a == 'wings':
         b = int(data_gc.get('wings'))
@@ -237,10 +240,11 @@ def fix_wings(data_gc: str, lg: str) -> tuple:
     """
     Fonction permettant de retourner les ailes de devant et de derrière avec
         leurs caractéristiques selon un choix aléatoire.
-    Args: 
-        data_gc, dictionnaire des données du peronnage.
-        lg, langue du siteweb.
-    Return: valeurs des ailes et leurs caractéristiques.
+    Args:
+        data_gc: dictionnaire des données du peronnage.
+        lg: langue du siteweb.
+    Returns:
+        tuple: valeurs des ailes et leurs caractéristiques.
     """
     (wings1, x_wings1, y_wings1, rotat_wings1, xs_wings1, ys_wings1,
         opacity_wings1, xskew_wings1, yskew_wings1, base_wings1, trim_wings1,
@@ -299,11 +303,12 @@ def fix_wings(data_gc: str, lg: str) -> tuple:
 def fix_logoshirt(a: str, data_gc: dict, lg: str) -> tuple:
     """
     Fonction permettant de transcrire le logo du haut GC dans GL2.
-    Args: 
-        a, valeur du logo du haut GC.
-        data_gc, dictionnaire des données du peronnage.
-        lg, langue du siteweb.
-    Return: valeur du logo du haut GL2 et ses caractéristiques.
+    Args:
+        a: valeur du logo du haut GC.
+        data_gc: dictionnaire des données du peronnage.
+        lg: langue du siteweb.
+    Returns:
+        tuple: valeur du logo du haut GL2 et ses caractéristiques.
     """
     x, y, rotation = '0', '0', '0'
     xs, ys = '20', '20'
@@ -387,9 +392,10 @@ def fix_logohat(data_gc: dict, lg: str) -> tuple:
     """
     Fonction permettant de donner un logo au chapeau dans GL2.
     Args:
-        data_gc, dictionnaire des données du personnage.
-        lg, langue du siteweb.
-    Return: valeur du logo du chapeau GL2 et ses caractéristiques.
+        data_gc: dictionnaire des données du personnage.
+        lg: langue du siteweb.
+    Returns: 
+        tuple: valeur du logo du chapeau GL2 et ses caractéristiques.
     """
     x, y, rotation = '0', '0', '0'
     xs, ys = '20', '20'
@@ -416,14 +422,13 @@ def fix_logohat(data_gc: dict, lg: str) -> tuple:
 
 def fix_FX(a: str, data_gc: dict, lg: str) -> tuple:
     """
-    Fonction permettant de transcrire l'effet (de devant ou de derrière) GC
-    dans GL2.
-    Args: 
-        a, type de l'effect ("front" ou "behind") GC.
-        data_gc, dictionnaire des données du peronnage.
-        lg, langue du siteweb.
-    Return: valeur de l'effect (de devant ou de derrière) GL2 et ses
-        caractéristiques.
+    Fonction permettant de transcrire l'effet (de devant ou de derrière) GC dans GL2.
+    Args:
+        a: type de l'effect ("front" ou "behind") GC.
+        data_gc: dictionnaire des données du peronnage.
+        lg: langue du siteweb.
+    Returns:
+        tuple: valeur de l'effect (de devant ou de derrière) GL2 et ses caractéristiques.
     """
     if a == 'front':
         x = data_gc.get('x_front_effect')
@@ -477,14 +482,14 @@ def fix_FX(a: str, data_gc: dict, lg: str) -> tuple:
 
 def fix_FXs(a: str, data_gc: dict, lg: str) -> tuple:
     """
-    Fonction permettant de retourner les effect de devant ou de derrière avec
+    Fonction permettant de retourner les effect de devant ou de derrière avec 
         leurs caractéristiques selon un choix aléatoire.
-    Args: 
-        a, type d'effect ("front" ou "behind")
-        data_gc, dictionnaire des données du peronnage.
-        lg, langue du siteweb.
-    Return: valeurs des effects de devant ou de derrière et leurs
-        caractéristiques.
+    Args:
+        a: type d'effect ("front" ou "behind")
+        data_gc: dictionnaire des données du peronnage.
+        lg: langue du siteweb.
+    Returns: 
+        tuple: valeurs des effects de devant ou de derrière et leurs caractéristiques.
     """
     (fx1, x_FX1, y_FX1, rotat_FX1, xs_FX1, ys_FX1, opacity_FX1, xskew_FX1,
         yskew_FX1, base_FX1, trim_FX1, shade_FX1, line_FX1
