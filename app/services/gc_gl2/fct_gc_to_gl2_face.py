@@ -16,11 +16,12 @@ from random import choice
 def fix_eyes(a: str, data_gc: dict, lg: str) -> tuple:
     """
     Fonction permettant de transcrire les yeux GC en GL2.
-    Args: 
+    Args:
         a: valeur des yeux GC.
         data_gc: dictionnaire des données du peronnage.
         lg: langue du siteweb.
-    Return: valeur des yeux GL2 et ses caractéristiques.
+    Returns:
+        tuple: valeur des yeux GL2 et ses caractéristiques.
     """
     x = data_gc.get('x_eyes')
     y = data_gc.get('y_eyes')
@@ -203,21 +204,17 @@ def fix_eyes(a: str, data_gc: dict, lg: str) -> tuple:
         y, xs, ys = int(y) - 2, int(xs) + 3, int(ys) + 2
     if int(a) == 87:
         y, xs, ys = int(y) - 2, int(xs) + 3, int(ys) + 1
-    if int(a) in [88, 89, 90, 91, 92, 93, 94, 96]:
+    if int(a) in [88, 89, 90, 91, 92, 93, 94, 96, 97, 99]:
         y, xs, ys = int(y) - 3, int(xs) + 3, int(ys) + 2
     if int(a) == 94:
         scelera = 'ECECEC'
     if int(a) == 96:
         scelera = data_gc.get("main_eyes")
         trim = data_gc.get("outline_eyes")
-    if int(a) in [97, 101, 104, 105, 107, 108, 109, 110, 111, 112, 113]:
-        y, xs, ys = int(y) - 3, int(xs) + 3, int(ys) + 3
     if int(a) == 97:
-        y, xs, ys = int(y) - 3, int(xs) + 3, int(ys) + 3
         scelera = data_gc.get('main_skin')
-    if int(a) == 99:
+    if int(a) in [101, 104, 105, 107, 108, 109, 110, 111, 112, 113]:
         y, xs, ys = int(y) - 3, int(xs) + 3, int(ys) + 3
-        opacity = '20'
     if int(a) == 100:
         x, y, xs, ys = int(x) - 1, int(y) - 2, int(xs) - 2, int(ys) - 3
         base = data_gc.get('outline_eyes')
@@ -266,11 +263,12 @@ def fix_eyes(a: str, data_gc: dict, lg: str) -> tuple:
 def fix_r_eye(a: str, data_gc: dict, lg: str) -> tuple:
     """
     Fonction permettant de transcrire l'oeil droit GC en GL2.
-    Args: 
+    Args:
         a: valeur de l'oeil droit GC.
         data_gc: dictionnaire des données du peronnage.
         lg: langue du siteweb.
-    Return: valeur de l'oeil droit GL2 et ses caractéristiques.
+    Returns:
+        tuple: valeur de l'oeil droit GL2 et ses caractéristiques.
     """
     x = str(int(data_gc.get('x_r_eye')) + 10)
     y = data_gc.get('y_r_eye')
@@ -422,7 +420,7 @@ def fix_r_eye(a: str, data_gc: dict, lg: str) -> tuple:
         x, y, xs, ys = int(x) + 1, int(y) - 5, int(xs) - 6, int(ys) + 3
     if int(a) == 45:
         x, y, xs, ys = int(x) - 3, int(y) - 4, int(xs) - 5, int(ys) + 2
-    if int(a) == 46:
+    if int(a) in [46, 99]:
         y, xs, ys = int(y) - 3, int(xs) - 6, int(ys) + 2
     if int(a) == 48:
         x, y, xs, ys = int(x) - 2, int(y) - 8, int(xs) - 2, min(int(ys) + 17, 40)
@@ -527,11 +525,8 @@ def fix_r_eye(a: str, data_gc: dict, lg: str) -> tuple:
         scelera = data_gc.get("main_r_eye")
         trim = data_gc.get("outline_r_eye")
     if int(a) == 97:
-        x, y, xs, ys = int(x) - 1, int(y) - 2, int(xs) + 3, int(ys) + 2
+        x, y, xs, ys = int(x) - 1, int(y) - 3, int(xs) - 3, int(ys) + 2
         scelera = data_gc.get('main_skin')
-    if int(a) == 99:
-        x, y, xs, ys = int(x) + 1, int(y) - 3, int(xs) - 5, int(ys) + 2
-        opacity = '20'
     if int(a) == 100:
         x, y, xs, ys = int(x) + 1, int(y) - 3, int(xs) - 4, int(ys) + 2
         base = data_gc.get('outline_r_eye')
@@ -630,7 +625,8 @@ def fix_iris(a: str, data_gc: dict, lg: str) -> tuple:
         a: valeur des yeux GC.
         data_gc: dictionnaire des données du peronnage.
         lg: langue du siteweb.
-    Return: valeur de l'iris GL2 et ses caractéristiques.
+    Returns:
+        tuple: valeur de l'iris GL2 et ses caractéristiques.
     """
     (eyes, x_eyes, y_eyes, rotat_eyes, xs_eyes, ys_eyes, opacity_eyes,
         xskew_eyes, yskew_eyes, base_eyes, trim_eyes, line_eyes, scelera_eyes
@@ -824,7 +820,7 @@ def fix_iris(a: str, data_gc: dict, lg: str) -> tuple:
             base = fix_base_iris93(data_gc.get('main_eyes'), lg)
             shade = '020202'
         if a == 97:
-            x, ys = int(x) + 1, int(ys) - 1
+            y, xs, ys = int(y) - 3, int(xs) - 4, int(ys) - 4
         if a == 100:
             x, y, xs, ys = int(x) - 1, int(y) + 2, int(xs) - 2, int(ys) - 3
             base = trim = line = shade = data_gc.get('main_skin')
@@ -1023,7 +1019,7 @@ def fix_iris(a: str, data_gc: dict, lg: str) -> tuple:
             base = fix_base_iris93(data_gc.get('main_eyes'), lg)
             shade = '020202'
         if a == 97:
-            x, ys = int(x) - 1, int(ys) - 1
+            x, y, xs, ys = int(x) - 2, int(y) - 3, int(xs) - 4, int(ys) - 4
         if a == 100:
             x, y, xs, ys = int(x) - 4, int(y) + 2, int(xs) - 2, int(ys) - 3
             base = trim = line = shade = data_gc.get('main_skin')
@@ -1103,7 +1099,8 @@ def fix_r_iris(a: str, data_gc: dict, lg: str) -> tuple:
         a: valeur de l'oeil droit GC.
         data_gc: dictionnaire des données du peronnage.
         lg: langue du siteweb.
-    Return: valeur de l'iris droit GL2 et ses caractéristiques.
+    Returns:
+        tuple: valeur de l'iris droit GL2 et ses caractéristiques.
     """
     (r_eye, x_r_eye, y_r_eye, rotat_r_eye, xs_r_eye, ys_r_eye, opacity_r_eye,
         xskew_r_eye, yskew_r_eye, base_r_eye, trim_r_eye, line_r_eye,
@@ -1297,7 +1294,7 @@ def fix_r_iris(a: str, data_gc: dict, lg: str) -> tuple:
             base = fix_base_iris93(data_gc.get('main_r_eye'), lg)
             shade = '020202'
         if a == 97:
-            x, xs, ys = int(x) - 6, int(xs) - 34, int(ys) - 2
+            x, y, xs, ys = int(x) - 3, int(y) + 3, int(xs) + 2, int(ys) - 4
         if a == 100:
             x, y, xs, ys = int(x) - 2, int(y) + 2, int(xs) - 31, int(ys) - 3
             base = trim = line = shade = data_gc.get('main_skin')
@@ -1496,7 +1493,7 @@ def fix_r_iris(a: str, data_gc: dict, lg: str) -> tuple:
             base = fix_base_iris93(data_gc.get('main_r_eye'), lg)
             shade = '020202'
         if a == 97:
-            x, xs, ys = int(x) - 7, int(xs) - 13, int(ys) + 18
+            x, y, xs, ys = int(x) - 4, int(y) + 3, int(xs) + 3, int(ys) - 4
         if a == 100:
             x, y, xs, ys = int(x) - 5, int(y) + 2, int(xs) - 11, int(ys) + 17
             base = trim = line = shade = data_gc.get('main_skin')
@@ -1570,11 +1567,12 @@ def fix_eyes_highlight(a: str, data_gc: dict, lg: str) -> tuple:
     """
     Fonction permettant de transcrire la lumière des yeux GC en GL2 en fonction
     des yeux GC.
-    Args: 
+    Args:
         a: valeur des yeux GC.
         data_gc: dictionnaire des données du peronnage.
         lg: langue du siteweb.
-    Return: valeur de la lumière des yeux GL2 et ses caractéristiques.
+    Returns:
+        tuple: valeur de la lumière des yeux GL2 et ses caractéristiques.
     """
     a = int(a)
     b = int(data_gc.get('eyes_highlight'))
@@ -1767,11 +1765,12 @@ def fix_r_eye_highlight(a: str, data_gc: dict, lg: str) -> tuple:
     """
     Fonction permettant de transcrire la lumière de l'oeil droit GC en GL2 en
     fonction de l'oeil droit GC.
-    Args: 
+    Args:
         a: valeur de l'oeil droit GC.
         data_gc: dictionnaire des données du peronnage.
         lg: langue du siteweb.
-    Return: valeur de la lumière de l'oeil droit GL2 et ses caractéristiques.
+    Returns:
+        tuple: valeur de la lumière de l'oeil droit GL2 et ses caractéristiques.
     """
     a = int(a)
     b = int(data_gc.get('eyes_highlight'))
@@ -1963,11 +1962,12 @@ def fix_r_eye_highlight(a: str, data_gc: dict, lg: str) -> tuple:
 def fix_pupils(a: str, data_gc: dict, lg: str) -> tuple:
     """
     Fonction permettant de transcrire la pupille des yeux GC en GL2.
-    Args: 
+    Args:
         a: valeur de la pupille GC.
         data_gc: dictionnaire des données du peronnage.
         lg: langue du siteweb.
-    Return: tuple: valeur de la pupille GL2 et ses caractéristiques.
+    Returns:
+    tuple: valeur de la pupille GL2 et ses caractéristiques.
     """
     a = int(a)
     z = a
@@ -2153,7 +2153,7 @@ def fix_pupils(a: str, data_gc: dict, lg: str) -> tuple:
             x, xs, ys = x + 1, xs - 10, ys - 7
         if b == 2:
             xs, ys = xs - 10, ys - 7
-    if a == 93:
+    if a in [93, 97]:
         x, xs, ys = x + 1, xs - 4, ys - 6
     
     try:
@@ -2164,11 +2164,12 @@ def fix_pupils(a: str, data_gc: dict, lg: str) -> tuple:
 def fix_r_pupil(a: str, data_gc: dict, lg: str) -> tuple:
     """
     Fonction permettant de transcrire la pupille droite des yeux GC en GL2.
-    Args: 
+    Args:
         a: valeur de la pupille droite GC.
         data_gc: dictionnaire des données du peronnage.
         lg: langue du siteweb.
-    Return: tuple: valeur de la pupille droite GL2 et ses caractéristiques.
+    Returns:
+        tuple: valeur de la pupille droite GL2 et ses caractéristiques.
     """
     a = int(a)
     z = a
@@ -2322,7 +2323,7 @@ def fix_r_pupil(a: str, data_gc: dict, lg: str) -> tuple:
         xs, ys = xs + 5, ys - 2
     if a in [78, 83]:
         y, xs, ys = y + 1, xs + 4, ys - 3
-    if a == 79:
+    if a in [79, 97]:
         x, xs, ys = x - 1, xs + 4, ys - 6
     if a == 80:
         xs, ys = xs + 7, ys - 6
@@ -2357,11 +2358,12 @@ def fix_r_pupil(a: str, data_gc: dict, lg: str) -> tuple:
 def fix_eyebrows(a: str, data_gc: dict, lg: str) -> tuple:
     """
     Fonction permettant de transcrire les sourcils GC en GL2.
-    Args: 
+    Args:
         a: valeur des sourcils GC.
         data_gc: dictionnaire des données du peronnage.
         lg: langue du siteweb.
-    Return: tuple: valeur des sourcils GL2 et ses caractéristiques.
+    Returns:
+        tuple: valeur des sourcils GL2 et ses caractéristiques.
     """
     a = int(a)
     x = data_gc.get('x_eyebrows')
@@ -2390,11 +2392,12 @@ def fix_eyebrows(a: str, data_gc: dict, lg: str) -> tuple:
 def fix_r_eyebrow(a: str, data_gc: dict, lg: str) -> tuple:
     """
     Fonction permettant de transcrire le sourcil droit GC en GL2.
-    Args: 
+    Args:
         a: valeur du sourcil droit GC.
         data_gc: dictionnaire des données du peronnage.
         lg: langue du siteweb.
-    Return: tuple: valeur du sourcil droit GL2 et ses caractéristiques.
+    Returns:
+        tuple: valeur du sourcil droit GL2 et ses caractéristiques.
     """
     a = int(a)
     x = str(int(data_gc.get('x_r_eyebrow')) + 3)
@@ -2423,11 +2426,12 @@ def fix_r_eyebrow(a: str, data_gc: dict, lg: str) -> tuple:
 def fix_mouth(a: str, data_gc: dict, lg: str) -> tuple:
     """
     Fonction permettant de transcrire la bouche GC en GL2.
-    Args: 
+    Args:
         a: valeur de la bouche GC.
         data_gc: dictionnaire des données du peronnage.
         lg: langue du siteweb.
-    Return: valeur de la bouche GL2 et ses caractéristiques.
+    Returns:
+        tuple: valeur de la bouche GL2 et ses caractéristiques.
     """
     a = int(a)
 
@@ -2482,11 +2486,12 @@ def fix_mouth(a: str, data_gc: dict, lg: str) -> tuple:
 def fix_nose(a: str, data_gc: dict, lg: str) -> tuple:
     """
     Fonction permettant de transcrire le nez GC en GL2.
-    Args: 
+    Args:
         a: valeur de le nez GC.
         data_gc: dictionnaire des données du peronnage.
         lg: langue du siteweb.
-    Return: valeur du nez GL2 et ses caractéristiques.
+    Returns:
+        tuple: valeur du nez GL2 et ses caractéristiques.
     """
     z = a
 
