@@ -839,7 +839,7 @@ def fix_iris(a: str, data_gc: dict, lg: str) -> tuple:
         if a == 114:
             x, y, xs, ys = int(x) - 4, int(y) + 2, int(xs) - 3, int(ys) + 3
         if a == 115:
-            x, y, xs, ys = int(x) + 11, int(y) + 6, int(xs)  3, int(ys) - 9
+            x, y, xs, ys = int(x) + 11, int(y) + 6, int(xs) - 3, int(ys) - 9
             line = trim
         if a == 116:
             x, y, xs, ys = int(x) - 4, int(y) - 3, int(xs) - 3, int(ys) - 4
