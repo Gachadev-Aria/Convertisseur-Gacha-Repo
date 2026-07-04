@@ -5,7 +5,7 @@
     # Importations de modules internes
 from app.services.gc_gl2.fct_fix import *
 from app.services.gc_gl2.fct_gc_to_gl2_body import fix_face_layer
-from app.services.json import lb
+from app.services.docjson import lb
 
     # Importation de module externe
 from random import choice
