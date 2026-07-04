@@ -79,4 +79,4 @@ def convertirGCGL2():
     except ValueError as e:
         return jsonify({"error": f"Valeur invalide : {str(e)}"}), 400
     except Exception as e:
-        return jsonify({f"{str(e)}"}), 500
+        return jsonify({"error": f"{str(e)}"}), 500
