@@ -885,7 +885,7 @@
 					if (!response.ok) {
 						// Récupère le message d'erreur du backend
 						const errorData = await response.text();
-						resultat3Textarea = `${trad.erreur.conversion} ${errorData}\n\n`;
+						resultat3Textarea = `${trad.erreur.conversion} ${errorData.error}\n\n`;
 						document.getElementById("resultat3Textarea").value = resultat3Textarea.trim();
 						return;
 					}
