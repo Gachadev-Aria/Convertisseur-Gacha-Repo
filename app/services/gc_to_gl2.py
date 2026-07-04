@@ -32,7 +32,7 @@ from app.services.gc_gl2.fct_gc_to_gl2_extra import fix_tail, fix_wings
 
 from app.services.listes import attributs_gc
 from app.services.gc_gl2.fct_fix import create_message
-from app.services.json import lb
+from app.services.docjson import lb
 
     # Importation de module externe
 import random
