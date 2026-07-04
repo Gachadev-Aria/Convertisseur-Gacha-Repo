@@ -776,7 +776,7 @@ def create_message(data_gc: dict, lg: str) -> str:
         absence += f"{lb.get(lg).get("shield")}"
 
     if int(data_gc.get("pose")) > 21:
-        difference += f"-\n{lb.get(lg).get("not_pose")}"
+        difference += f"\n-{lb.get(lg).get("not_pose")}"
     if int(data_gc.get("ponytail")) in [6, 35, 42, 68, 83]:
         difference += f"\n{lb.get(lg).get("ponytail")}"
     if int(data_gc.get("highlight")) == 1:
