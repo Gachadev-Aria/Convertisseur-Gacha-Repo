@@ -1,6 +1,7 @@
 {
 	"gc_gl2": {
 		"fr": {
+			"html": "Convertisseur de code GC à GL2",
 			"titre": "Convertisseur de code Gacha Club à Gacha Life 2",
 			"caracteristique": "Remplis le formulaire sur les caractéristiques de ton personnage:",
 			"qpronoms": "Quels sont les pronoms du personnage ?",
@@ -27,6 +28,7 @@
 			"explications": "<p>Attention, certains élements ne peuvent pas être transcrits pour plusieurs raisons. Il peut y avoir des éléments inexistants, impossible à transcrire ou inutiles.</p><p>La transcription des poses n'est pas encore terminée: il n'y a que les 20 premiers.</p><p>Lors de la conversion, je ne reçois aucun code, que ce soient ceux que tu as tapé ou reçus.</p><p>En cas de problème de conversion, tu peux répondre à ce <a href='captcha' target='_blank'>formulaire</a> qui me sera transmis par mail. Je ferai de son possible pour résoudre le problème dans les meilleurs délais.</p><p>Une fois le problème réglé, je ferai une storie Instagram en précisant la date à laquelle le mail a été envoyé. Donc lorsque que tu remplis le formulaire, note la date et l'heure.</p>"
 		},
 		"en": {
+			"html": "GC to GL2 code converter",
 			"titre": "Gacha Club to Gacha Life 2 code converter",
 			"caracteristique": "Fill out the form about the attributes of your character:",
 			"qpronoms": "What are the character's pronouns ?",
@@ -62,7 +64,7 @@
 			"button1": "Convertir le code", "button2": "Copier", "button3": "Copier",
 			"rapport": "Rapport sur la conversion:", "CodeGC": "Code Gacha Club:",
 			"qshadow": "Ton personnage a-t-il une ombre ?", "oui": "Oui",
-			"qbirthday": "Date de naissance:", "qage": "Âge", "qquote": "Petite citation (Short quote):",
+			"qbirthday": "Date de naissance:", "qage": "Âge:", "qquote": "Petite citation (Short quote):",
 			"qrarete": "Rareté (Rarity):", "qcreator": "Créateur (Creator):",
 			"qfavcolor": "Couleur préférée (Favorite color):", "qpreset": "Yeux prédéfinis (Preset):",
 			"qfavfood": "Nourriture ou boisson favorite (Favorite food or drink):",
@@ -79,7 +81,7 @@
 			"button1": "Convert the code", "button2": "Copy", "button3": "Copy",
 			"rapport": "Conversion report:", "CodeGC": "Gacha Club code:",
 			"qshadow": "Does your character have a shadow ?", "oui": "Yes",
-			"qbirthday": "Birthdate:", "qage": "Age", "qquote": "Short quote:",
+			"qbirthday": "Birthdate:", "qage": "Age:", "qquote": "Short quote:",
 			"qrarete": "Rarity:", "qcreator": "Creator:",
 			"qfavcolor": "Favorite color:", "qfavfood": "Favorite food or drink:",
 			"qlocation": "Location:", "qelement": "Element:", "qpreset": "Preset:",
@@ -94,6 +96,7 @@
 
 	"index": {
 		"fr": {
+			"html": "Convertisseur de codes internes Gacha",
 			"titre": "Convertisseur de codes internes Gacha",
 			"YouTube": "Chaîne YouTube:", "Mail": "Adresse mail:", "Insta": "Instagram:",
 			"button1": "Gacha Life à Gacha Club", 
@@ -103,6 +106,7 @@
 			"cred": "Crédits", "test": "Beta-testeurs", "tools": "Outils utilisés"
 		},
 		"en":{
+			"html": "Gacha internal code converter",
 			"titre": "Gacha internal code converter",
 			"YouTube": "YouTube Chanel:", "Mail": "Email adress:", "Insta": "Instagram:",
 			"button1": "Gacha Life to Gacha Club", 
@@ -279,7 +283,7 @@
 		"en": {
 			"erreur": {
 				"reseau": "❌ NETWORK ERROR:",
-				"conversion": "❌ ERREUR:"
+				"conversion": "❌ ERROR:"
 			},
 			"message": "✅ MESSAGE",
 			"code_gc_non_reçu": "Error: no data received.",
@@ -427,8 +431,7 @@
 	"rapport_GL_GC":{
 		"fr": {
 			"erreur": {
-				"reseau": "❌ ERREUR RESEAU:",
-				"conversion": "❌ ERREUR:"
+				"reseau": "❌ ERREUR RESEAU:"
 			},
 			"message": "✅ MESSAGE",
 			"code_gl_non_reçu": "Erreur: aucune donnée reçue.",
@@ -455,8 +458,7 @@
 		},
 		"en": {
 			"erreur": {
-				"reseau": "❌ NETWORK ERROR:",
-				"conversion": "❌ ERROR"
+				"reseau": "❌ NETWORK ERROR:"
 			},
 			"message": "✅ MESSAGE",
 			"code_gl_non_reçu": "Error: no data received.",
