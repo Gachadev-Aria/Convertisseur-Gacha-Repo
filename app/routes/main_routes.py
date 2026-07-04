@@ -9,7 +9,7 @@ from flask_cors import CORS
 
     # Importation de module interne
 from app.services.gc_to_gl2 import gc_to_gl2
-from app.services.json import lb
+from app.services.docjson import lb
 
 ### ----------------------------------------------------------------------- ###
                         ###  Routes principales ###
