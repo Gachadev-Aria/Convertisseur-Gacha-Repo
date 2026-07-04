@@ -198,15 +198,14 @@ def fix_eyes(a: str, data_gc: dict, lg: str) -> tuple:
         x, y, xs, ys = int(x) - 1, int(y) - 2, int(xs) + 3, int(ys) + 2
     if int(a) == 83:
         x, y, xs, ys = int(x) - 1, int(y) - 2, int(xs) + 3, int(ys) + 2
-    if int(a) in [84, 85, 86]:
-        y, xs, ys = int(y) - 2, int(xs) + 3, int(ys) + 2
     if int(a) == 87:
         y, xs, ys = int(y) - 2, int(xs) + 3, int(ys) + 1
-    if (int(a) in 
-        [88, 89, 90, 91, 92, 93, 94, 96, 97, 99, 100, 101, 103, 104, 105, 
-         107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 117, 118, 119,
-         120, 121, 122]):
-        y, xs, ys = int(y) - 3, int(xs) + 3, int(ys) + 2
+    c = [84, 85, 86, 88, 89, 90, 91, 92, 93, 94, 96, 97, 99, 100, 101, 103, 
+         104, 105, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 117, 
+         118, 119, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 130, 
+         131, 132, 133, 134, 135]
+    if int(a) in c:
+        y, xs, ys = int(y) - 2, int(xs) + 3, int(ys) + 2
     if int(a) == 94:
         scelera = 'ECECEC'
     if int(a) == 96:
@@ -224,29 +223,18 @@ def fix_eyes(a: str, data_gc: dict, lg: str) -> tuple:
     if int(a) == 119:
         base = trim = line = data_gc.get('outline_eyes')
         scelera = data_gc.get('main_eyes')
-    if int(a) in [125, 126, 131]:
-        x, y, xs, ys = int(x) - 1, int(y) - 3, int(xs) + 2, int(ys) + 3
     if int(a) == 123:
-        x, y, xs, ys = int(x) - 1, int(y) - 3, int(xs) + 2, int(ys) + 2
         trim = '0A1258'
     if int(a) == 124:
-        x, y, xs, ys = int(x) - 1, int(y) - 3, int(xs) + 2, int(ys) + 2
         choice = choice(data_gc.get('sub_eyes'), data_gc.get('outline_eyes'))
         base = trim = line = choice
         scelera = data_gc.get('main_eyes')
-    if int(a) in [127]:
-        x, y, xs, ys = int(x) - 1, int(y) - 3, int(xs) + 2, int(ys) + 2
     if int(a) == 128:
-        x, y, xs, ys = int(x) - 1, int(y) - 3, int(xs) + 2, int(ys) + 2
         scelera = '1D1E1E'
     if int(a) in [129, 130]:
-        x, y, xs, ys = int(x) - 1, int(y) - 3, int(xs) + 2, int(ys) + 3
         scelera = 'FFF0F0'
     if int(a) == 132:
-        x, y, xs, ys = int(x) - 1, int(y) - 4, int(xs) + 2, int(ys) + 2
         scelera = 'ECECEC'
-    if int(a) in [133, 134, 135]:
-        x, y, xs, ys = int(x) - 1, int(y) - 4, int(xs) + 3, int(ys) + 2
 
     try:
         return (str(z), str(x), str(y), fix_rotation(str(rotat), lg), str(xs), str(ys), opacity, xskew,
@@ -471,13 +459,13 @@ def fix_r_eye(a: str, data_gc: dict, lg: str) -> tuple:
     if int(a) == 70:
         x, y, xs, ys, xskew = int(x) + 2, int(y) - 3, int(xs) - 2, int(ys) + 2, '-1'
         base = '202020'
-    if int(a) == 71:
+    if int(a) in [71, 97, 123]:
         x, y, xs, ys = int(x) - 1, int(y) - 3, int(xs) - 3, int(ys) + 2
-        base = '202020'
-        trim = '4E295E'
+    if int(a) == 71:
+        base, trim = '202020', '4E295E'
     if int(a) in [73, 101]:
         x, y, xs, ys = int(x) + 1, int(y) - 3, int(xs) - 3, int(ys) + 2
-    if int(a) in [74, 79]:
+    if int(a) in [74, 79, 129]:
         x, y, xs, ys = int(x) - 1, int(y) - 3, int(xs) - 1, int(ys) + 2
     if int(a) == 75:
         y, xs, ys = int(y) - 1, int(xs) - 2, int(ys) + 1
@@ -520,7 +508,6 @@ def fix_r_eye(a: str, data_gc: dict, lg: str) -> tuple:
         scelera = data_gc.get("main_r_eye")
         trim = data_gc.get("outline_r_eye")
     if int(a) == 97:
-        x, y, xs, ys = int(x) - 1, int(y) - 3, int(xs) - 3, int(ys) + 2
         scelera = data_gc.get('main_skin')
     if int(a) in [100, 108, 109]:
         y, xs, ys = int(y) - 3, int(xs) - 4, int(ys) + 2
@@ -552,7 +539,6 @@ def fix_r_eye(a: str, data_gc: dict, lg: str) -> tuple:
         base = trim = line = data_gc.get('outline_r_eye')
         scelera = data_gc.get('main_r_eye')
     if int(a) == 123:
-        x, y, xs, ys = int(x) - 2, int(y) - 3, int(xs) - 5, int(ys) + 1
         trim = '0A1258'
     if int(a) == 124:
         x, y, xs, ys = int(x) - 1, int(y) - 3, int(xs) - 7, int(ys) + 2
@@ -560,31 +546,23 @@ def fix_r_eye(a: str, data_gc: dict, lg: str) -> tuple:
         base = trim = line = choice
         scelera = data_gc.get('main_r_eye')
     if int(a) == 125:
-        x, y, xs, ys = int(x) - 2, int(y) - 3, int(xs) - 3, int(ys) + 3
+        x, y, xs, ys = int(x) - 1, int(y) - 3, int(xs) - 2, int(ys) + 2
     if int(a) == 126:
-        x, y, xs, ys = int(x) - 3, int(y) - 3, int(xs) - 4, int(ys) + 3
-    if int(a) == 127:
-        x, y, xs, ys = int(x) + 1, int(y) - 3, int(xs) - 4, int(ys) + 2
+        x, y, xs, ys = int(x) - 3, int(y) - 2, int(xs) - 3, int(ys) + 2
+    if int(a) in [127, 128, 132]:
+        x, y, xs, ys = int(x) + 2, int(y) - 2, int(xs) - 2, int(ys) + 2
     if int(a) == 128:
-        x, y, xs, ys = int(x) + 1, int(y) - 3, int(xs) - 4, int(ys) + 2
         scelera = '1D1E1E'
-    if int(a) == 129:
-        x, y, xs, ys = int(x) - 1, int(y) - 3, int(xs) - 2, int(ys) + 3
+    if int(a) in [129, 130]:
         scelera = 'FFF0F0'
-    if int(a) == 130:
-        x, y, xs, ys = int(x) + 2, int(y) - 3, int(xs) - 4, int(ys) + 3
-        scelera = 'FFF0F0'
+    if int(a) in [130, 133, 134]:
+        x, y, xs, ys = int(x) + 3, int(y) - 2, int(xs) - 3, int(ys) + 2
     if int(a) == 131:
-        x, y, xs, ys = int(x) - 5, int(y) - 3, int(xs) - 4, int(ys) + 3
+        x, y, xs, ys = int(x) - 4, int(y) - 2, int(xs) - 3, int(ys) + 2
     if int(a) == 132:
-        x, y, xs, ys = int(x) + 4, int(y) - 4, int(xs) - 3, int(ys) + 2
         scelera = 'ECECEC'
-    if int(a) == 133:
-        x, y, xs, ys = int(x) + 4, int(y) - 4, int(xs) - 3, int(ys) + 2
-    if int(a) == 134:
-        x, y, xs, ys = int(x) + 3, int(y) - 4, int(xs) - 3, int(ys) + 2
     if int(a) == 135:
-        x, y, xs, ys = int(x) - 3, int(y) - 4, int(xs) - 2, int(ys) + 2
+        x, y, xs, ys = int(x) - 5, int(y) - 2, int(xs) - 2, int(ys) + 2
 
     rotation = fix_rotation(rotat, lg)
 
@@ -845,28 +823,28 @@ def fix_iris(a: str, data_gc: dict, lg: str) -> tuple:
         if a == 121:
             x, xs, ys = int(x) + 3, int(xs) - 3, int(ys) - 4
         if a == 123:
-            x, y, ys = int(x) - 3, int(y) + 2, int(ys) - 1
+            x, y, xs, ys = int(x) - 2, int(y) + 5, int(xs) - 2, int(ys) - 3
             trim = fix_trim_iris123(base, lg)
         if a == 125:
-            x, y, xs, ys = int(x) - 5, int(y) + 2, int(xs) - 2, int(ys) + 12
+            x, y, xs, ys = int(x) - 4, int(y) + 2, int(xs) - 4, int(ys) + 8
         if a == 126:
-            x, xs, ys = int(x) + 1, int(xs) - 2, int(ys) - 3
+            x, y, xs, ys = int(x) + 1, int(y) + 4, int(xs) - 3, int(ys) - 6
         if a in [127, 128]:
-            x, y, xs, ys = int(x) - 1, int(y) - 3, int(xs) + 3, int(ys) - 5
+            y, xs, ys = int(y) + 2, int(xs) + 1, int(ys) - 8
         if a == 129:
-            y, ys = int(y) - 4, int(ys) - 4
+            x, y, xs, ys = int(x) + 1, int(y) - 2, int(xs) - 1, int(ys) - 5
         if a == 130:
-            x, y, xs, ys = int(x) - 1, int(y) + 2, int(xs) + 2, int(ys) - 1
+            x, y, ys = int(x) - 1, int(y) + 5, int(ys) - 4
         if a == 131:
-            x, xs = int(x) - 5, int(xs) + 1
+            x, y, xs, ys = int(x) - 4, int(y) + 3, int(xs) - 1, int(ys) - 2
         if a == 132:
-            x, y, xs, ys = int(x) + 2, int(y) - 2, int(xs) - 2, int(ys) - 4
+            x, y, xs, ys, rotat = int(x) + 3, int(y) - 3, int(xs) - 1, int(ys) - 2, '346'
         if a == 133:
-            x, y, xs, ys = int(x) + 1, int(y) + 2, int(xs) + 2, int(ys) - 1
+            x, xs, ys = int(x) + 2, int(xs) - 1, int(ys) - 4
         if a == 134:
-            x, y, xs, ys = int(x) - 1, int(y) + 1, int(xs) + 2, int(ys) - 1
+            y, xs, ys, rotat = int(y) + 6, int(xs) - 3, int(ys) - 5, '345'
         if a == 135:
-            x, y, xs, ys = int(x) - 2, int(y) + 2, int(xs) + 3, int(ys) - 6
+            x, y, ys = int(x) - 2, int(y) + 7, int(ys) - 8
 
     elif b == 2:
         if a == 1:
@@ -1047,28 +1025,28 @@ def fix_iris(a: str, data_gc: dict, lg: str) -> tuple:
         if a == 121:
             x, xs, ys = int(x) - 1, int(xs) - 3, int(ys) - 4
         if a == 123:
-            x, y, ys = int(x) - 5, int(y) + 2, int(ys) - 1
+            x, y, xs, ys = int(x) - 4, int(y) + 5, int(xs) - 2, int(ys) - 3
             trim = fix_trim_iris123(base, lg)
         if a == 125:
-            x, y, xs, ys = int(x) - 7, int(y) + 2, int(xs) - 2, int(ys) + 12
+            x, y, xs, ys = int(x) - 7, int(y) + 2, int(xs) - 4, int(ys) + 8
         if a == 126:
-            x, y, xs, ys = int(x) - 6, int(y) + 1, int(xs) - 2, int(ys) - 3
+            x, y, xs, ys = int(x) - 5, int(y) + 4, int(xs) - 3, int(ys) - 6
         if a in [127, 128]:
-            x, y, xs, ys = int(x) - 7, int(y) - 3, int(xs) + 3, int(ys) - 5
+            y, xs, ys = int(y) - 2, int(xs) + 1, int(ys) - 8
         if a == 129:
-            x, y, ys = int(x) - 4, int(y) - 3, int(ys) - 4
+            x, y, xs, ys = int(x) - 4, int(y) - 1, int(xs) - 1, int(ys) - 5
         if a == 130:
-            x, y, xs, ys = int(x) - 3, int(y) + 2, int(xs) + 2, int(ys) - 1
+            x, y, ys = int(x) - 4, int(y) + 5, int(ys) - 4
         if a == 131:
-            x, xs = int(x) - 10, int(xs) + 1
+            x, y, xs, ys = int(x) - 8, int(y) + 3, int(xs) - 1, int(ys) - 2
         if a == 132:
-            x, y, xs, ys = int(x) - 2, int(y) - 4, int(xs) - 2, int(ys) - 4
+            x, y, xs, ys, rotat = int(x) + 1, int(y) - 3, int(xs) - 1, int(ys) - 2, '346'
         if a == 133:
-            x, y, xs, ys = int(x) - 1, int(y) + 2, int(xs) + 2, int(ys) - 1
+            y, ys = int(xs) - 1, int(ys) - 4
         if a == 134:
-            x, y, xs, ys = int(x) - 3, int(y) + 1, int(xs) + 2, int(ys) - 1
+            x, y, xs, ys, rotat = int(x) - 2, int(y) + 6, int(xs) - 3, int(ys) - 5, '345'
         if a == 135:
-            x, y, xs, ys = int(x) - 5, int(y) + 2, int(xs) + 3, int(ys) - 6
+            x, y, ys = int(x) - 4, int(y) + 7, int(ys) - 8
 
     try:
         return (str(z), str(x), str(y), str(rotat), str(xs), str(ys), opacity, xskew, yskew, base, trim,
@@ -1326,28 +1304,28 @@ def fix_r_iris(a: str, data_gc: dict, lg: str) -> tuple:
         if a == 121:
             x, xs, ys = int(x) - 4, int(xs) + 1, int(ys) - 4
         if a == 123:
-            x, y, xs, ys = int(x) - 4, int(y) + 2, int(xs) + 13, int(ys) - 1
+            x, y, xs, ys = int(x) - 2, int(y) + 5, int(xs) + 1, int(ys) - 3
             trim = fix_trim_iris123(base, lg)
         if a == 125:
-            x, y, xs, ys = int(x) - 2, int(y) + 2, int(xs) - 3, int(ys) + 13
+            y, xs, ys = int(y) + 2, int(xs) + 2, int(ys) + 8
         if a == 126:
-            x, y, xs, ys = int(x) - 7, int(y) + 1, int(xs) - 3, int(ys) - 3
+            x, y, xs, ys = int(x) - 2, int(y) + 4, int(xs) + 1, int(ys) - 6
         if a in [127, 128]:
-            x, y, xs, ys = int(x) - 2, int(y) - 3, int(xs) - 7, int(ys) - 5
+            x, y, xs, ys = int(x) - 2, int(y) - 2, int(xs) - 1, int(ys) - 8
         if a == 129:
             x, y, xs, ys = int(x) - 5, int(y) + 4, int(xs) - 3, int(ys) - 4
         if a == 130:
-            x, y, xs, ys = int(x) - 2, int(y) + 2, int(xs) - 6, int(ys) - 1
+            x, y, xs, ys = int(x) - 3, int(y) + 4, int(xs) + 1, int(ys) - 4
         if a == 131:
-            x, xs = int(x) - 5, int(xs) - 36
+            y, xs, ys = int(y) + 2, int(xs) + 1, int(ys) - 2
         if a == 132:
-            x, y, xs, ys = int(x) - 2, int(y) - 4, int(xs) - 5, int(ys) - 4
+            x, y, ys, rotat = int(x) - 4, int(y) - 3, int(ys) - 2, '10'
         if a == 133:
-            x, y, xs, ys = int(x) - 1, int(y) + 2, int(xs) - 7, int(ys) - 1
+            x, y, ys = int(x) - 4, int(y) + 6, int(ys) - 4
         if a == 134:
-            y, xs, ys = int(y) + 1, int(xs) - 34, int(ys) - 1
+            x, y, xs, ys, rotat = int(x) - 4, int(y) - 1, int(xs) + 2, int(ys) - 5, '5'
         if a == 135:
-            x, y, xs, ys = int(x) - 4, int(y) + 2, int(xs) - 6, int(ys) - 6
+            x, y, xs, ys = int(x) - 1, int(y) + 6, int(xs) - 1, int(ys) - 8
 
     elif b == 2:
         if a == 1:
@@ -1526,30 +1504,30 @@ def fix_r_iris(a: str, data_gc: dict, lg: str) -> tuple:
             x, y, xs, ys = 0, 0, -12, 20
             base = trim = line = scelera_r_eye
         if a == 121:
-            x, y, xs = int(x) - 5, int(xs) + 2, int(ys) - 4
+            x, xs, ys = int(x) - 5, int(xs) + 2, int(ys) - 4
         if a == 123:
-            x, y, xs, ys = int(x) - 6, int(y) + 2, int(xs) - 13, int(ys) + 19
+            x, y, xs, ys = int(x) - 3, int(y) + 5, int(xs) + 2, int(ys) - 3
             trim = fix_trim_iris123(base, lg)
         if a == 125:
-            x, y, xs, ys = int(x) - 4, int(y) + 2, int(xs) - 13, int(ys) + 32
+            y, xs, ys = int(y) + 2, int(xs) + 2, int(ys) + 8
         if a == 126:
-            x, y, xs, ys = int(x) - 9, int(y) + 1, int(xs) - 12, int(ys) + 17
+            x, y, xs, ys = int(x) - 5, int(y) + 4, int(xs) + 3, int(ys) - 6
         if a in [127, 128]:
-            x, y, xs, ys = int(x) - 5, int(y) - 3, int(xs) - 16, int(ys) + 15
+            x, y, ys = int(x) - 5, int(y) - 2, int(ys) - 8
         if a == 129:
             x, y, ys = int(x) - 8, int(y) - 5, int(ys) + 16
         if a == 130:
-            x, y, xs, ys = int(x) - 5, int(y) + 2, int(xs) - 14, int(ys) + 19
+            x, y, xs, ys = int(x) - 1, int(y) + 4, int(xs) + 3, int(ys) - 4
         if a == 131:
-            x, xs = int(x) - 7, int(xs) - 16
+            x, y, xs, ys = int(x) - 2, int(y) + 2, int(xs) + 2, int(ys) - 2
         if a == 132:
-            x, y, xs, ys = int(x) - 5, int(y) - 4, int(xs) - 13, int(ys) + 16
+            x, y, ys, xs, rotat = int(x) - 6, int(y) - 2, int(xs) + 2, int(ys) - 2, '10'
         if a == 133:
-            x, y, xs, ys = int(x) - 3, int(y) + 2, int(xs) - 16, int(ys) + 19
+            x, y, ys = int(x) - 6, int(y) + 6, int(ys) - 4
         if a == 134:
-            x, y, xs, ys = int(x) - 2, int(y) + 1, int(xs) - 14, int(ys) + 19
+            x, y, xs, ys, rotat = int(x) - 5, int(y) - 1, int(xs) + 3, int(ys) - 5, '5'
         if a == 135:
-            x, y, xs, ys = int(x) - 7, int(y) + 2, int(xs) - 16, int(ys) + 14
+            x, y, xs, ys = int(x) - 3, int(y) + 6, int(xs) - 1, int(ys) - 8
   
     try:
         return str(z), str(x), str(y), str(rotat), str(xs), str(ys), opacity, xskew, yskew, base, trim, shade, line
@@ -2051,7 +2029,7 @@ def fix_pupils(a: str, data_gc: dict, lg: str) -> tuple:
         if b == 1:
             x, xs, ys = x + 1, xs - 4, ys - 2
         if b == 2:
-            xs, ys = xs - 4, ys - 2
+            x, xs, ys = x + 5, xs - 4, ys - 2
     if a == 23:
         if b == 1:
             x, y, xs, ys = x + 1, y - 1, xs - 7, ys - 6
@@ -2063,7 +2041,7 @@ def fix_pupils(a: str, data_gc: dict, lg: str) -> tuple:
         if b == 1:
             y, xs, ys = y + 2, xs - 7, ys - 6
         if b == 2:
-            x, y, xs, ys = x- 5, y + 2, xs - 7, ys - 6
+            x, y, xs, ys = x - 5, y + 2, xs - 7, ys - 6
     if a == 30:
         y, xs, ys = y - 1, xs - 4, ys - 6
     if a == 31:
@@ -2077,7 +2055,7 @@ def fix_pupils(a: str, data_gc: dict, lg: str) -> tuple:
         if b == 1:
             x, y, xs, ys = x - 2, y - 1, xs - 7, ys - 7
         if b == 2:
-            x, y, xs, ys = x - 5, y - 1, xs - 7, ys - 7
+            x, y, xs, ys = x - 3, y - 1, xs - 7, ys - 7
     if a == 52:
         x, y, xs, ys = x + 3, y - 3, xs - 6, ys - 11
     if a in [61, 76]:
@@ -2103,9 +2081,9 @@ def fix_pupils(a: str, data_gc: dict, lg: str) -> tuple:
         y, xs, ys = y + 2, xs - 6, ys - 2
     if a == 70:
         if b == 1:
-            x, y, xs, ys =x + 1, y + 2, xs - 3, ys - 4
+            x, y, xs, ys = x + 1, y + 2, xs - 3, ys - 4
         if b == 2:
-            y, xs, ys = y + 2, xs - 3, ys - 4
+            x, y, xs, ys = x + 2, y + 2, xs - 3, ys - 4
     if a == 71:
         x, xs, ys = x - 1, xs - 4, ys - 4 
     if a == 72:
@@ -2138,7 +2116,7 @@ def fix_pupils(a: str, data_gc: dict, lg: str) -> tuple:
         if b == 1:
             x, y, xs, ys = x + 1, y + 4, xs - 8, ys - 15
         if b == 2:
-            y, xs, ys = y + 4, xs - 8, ys - 15
+            x, y, xs, ys = x + 3, y + 4, xs - 8, ys - 15
     if a == 87:
         x, y, xs, ys = x - 2, y + 3, xs - 7, ys - 12
     if a == 88:
@@ -2156,7 +2134,7 @@ def fix_pupils(a: str, data_gc: dict, lg: str) -> tuple:
         if b == 1:
             x, y, xs, ys = x + 1, y + 2, xs - 6, ys - 7
         if b == 2:
-            y, xs, ys = y + 2, xs - 6, ys - 7
+            y, xs, ys = x + 3, y + 2, xs - 6, ys - 7
     if a == 105:
         y, xs, ys = y + 2, xs - 4, ys - 4
     if a == 107:
@@ -2183,11 +2161,42 @@ def fix_pupils(a: str, data_gc: dict, lg: str) -> tuple:
         if b == 1:
             x, xs, ys = x + 1, xs - 7, ys - 8
         if b == 2:
-            xs, ys = xs - 7, ys - 8
+            x, xs, ys = x + 7, xs - 7, ys - 8
     if a == 119:
         x, y, xs, ys = x - 2, y - 1, xs - 9, ys - 9
     if a == 121:
         x, y, xs, ys = x + 1, y + 2, xs - 9, ys - 7
+    if a == 123:
+        x, xs, ys = x + 1, xs - 8, ys - 9
+    if a == 125:
+        if b == 1:
+            x, y, xs, ys = x + 3, y - 1, xs - 9, ys - 21
+        if b == 2:
+            x, y, xs, ys = x + 2, y - 1, xs - 9, ys - 21
+    if a == 126:
+        x, xs, ys = x + 1, xs - 9, ys - 6
+    if a in [127, 128]:
+        x, xs, ys = x + 1, xs - 11, ys - 3
+    if a == 129:
+        if b == 1:
+            x, y, xs, ys, rotat = x + 2, y + 4, xs - 13, ys - 8, rotat - 8
+        if b == 2:
+            x, y, xs, ys, rotat = x + 6, y + 4, xs - 13, ys - 8, rotat - 8
+    if a == 130:
+        x, y, xs, ys = x + 1, y - 1, xs - 11, ys - 6
+    if a == 131:
+        y, xs, ys = y + 2, xs - 14, ys - 11
+    if a == 132:
+        if b == 1:
+            x, y, xs, ys = x + 1, y + 8, xs - 13, ys - 11
+        if b == 2:
+            x, y, xs, ys = x + 4, y + 8, xs - 13, ys - 11
+    if a == 133:
+        x, y, xs, ys = x + 1, y + 8, xs - 11, ys - 7
+    if a == 134:
+        x, y, xs, ys = x + 1, y + 1, xs - 10, ys - 7
+    if a == 135:
+        x, y, xs, ys = x + 1, y + 1, xs - 13, ys - 5
     
     try:
         return str(z), str(x), str(y), fix_rotation(str(rotat), lg), str(xs), str(ys), xskew, yskew, base, line
@@ -2414,7 +2423,32 @@ def fix_r_pupil(a: str, data_gc: dict, lg: str) -> tuple:
         y, xs, ys = y - 1, xs + 4, ys - 9
     if a == 121:
         y, xs, ys = y + 2, xs + 6, ys - 7 
-
+    if a == 123:
+        xs, ys = xs + 3, ys - 6
+    if a == 125:
+        x, y, xs, ys = x - 2, y + 3, xs + 7, ys - 21
+    if a == 126:
+        x, xs, ys = x - 1, xs - 7, ys - 6
+    if a in [126, 128]:
+        x, xs, ys = x - 1, xs + 8, ys - 3
+    if a == 129:
+        if b == 1:
+            x, y, xs, ys, rotat = x - 1, y + 4, xs + 7, ys - 8, rotat + 6
+        if b == 2:
+            x, y, xs, ys, rotat = x - 1, y + 5, xs + 7, ys - 8, rotat + 6
+    if a == 130:
+        x, y, xs, ys = x - 1, y - 1, xs - 9, ys - 6
+    if a == 131:
+        y, xs, ys = y + 3, xs + 9, ys - 11
+    if a == 132:
+        x, y, xs, ys = x - 1, y + 8, xs + 9, ys - 11
+    if a == 133:
+        x, y, xs, ys = x - 1, y + 1, xs + 8, ys - 7
+    if a == 134:
+        x, y, xs, ys = x - 1, y + 1, xs + 7, ys - 7
+    if a == 135:
+        x, y, xs, ys = x - 1, y + 1, xs + 9, ys - 5
+    
     try:
         return str(z), str(x), str(y), fix_rotation(str(rotat), lg), str(xs), str(ys), xskew, yskew, base, line
     except Exception as e:
