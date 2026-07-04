@@ -3,7 +3,7 @@
 ### ----------------------------------------------------------------------- ###
 
 from app.services.gc_gl2.fct_fix import *
-from app.services.json import lb
+from app.services.docjson import lb
 
 ### ----------------------------------------------------------------------- ###
                 ### Fonctions de convertion des cheveux ###
