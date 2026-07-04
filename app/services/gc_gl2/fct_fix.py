@@ -7,7 +7,7 @@ import math, json
 from pathlib import Path
 
     # Importation de module interne
-from app.services.json import lb
+from app.services.docjson import lb
 
 ### ----------------------------------------------------------------------- ###
                    ### Fonctions de d'aide à la convertion ###
