@@ -4,10 +4,9 @@
 
     # Importation de module externe
 import math, json
-from pathlib import Path
 
     # Importation de module interne
-from app.services.docjson import lb
+from app.services.json import lb
 
 ### ----------------------------------------------------------------------- ###
                    ### Fonctions de d'aide à la convertion ###
@@ -32,7 +31,27 @@ def fix_xs_ys(a: str, lg: str) -> str:
         return str(dico_xs_ys.get(a, 20))
     except Exception as e:
         raise Exception(f"{lb.get(lg).get("fix_xs_ys")} {e}")
-    
+
+def fix_xs_ys_neg(a: str, lg: str) -> str:
+    """
+    Fonction permettant de transcrire la valeur de l'échelle négative x et y GC dans GL2.
+    Args:
+        a: valeur de l'échelle x ou y GC.
+        lg: langue du siteweb.
+    Returns:
+        str: valeur de l'échelle x ou y GL2.
+    """
+    dico_xs_ys_neg = { 
+        '1': '-11', '2': '-11', '3': '-12', '4': '-12', '5': '-13', '6': '-13', '7': '-13',
+        '8': '-14', '9': '-14', '10': '-15', '11': '-15', '12': '-7', '13': '-8', '14': '-8',
+        '15': '-9', '16': '-9', '17': '-9', '18': '-9', '19': '-10', '20': '-10'
+    }
+
+    try:
+        return str(dico_xs_ys_neg.get(a, 20))
+    except Exception as e:
+        raise Exception(f"{lb.get(lg).get("fix_xs_ys_neg")} {e}")
+
 def fix_x_y(a: str, type: str, lg: str) -> str:
     """
     Fonction permettant de transcrire la valeur des coordonnées x ou y GC dans GL2.
@@ -46,7 +65,7 @@ def fix_x_y(a: str, type: str, lg: str) -> str:
     try:
         if type == 'x':
             x = abs(int(a))
-            if x <= 0:
+            if x == 0:
                 x_new = 0
             elif x <= 44:
                 x_new = 55 * x / 44
@@ -59,7 +78,7 @@ def fix_x_y(a: str, type: str, lg: str) -> str:
             return str(round(x_new))
         elif type == 'y':
             y = abs(int(a))
-            if y <= 0:
+            if y == 0:
                 y_new = 0
             elif y <= 22:
                 y_new = 27 * (22 - y) / 22
@@ -134,7 +153,7 @@ def fix_xs_head(a: str, lg: str) -> str:
     dico_xs_head = { 
         25: 6, 24: 7, 23: 8, 22: 9, 21: 10, 20: 19, 19: 18, 18: 17, 17: 16, 16: 15, 
         15: 14, 14: 13, 13: 12, 12: 11, 1: 20, 2: 21, 3: 22, 4: 23, 5: 24, 6: 25, 
-        7: 26, 8: 27, 9: 28, 11: 10, 26: 29, 27: 30, 28: 31, 29: 32, 30: 33
+        7: 26, 8: 27, 9: 28, 10: 34, 11: 10, 26: 29, 27: 30, 28: 31, 29: 32, 30: 33
     }
     try:
         return str(dico_xs_head.get(int(a)))
@@ -294,14 +313,14 @@ def fix_trim_iris1(a: str, lg: str) -> str:
     Args:
         a: code hexadécimal de la couleur à foncer.
         lg: langue du siteweb.
-    Returns: 
+    Returns:
         str: code hexadécimal de la couleur foncée.
     """
     r, v, b = hex_to_rgb(a, lg)
     r = r * 0.75
     v = v *0.75
     b = b * 0.75
-    couleur = rgb_to_hex(r, v, b, lg)
+    couleur = rgb_to_hex(round(r), round(v), round(b), lg)
 
     try:
         return couleur
@@ -319,9 +338,9 @@ def fix_shade_iris(a: str, lg: str) -> str:
         str: code hexadécimal de la couleur éclaircie.
     """
     r, v, b = hex_to_rgb(a, lg)
-    r = min(255, r + 2)
-    v = min(255, v + 56)
-    b = min(255, b + 56)
+    r = min(255, r + 37)
+    v = min(255, v + 38)
+    b = min(255, b + 23)
     couleur = rgb_to_hex(r, v, b, lg)
 
     try:
@@ -758,9 +777,9 @@ def create_message(data_gc: dict, lg: str) -> str:
         absence += f"\n{lb.get(lg).get("scarf2")}"
     if int(data_gc.get("shirt")) == 62:
         absence += f"\n{lb.get(lg).get("shirt")}"    
-    if int(data_gc.get("gloves")) in [7, 8, 9, 10, 11, 13, 14, 15]:
+    if int(data_gc.get("gloves")) in [7, 8, 9, 10, 11, 13, 15]:
         absence += f"\n{lb.get(lg).get("gloves")}"
-    if int(data_gc.get("r_glove")) in [7, 8, 9, 10, 11, 13, 14, 15]:
+    if int(data_gc.get("r_glove")) in [7, 8, 9, 10, 11, 13, 15]:
         absence += f"\n{lb.get(lg).get("r_glove")}"
     if int(data_gc.get("r_prop")) == 288:
         absence += f"\n{lb.get(lg).get("r_prop")}"
@@ -773,11 +792,15 @@ def create_message(data_gc: dict, lg: str) -> str:
     if int(data_gc.get("behind_effect")) != 0:
         absence += f"\n{lb.get(lg).get("behind_effect")}"
     if int(data_gc.get("shield")) != 0:
-        absence += f"{lb.get(lg).get("shield")}"
+        absence += f"\n{lb.get(lg).get("shield")}"
+    if int(data_gc.get("pet_choice")) != 0:
+        absence += f"\n{lb.get(lg).get("pet")}"
 
     if int(data_gc.get("pose")) > 21:
         difference += f"\n-{lb.get(lg).get("not_pose")}"
-    if int(data_gc.get("ponytail")) in [6, 35, 42, 68, 83]:
+    if int(data_gc.get("blush")) == 6:
+        difference += f"\n{lb.get(lg).get("blush")}"
+    if int(data_gc.get("ponytail")) in [6, 35, 42, 46, 68, 83]:
         difference += f"\n{lb.get(lg).get("ponytail")}"
     if int(data_gc.get("highlight")) == 1:
         difference += f"\n{lb.get(lg).get("hair_highlight")}"
@@ -790,6 +813,8 @@ def create_message(data_gc: dict, lg: str) -> str:
         in [10, 24, 43, 53, 62, 93, 107, 123, 125, 129, 138, 147, 148, 162, 167, 174, 179, 180, 
             185, 197, 204, 208, 210, 229, 245, 246, 249, 262, 302, 312, 315, 318, 322, 325, 327, 331]):
         difference += f"\n{lb.get(lg).get("hair_highlight")}"
+    if int(data_gc.get("preset")) != 1:
+        difference += f"\n{lb.get(lg).get("presets")}"
     if int(data_gc.get("eyes")) in [9, 75, 76, 80, 84, 86, 87, 88, 126, 111]:
         difference += f"\n{lb.get(lg).get("iris")}"
     if int(data_gc.get("r_eye")) in [9, 75, 76, 80, 84, 86, 87, 88, 126, 111]:
@@ -798,17 +823,25 @@ def create_message(data_gc: dict, lg: str) -> str:
         difference += f"\n{lb.get(lg).get("l_eye")}"
     if int(data_gc.get("r_eye")) in [66, 69, 70, 97, 100, 111, 119, 124]:
         difference += f"\n-{lb.get(lg).get("r_eye")}"
+    if (int(data_gc.get("xs_pupils")) != 1 or int(data_gc.get("ys_pupils")) != 1 or 
+        (int(data_gc.get("xs_pupils")) == 1 and int(data_gc.get("xs_eyes")) != 1) or 
+        (int(data_gc.get("ys_pupils")) != 1 and int(data_gc.get("ys_eyes")) == 1)):
+        difference += f"\n{lb.get(lg).get("l_pupil")}"
+    if (int(data_gc.get("xs_r_pupil")) != 1 or int(data_gc.get("ys_r_pupil")) != 1 or 
+        (int(data_gc.get("xs_r_pupil")) == 1 and int(data_gc.get("xs_r_eye")) != 1) or 
+        (int(data_gc.get("ys_r_pupil")) != 1 and int(data_gc.get("ys_r_eye")) == 1)):
+        difference += f"\n{lb.get(lg).get("r_pupil")}"  
     if int(data_gc.get("mouth")) in [85, 116]:
         difference += f"\n{lb.get(lg).get("mouth")}"
     if int(data_gc.get("hat")) in [28, 54, 63, 70, 71, 72, 73, 75, 81, 84, 85, 86, 88, 91, 95, 104, 111, 112, 120]:
         difference += f"\n{lb.get(lg).get("hat")}"
-    if int(data_gc.get("acc_top")) in [36, 101, 81, 90, 97, 98, 105, 115]:
+    if int(data_gc.get("acc_top")) in [36, 101, 90, 97, 98, 105, 115, 200]:
         difference += f"\n{lb.get(lg).get("acc_top")}"
-    if int(data_gc.get("acc_middle1")) in [36, 101, 81, 90, 97, 98, 105, 115]:
+    if int(data_gc.get("acc_middle1")) in [36, 101, 90, 97, 98, 105, 115, 200]:
         difference += f"\n{lb.get(lg).get("acc_middle1")}"
-    if int(data_gc.get("acc_middle2")) in [36, 101, 81, 90, 97, 98, 105, 115]:
+    if int(data_gc.get("acc_middle2")) in [36, 101, 90, 97, 98, 105, 115, 200]:
         difference += f"\n{lb.get(lg).get("acc_middle2")}"
-    if int(data_gc.get("acc_bottom")) in [36, 101, 81, 90, 97, 98, 105, 115]:
+    if int(data_gc.get("acc_bottom")) in [36, 101, 90, 97, 98, 105, 115, 200]:
         difference += f"\n{lb.get(lg).get("acc_bottom")}"
     if int(data_gc.get("glasses")) == 24:
         difference += f"\n{lb.get(lg).get("glasses")}"
@@ -828,6 +861,10 @@ def create_message(data_gc: dict, lg: str) -> str:
         difference += f"\n{lb.get(lg).get("sleeves")}"
     if int(data_gc.get("r_sleeve")) in [32, 34, 36, 37, 54, 56, 76]:
         difference += f"\n{lb.get(lg).get("r_sleeve")}"
+    if int(data_gc.get("gloves")) == 14:
+        difference += f"\n{lb.get(lg).get("gloves")}"
+    if int(data_gc.get("r_glove")) == 14:
+        difference += f"\n{lb.get(lg).get("r_glove")}"
     if int(data_gc.get("pants")) in [14, 29]:
         difference += f"\n{lb.get(lg).get("pants")}"
     if int(data_gc.get("r_pants")) in [14, 29]:
