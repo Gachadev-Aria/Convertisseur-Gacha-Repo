@@ -378,7 +378,7 @@ def fix_r_eye(a: str, data_gc: dict, lg: str) -> tuple:
         y = int(y) - 3
     if int(a) == 33:
         x, y, xs, ys = int(x) + 2, int(y) - 3, int(xs) - 3, int(ys) + 2
-    if int(a) in [34, 72, 103, 113, 118, 120]:
+    if int(a) in [34, 103, 113, 118, 120]:
         y, xs, ys = int(y) - 3, int(xs) - 3, int(ys) + 2
     if int(a) == 35:
         x, y, xs, ys = int(x) + 2, int(y) - 4, int(xs) - 3, int(ys) + 3
@@ -456,13 +456,15 @@ def fix_r_eye(a: str, data_gc: dict, lg: str) -> tuple:
         x, y, xs, ys = int(x) - 1, int(y) - 3, int(xs) - 1, int(ys) + 1
         base = trim = line = '313131'
         opacity = '2'
-    if int(a) == 70:
+    if int(a) == 70: 
         x, y, xs, ys, xskew = int(x) + 2, int(y) - 3, int(xs) - 2, int(ys) + 2, '-1'
         base = '202020'
     if int(a) in [71, 97, 123]:
         x, y, xs, ys = int(x) - 1, int(y) - 3, int(xs) - 3, int(ys) + 2
     if int(a) == 71:
         base, trim = '202020', '4E295E'
+    if int(a) == 72:
+        y, xs, ys = int(y) - 3, int(xs) - 3, int(ys) + 2
     if int(a) in [73, 101]:
         x, y, xs, ys = int(x) + 1, int(y) - 3, int(xs) - 3, int(ys) + 2
     if int(a) in [74, 79, 129]:
@@ -588,9 +590,11 @@ def fix_iris(a: str, data_gc: dict, lg: str) -> tuple:
     ) = fix_eyes(data_gc.get('eyes'), data_gc, lg)
 
     a = int(a)
+    #print("Valeur des yeux GC:", a)
     b = int(data_gc.get('eyes_view'))
     z = 1
     x, y, rotat = x_eyes, y_eyes, rotat_eyes
+    #print("Coordonnées des yeux initiales:", x, y)
     xs, ys = str(int(xs_eyes) - 1), ys_eyes
     xskew, yskew = '0', '0'
     trim = base = data_gc.get('main_eyes')
@@ -621,7 +625,7 @@ def fix_iris(a: str, data_gc: dict, lg: str) -> tuple:
         z = 9
     if a in [111]:
         z = 14
-    if a in [119]:
+    if a in [117]:
         z = 19
     if a in [131]:
         z = 21
@@ -637,12 +641,16 @@ def fix_iris(a: str, data_gc: dict, lg: str) -> tuple:
         except Exception as e:
             raise Exception(f"{lb.get(lg).get("fix_iris")} {e}")
 
+
     if a in [23, 32, 52]:
-        base = trim = shade = line = 'FFFFFF'
-        
+        base = trim = shade = line = 'FFFFFF' 
     if a == 69:
         trim = data_gc.get('main_eyes')
         base = fix_base_iris69(trim, data_gc.get('sub_eyes'), lg)
+    if a in [116, 117, 71]:
+        base = data_gc.get('sub_eyes')
+        trim = data_gc.get('main_eyes')
+
 
     if b == 1:
         if a == 1:
@@ -653,7 +661,7 @@ def fix_iris(a: str, data_gc: dict, lg: str) -> tuple:
         if a == 3:
             y, rotat, xs, ys = int(y) + 1, int(rotat) - 9, int(xs) - 2, int(ys) + 1
         if a == 4:
-            x, y, ys = int(x) - 2, int(y) + 3, int(ys) - 4
+            x, y, xs, ys = int(x) - 1, int(y) + 2, int(xs) - 1, int(ys) - 2
         if a == 5:
             x, y, xs, ys = int(x) - 1, int(y) - 1, int(xs) - 2, int(ys) - 5
         if a == 6:
@@ -855,7 +863,7 @@ def fix_iris(a: str, data_gc: dict, lg: str) -> tuple:
         if a == 3:
             x, y, rotat, xs, ys = int(x) - 2, int(y) + 1, int(rotat) - 9, int(xs) - 2, int(ys) + 1
         if a == 4:
-            x, y, ys = int(x) - 2, int(y) + 3, int(ys) - 4
+            x, y, xs, ys = int(x) - 4, int(y) + 2, int(xs) - 1, int(ys) - 2
         if a == 5:
             x, y, xs, ys = int(x) - 5, int(y) - 1, int(xs) - 2, int(ys) - 5
         if a == 6:
@@ -1077,7 +1085,7 @@ def fix_r_iris(a: str, data_gc: dict, lg: str) -> tuple:
     x, y, rotat = str(int(x_r_eye) - 10), y_r_eye, rotat_r_eye
     xs, ys = str(int(xs_r_eye) + 1), ys_r_eye
     xskew, yskew = '0', '0'
-    trim = base = data_gc.get('main_eyes')
+    trim = base = data_gc.get('main_r_eye')
     line = data_gc.get('outline_r_eye')
     shade = fix_shade_iris(base, lg)
     opacity = '20'
@@ -1123,21 +1131,23 @@ def fix_r_iris(a: str, data_gc: dict, lg: str) -> tuple:
         
     if a in [23, 32, 52]:
         base = trim = shade = line = 'FFFFFF'
-
     if a == 69:
         trim = data_gc.get('main_r_eye')
         base = fix_base_iris69(trim, data_gc.get('sub_r_eye'), lg)
+    if a in [116, 117, 71]:
+        base = data_gc.get('sub_eyes')
+        trim = data_gc.get('main_eyes')
         
     if b == 1:
         if a == 1:
-            x, y, ys = int(x) - 1, int(y) - 2, int(ys) + 2
+            x, y, ys = int(x) - 2, int(y) - 2, int(ys) + 2
             trim = fix_trim_iris1(base, lg)
         if a == 2:
             x, y, xs, ys = int(x) - 1, int(y) - 3, int(xs) + 1, int(ys) - 5
         if a == 3:
             x, y, rotat, xs, ys = int(x) - 2, int(y) + 1, int(rotat) + 2, int(xs) - 2, int(ys) + 1
         if a == 4:
-            x, y, xs, ys = int(x) - 1, int(y) + 1, int(xs) - 1, int(ys) - 4
+           x, y, ys = int(x) - 1, int(y) + 2, int(ys) - 2
         if a == 5:
             x, y, ys = int(x) - 2, int(y) - 21, int(ys) - 7
         if a == 6:
@@ -1336,7 +1346,7 @@ def fix_r_iris(a: str, data_gc: dict, lg: str) -> tuple:
         if a == 3:
             x, y, rotat, xs, ys = int(x) - 3, int(y) + 1, int(rotat) + 4, int(xs) + 2, int(ys) + 2
         if a == 4:
-            x, y, xs, ys = int(x) - 2, int(y) + 1, int(xs) - 1, int(ys) - 4
+            x, y, ys = int(x) - 3, int(y) + 2, int(ys) - 2
         if a == 5:
             x, y, ys = int(x) - 3, int(y) - 21, int(ys) - 7
         if a == 6:
@@ -1492,7 +1502,7 @@ def fix_r_iris(a: str, data_gc: dict, lg: str) -> tuple:
             x, y, xs, ys = int(x) + 11, int(y) + 6, int(xs) + 3, int(ys) - 11
             line = trim
         if a == 116:
-            x, y, xs, ys = int(x) - 4, int(y) + 1, int(xs) + 3, int(ys) - 7            
+            x, y, xs, ys = int(x) - 5, int(y) + 1, int(xs) + 3, int(ys) - 7            
             shade = '4D7383'
             line = '332424'
         if a == 117:
@@ -1752,11 +1762,11 @@ def fix_r_eye_highlight(a: str, data_gc: dict, lg: str) -> tuple:
 
     if b == 1:
         if a == 1:
-            z, xs = 1, '11'
+            z, x, xs = 1, '2', '11'
         if a == 2:
             z, y, xs, ys = 3, '-1', '13', '11'
         if a == 3:
-            z, x, y, xs, ys = 44, '3', '-5', '9', '13'
+            z, x, y, xs, ys = 44, '7', '-5', '9', '13'
         if a == 4:
             z, x, xs, ys = 3, '2', '15', '17'
         if a == 5:
@@ -1930,27 +1940,28 @@ def fix_r_eye_highlight(a: str, data_gc: dict, lg: str) -> tuple:
     except Exception as e:
         raise Exception(f"{lb.get(lg).get("fix_r_eye_highlight")} {e}")
 
-def fix_pupils(a: str, data_gc: dict, lg: str) -> tuple:
+def fix_pupils(c: str, data_gc: dict, lg: str) -> tuple:
     """
     Fonction permettant de transcrire la pupille des yeux GC en GL2.
     Args:
-        a: valeur de la pupille GC.
+        c: valeur de la pupille GC.
         data_gc: dictionnaire des données du peronnage.
         lg: langue du siteweb.
     Returns:
     tuple: valeur de la pupille GL2 et ses caractéristiques.
     """
-    a = int(a)
-    z = a
+    c = int(c)
+    z = c
     b = int(data_gc.get('eyes_view'))
+    a = int(data_gc.get('eyes'))
 
     (iris, x_iris, y_iris, rotat_iris, xs_iris, ys_iris, opacity_iris,
         xskew_iris, yskew_iris, base_iris, trim_iris, shade_iris,
         line_iris 
     ) = fix_iris(data_gc.get('eyes'), data_gc, lg)
 
-    """xs = str(int(xs_iris) - int(fix_xs_ys(data_gc.get('xs_pupils'))) - 5)
-    ys = str(int(fix_xs_ys(data_gc.get('ys_pupils'))) - 8)"""
+    """xs = int(xs_iris) - int(fix_xs_ys(data_gc.get('xs_pupils'), lg)) - 5
+    ys = int(fix_xs_ys(data_gc.get('ys_pupils'), lg)) - 8"""
 
     x = int(x_iris) + int(data_gc.get('x_pupils'))
     y = int(y_iris) + int(data_gc.get('y_pupils'))
@@ -1960,15 +1971,15 @@ def fix_pupils(a: str, data_gc: dict, lg: str) -> tuple:
     base = data_gc.get('main_pupils')
     line = data_gc.get('outline_pupils')
 
-    if 18 <= a <= 40:
-        line = choice([trim_iris, base_iris, base])
-    if a == 42:
+    if 18 <= c <= 40:
+        line = choice([trim_iris, base_iris])
+    if c == 42:
         base = 'BE0000'
-    if a == 52:
-        base = line = data_gc.get('main_eyes')
-    if 60 <= a <= 63 or 72 <= a:
+    if 49 <= c <= 63 or 72 <= c:
         line = data_gc.get('main_pupils')
         base = data_gc.get('outline_pupils')
+    if c == 52:
+        base = line = data_gc.get('main_eyes')
 
     if a == 1:
         y, xs, ys = y + 1, xs - 2, ys - 5
@@ -1978,9 +1989,9 @@ def fix_pupils(a: str, data_gc: dict, lg: str) -> tuple:
         y, rotat, xs, ys = y + 1, rotat + 9, xs - 2, ys - 5
     if a == 4:
         if b == 1:
-            x, y, xs, ys = x + 1, y + 1, xs - 7, ys - 2
+            y, xs, ys = y + 1, xs - 5, ys - 3
         if b == 2:
-            xs, ys = xs - 6, ys - 1
+            xs, ys = xs - 5, ys - 3
     if a == 5:
         xs = xs + 3
     if a == 6:
@@ -2170,9 +2181,9 @@ def fix_pupils(a: str, data_gc: dict, lg: str) -> tuple:
         x, xs, ys = x + 1, xs - 8, ys - 9
     if a == 125:
         if b == 1:
-            x, y, xs, ys = x + 3, y - 1, xs - 9, ys - 21
+            x, y, xs, ys = x + 3, y + 3, xs - 9, ys - 21
         if b == 2:
-            x, y, xs, ys = x + 2, y - 1, xs - 9, ys - 21
+            x, y, xs, ys = x + 2, y + 3, xs - 9, ys - 21
     if a == 126:
         x, xs, ys = x + 1, xs - 9, ys - 6
     if a in [127, 128]:
@@ -2198,24 +2209,28 @@ def fix_pupils(a: str, data_gc: dict, lg: str) -> tuple:
     if a == 135:
         x, y, xs, ys = x + 1, y + 1, xs - 13, ys - 5
     
+    """xs = xs + (20 - int(fix_xs_ys(data_gc.get('xs_pupils'), lg)))
+    ys = ys + (20 - int(fix_xs_ys(data_gc.get('ys_pupils'), lg)))"""
+    
     try:
         return str(z), str(x), str(y), fix_rotation(str(rotat), lg), str(xs), str(ys), xskew, yskew, base, line
     except Exception as e:
         raise Exception(f"{lb.get(lg).get("fix_pupils")} {e}")
 
-def fix_r_pupil(a: str, data_gc: dict, lg: str) -> tuple:
+def fix_r_pupil(c: str, data_gc: dict, lg: str) -> tuple:
     """
     Fonction permettant de transcrire la pupille droite des yeux GC en GL2.
     Args:
-        a: valeur de la pupille droite GC.
+        c: valeur de la pupille droite GC.
         data_gc: dictionnaire des données du peronnage.
         lg: langue du siteweb.
     Returns:
         tuple: valeur de la pupille droite GL2 et ses caractéristiques.
     """
-    a = int(a)
-    z = a
+    c = int(c)
+    z = c
     b = int(data_gc.get('eyes_view'))
+    a = int(data_gc.get('r_eye'))
 
     (r_iris, x_r_iris, y_r_iris, rotat_r_iris, xs_r_iris, ys_r_iris,
         opacity_r_iris, xskew_r_iris, yskew_r_iris, base_r_iris, trim_r_iris,
@@ -2233,15 +2248,15 @@ def fix_r_pupil(a: str, data_gc: dict, lg: str) -> tuple:
     base = data_gc.get('main_r_pupil')
     line = data_gc.get('outline_r_pupil')
 
-    if 18 <= a <= 40:
-        line = choice([trim_r_iris, base_r_iris, base])
-    if a == 42:
+    if 18 <= c <= 40:
+        line = choice([trim_r_iris, base_r_iris])
+    if c == 42:
         base = 'BE0000'
-    if a == 52:
-        base = line = data_gc.get('main_r_eye')
-    if 60 <= a <= 63 or 72 <= a:
+    if 49 <= c <= 63 or 72 <= c:
         line = data_gc.get('main_r_pupil')
         base = data_gc.get('outline_r_pupil')
+    if c == 52:
+        base = line = data_gc.get('main_r_eye')
     
     if a == 1:
         y, xs, ys = y + 1, xs + 2, ys - 5
@@ -2250,10 +2265,7 @@ def fix_r_pupil(a: str, data_gc: dict, lg: str) -> tuple:
     if a == 3:
         y, rotat, xs, ys = y - 1, rotat - 4, xs + 2, ys - 5
     if a == 4:
-        if b == 1:
-            x, xs, ys = x - 1, xs + 4, ys - 3
-        if b == 2:
-            x, y, xs, ys = x - 2, y + 1, xs + 5, ys - 2
+        y, xs, ys = y + 1, xs + 4, ys - 3
     if a == 5:
         y, xs = y - 1, xs + 3
     if a == 6:
@@ -2449,6 +2461,9 @@ def fix_r_pupil(a: str, data_gc: dict, lg: str) -> tuple:
     if a == 135:
         x, y, xs, ys = x - 1, y + 1, xs + 9, ys - 5
     
+    """xs = xs + (20 - int(fix_xs_ys(data_gc.get('xs_pupils'), lg)))
+    ys = ys + (-20 - int(fix_xs_ys_neg(data_gc.get('ys_pupils'), lg)))"""
+    
     try:
         return str(z), str(x), str(y), fix_rotation(str(rotat), lg), str(xs), str(ys), xskew, yskew, base, line
     except Exception as e:
@@ -2502,7 +2517,10 @@ def fix_r_eyebrow(a: str, data_gc: dict, lg: str) -> tuple:
     x = str(int(data_gc.get('x_r_eyebrow')) + 3)
     y = data_gc.get('y_r_eyebrow')
     rotation = data_gc.get('rotat_r_eyebrow')
-    xs = str(int(fix_xs_ys(data_gc.get('xs_r_eyebrow'), lg)) - 34)
+    #print("xs_r_eyebrow_gc:", data_gc.get('xs_r_eyebrow'))
+    xs = fix_xs_ys_neg(data_gc.get('xs_r_eyebrow'), lg)
+    #print("xs_r_eyebrow_gl2_init:", fix_xs_ys(data_gc.get('xs_r_eyebrow'), lg))
+    #print("xs_r_eyebrow_gl2:", xs)
     ys = fix_xs_ys(data_gc.get('ys_r_eyebrow'), lg)
     xskew, yskew = '0', '0'
     base = data_gc.get('main_r_eyebrow')
@@ -2546,7 +2564,7 @@ def fix_mouth(a: str, data_gc: dict, lg: str) -> tuple:
     line = data_gc.get('outline_mouth')
     opacity = '20'
 
-    if a in [0, 217, 218, 219] or 222 <= a <= 240:
+    if a in [0, 217, 218, 219, 223, 236]:
         z = 0
     if 1 <= a <= 47:
         z = a + 1
@@ -2556,6 +2574,42 @@ def fix_mouth(a: str, data_gc: dict, lg: str) -> tuple:
         z = a
     if 220 <= a <= 221:
         z = a - 3
+    if a == 221:
+        z = choice([40, 53, 0])
+    if a == 223:
+        z = choice([42, 46])
+    if a == 224:
+        z = choice([14, 54])
+    if a == 225:
+        z = choice([10, 52])
+    if a == 226:
+        z = 50
+    if a == 227:
+        z = 60
+    if a == 228:
+        z = choice([18, 47])
+    if a == 229:
+        z = 43
+    if a == 230:
+        z = 57
+    if a == 231:
+        z = 56
+    if a == 232:
+        z = choice([40, 61])
+    if a == 233:
+        z = choice([23, 68])
+    if a == 234:
+        z = 41
+    if a == 235:
+        z = 71
+    if a == 237:
+        z = 82
+    if a == 238:
+        z = 39
+    if a == 239:
+        z = 163
+    if a == 240:
+        z = choice([117, 118])
     if 241 <= a:
         z = a - 23
 
@@ -2574,7 +2628,11 @@ def fix_mouth(a: str, data_gc: dict, lg: str) -> tuple:
         base = line
     if a in [194, 195, 199]:
         base = trim
-    
+    if a in [221, 223, 224, 225, 226, 227, 228, 229, 230, 231, 232,
+             233, 234, 235, 237, 238, 239, 240]:
+        line = "020202"
+        base = "EC839A"
+        
     try:
         return (str(z), x, y, rotation, xs, ys, xskew, yskew, opacity, base, trim,
             shade, line
