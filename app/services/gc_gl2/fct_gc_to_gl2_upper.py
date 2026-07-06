@@ -148,7 +148,7 @@ def fix_jacket(a: str, data_gc: dict, lg: str) -> tuple:
     if 15 <= a <= 35 or 37 <= a <= 43 or a == 45 or 50 <= a <= 58:
         z1, z2 = a - 8, 0
     if a == 36:
-        z1, z2 = 38, 5
+        z1, z2 = 28, 5
     if a == 44:
         z1, z2 = 36, 6
     if 46 <= a <= 49:
@@ -232,16 +232,23 @@ def fix_glove(a: str, data_gc: dict, lg: str) -> tuple:
     else:
         b = data_gc.get('r_glove')
 
+    #print("Type de gant:", a)
+    #print("Valeur du gant GC:", b)
+
     base = data_gc.get('main_' + a)
+    #print("Code HEX de base du gant (droit) GL2:", base)
     trim = data_gc.get('sub_' + a)
+    #print("Code HEX de trim initial du gant (droit) GL2:", trim)
     line = data_gc.get('outline_' + a)
     opacity = '1'
     shade = '020202'
 
     z = dico_gloves.get(int(b))
 
-    if b in [2, 4, 6, 7, 8, 10, 12]:
-        trim = data_gc.get('main_' + a)
+    if int(b) in [2, 4, 6, 7, 8, 10, 12]:
+        trim = base
+
+    #print("Code HEX de trim final du gant (droit) GL2:", trim)
 
     try:
         return str(z), base, trim, shade, line, opacity
@@ -329,4 +336,4 @@ def fix_shoulder(a: str, data_gc: dict, lg: str) -> tuple:
         return str(z), x, y, rotation, xs, ys, xskew, yskew, base, trim, shade, line, opacity
     except Exception as e:
         raise Exception(f"{lb.get(lg).get("fix_shoulder")} {e}")
-    
+        
