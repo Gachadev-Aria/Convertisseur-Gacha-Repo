@@ -45,14 +45,14 @@ from random import choice
 def gc_to_gl2(code_gc: str, options: dict, lg: str) -> tuple:
     """
     Fonction qui permet de convertir un code GC à GL2.
+
     Args:
-        code_gc, code GC du personnage.
-        options, réponses aux questions dans le questionnaire sur le site web.
-        lg, langue du siteweb.
-    Return: 
-        code GL2 du personnage.
-        code pose GL2 du personnage.
-        rapport de conversion.
+        code_gc: code GC du personnage.
+        options: réponses aux questions dans le questionnaire sur le site web.
+        lg: langue du siteweb.
+        
+    Returns:
+        tuple: code GL2 du personnage, code pose GL2 du personnage, rapport de conversion.
     """
 
         # Création d'un dictionnaire entre le code du perso et sa signification #
@@ -120,7 +120,7 @@ def gc_to_gl2(code_gc: str, options: dict, lg: str) -> tuple:
             ani_cape_tail = fix_ani_hair_cape_tail_wings(choice_ani_cape_tail, lg)
         ani_wings = fix_ani_hair_cape_tail_wings(data_gc.get('ani_wings'), lg)
         skin_display = fix_skin_display(data_gc, lg)
-        face_layer = fix_face_layer(data_gc.get('face_layer_order'), lg)
+        face_layer = fix_face_layer(data_gc.get('face_layer_order'), data_gc, lg)
         hand_layer = feet_layer = '1'
         color_opacity = all_opacity = '20'
         line_opacity = fix_line_opacity(data_gc.get('display_outlines'), lg)
@@ -152,8 +152,11 @@ def gc_to_gl2(code_gc: str, options: dict, lg: str) -> tuple:
     except Exception as e:
         raise Exception(f"{lb.get(lg).get("corps")} {e}")
 
-    try: # Hair # 
-        acc_color = data_gc.get('acc_color')
+    try: # Hair #
+        if data_gc.get("front_hair") == 1: 
+            acc_color = data_gc.get('base_front_hair')
+        else:
+            acc_color = data_gc.get('acc_color')
         (rear_hair, x_rear_hair, y_rear_hair, rotat_rear_hair, xs_rear_hair,
             ys_rear_hair, opacity_rear_hair, xskew_rear_hair, yskew_rear_hair,
             base_rear_hair, trim_rear_hair, shade_rear_hair, line_rear_hair
@@ -206,25 +209,30 @@ def gc_to_gl2(code_gc: str, options: dict, lg: str) -> tuple:
             xskew_r_eye, yskew_r_eye, base_r_eye, trim_r_eye, line_r_eye,
             scelera_r_eye
         ) = fix_r_eye(data_gc.get('r_eye'), data_gc, lg)
+        #print("Eyes done")
         (iris, x_iris, y_iris, rotat_iris, xs_iris, ys_iris, opacity_iris,
             xskew_iris, yskew_iris, base_iris, trim_iris, shade_iris, line_iris
         ) = fix_iris(data_gc.get('eyes'), data_gc, lg)
+        #print("Iris done")
         (r_iris, x_r_iris, y_r_iris, rotat_r_iris, xs_r_iris, ys_r_iris,
             opacity_r_iris, xskew_r_iris, yskew_r_iris, base_r_iris, trim_r_iris,
             shade_r_iris, line_r_iris
         ) = fix_r_iris(data_gc.get('r_eye'), data_gc, lg)
+        #print("Irises done")
         (pupils, x_pupils, y_pupils, rotat_pupils, xs_pupils, ys_pupils,
             xskew_pupils, yskew_pupils, base_pupils, line_pupils
         ) = fix_pupils(data_gc.get('pupils'), data_gc, lg)
         (r_pupil, x_r_pupil, y_r_pupil, rotat_r_pupil, xs_r_pupil, ys_r_pupil,
             xskew_r_pupil, yskew_r_pupil, base_r_pupil, line_r_pupil
         ) = fix_r_pupil(data_gc.get('r_pupil'), data_gc, lg)
+        #print("Pupils done")
         (eyes_high, x_eyes_high, y_eyes_high, rotat_eyes_high, xs_eyes_high,
             ys_eyes_high, xskew_eyes_high, yskew_eyes_high, base_eyes_high
         ) = fix_eyes_highlight(data_gc.get('eyes'), data_gc, lg)
         (r_eye_high, x_r_eye_high, y_r_eye_high, rotat_r_eye_high, xs_r_eye_high,
             ys_r_eye_high, xskew_r_eye_high, yskew_r_eye_high, base_r_eye_high
         ) = fix_r_eye_highlight(data_gc.get('r_eye'), data_gc, lg)
+        #print("Eyes highlights done")
         (eyebrows, x_eyebrows, y_eyebrows, rotat_eyebrows, xs_eyebrows, ys_eyebrows,
             xskew_eyebrows, yskew_eyebrows, base_eyebrows, line_eyebrows
         ) = fix_eyebrows(data_gc.get('eyebrows'), data_gc, lg)
@@ -232,13 +240,17 @@ def gc_to_gl2(code_gc: str, options: dict, lg: str) -> tuple:
             ys_r_eyebrow, xskew_r_eyebrow, yskew_r_eyebrow, base_r_eyebrow,
             line_r_eyebrow
         ) = fix_r_eyebrow(data_gc.get('r_eyebrow'), data_gc, lg)
+        #print("Eyebrows done")
         (mouth, x_mouth, y_mouth, rotat_mouth, xs_mouth, ys_mouth, xskew_mouth,
             yskew_mouth, opacity_mouth, base_mouth, trim_mouth, shade_mouth,
             line_mouth
         ) = fix_mouth(data_gc.get('mouth'), data_gc, lg)
+        #print("Mouth done")
         (nose, x_nose, y_nose, rotat_nose, xs_nose, ys_nose, xskew_nose, yskew_nose,
             base_nose, line_nose
         ) = fix_nose(data_gc.get('nose'), data_gc, lg)
+        #print("Nose done")
+
     except Exception as e:
         raise Exception(f"{lb.get(lg).get("visage")} {e}")
 
