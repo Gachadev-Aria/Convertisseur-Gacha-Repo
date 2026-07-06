@@ -19,7 +19,7 @@ def fix_rear_hair(a: str, data_gc: dict, lg: str) -> tuple:
     Returns:
         tuple: valeur des cheveux du milieu GL2 et ses caractéristiques.
     """
-    x, y, rotation = '0', '2', '0'
+    x, y, rotation = '0', '0', '0'
     xs, ys = '20', '20'
     opacity = '1'
     xskew, yskew = '0', '0'
@@ -93,6 +93,7 @@ def fix_front_hair(a: str, data_gc: dict, lg: str) -> tuple:
     Returns:
         tuple: valeur des cheveux de devant GL2 avec caractéristiques.
     """
+    z = 0
     xs = fix_xs_ys(data_gc.get('xs_front_hair'), lg)
     ys = fix_xs_ys(data_gc.get('ys_front_hair'), lg)
     x = int(data_gc.get('x_front_hair'))
@@ -153,7 +154,7 @@ def fix_front_hair(a: str, data_gc: dict, lg: str) -> tuple:
     line = data_gc.get('outline_front_hair')
     shade = '202020'
 
-    if int(a) <= 25:
+    if 1 <= int(a) <= 25:
         z = int(a) + 1
     if int(a) == 26:
         z = 1
@@ -208,8 +209,12 @@ def fix_hair_tip(a: str, data_gc: dict, lg: str) -> tuple:
         tuple: valeur de la mèche de cheveux exagérée GL2 avec caractéristiques.
     """
     z = a
-    x = fix_x_y_hair_tip(data_gc.get('x_ahoge'), 'x', lg)
-    y = fix_x_y_hair_tip(data_gc.get('y_ahoge'), 'y', lg)
+    #print("Coordonnées du ahoge GC:", data_gc.get('x_ahoge'), data_gc.get('y_ahoge'))
+    x = int(fix_x_y_hair_tip(data_gc.get('x_ahoge'), 'x', lg)) + int(data_gc.get('x_ahoge'))
+    #y = int(fix_x_y_hair_tip(data_gc.get('y_ahoge'), 'y', lg)) + int(data_gc.get('y_ahoge'))
+    y = data_gc.get('y_ahoge')
+    
+    #print("Coordonnées du ahoge GL2:", x, y)
     rotation = data_gc.get('rotat_ahoge')
     xs = str(int(fix_xs_ys(data_gc.get('xs_ahoge'), lg)) - 4)
     ys = str(int(fix_xs_ys(data_gc.get('ys_ahoge'), lg)) - 4)
@@ -221,7 +226,7 @@ def fix_hair_tip(a: str, data_gc: dict, lg: str) -> tuple:
     shade = '202020'
 
     try:
-        return str(z), x, y, rotation, xs, ys, opacity, xskew, yskew, base, trim, shade, line
+        return str(z), str(x), str(y), rotation, xs, ys, opacity, xskew, yskew, base, trim, shade, line
     except Exception as e:
         raise Exception(f"{lb.get(lg).get("fix_hair_tip")} {e}")
 
@@ -248,8 +253,11 @@ def fix_back_hair(a: str, data_gc: dict, lg: str) -> tuple:
     elif 52 <= int(a):
         z = int(a) - 1
 
-    x = fix_x_y(data_gc.get('x_back_hair'), 'x', lg)
-    y = fix_x_y(data_gc.get('y_back_hair'), 'y', lg)
+    #print("Coordonnées du back hair GC:", data_gc.get('x_back_hair'), data_gc.get('y_back_hair'))
+    x = data_gc.get('x_back_hair')
+    #y = fix_x_y(data_gc.get('y_back_hair'), 'y', lg)
+    y = data_gc.get('y_back_hair')
+    #print("Coordonnées du back hair GL2:", x, y)
     rotation = data_gc.get('rotat_back_hair')
     xs = fix_xs_ys(data_gc.get('xs_back_hair'), lg)
     ys = fix_xs_ys(data_gc.get('ys_back_hair'), lg)
@@ -261,7 +269,7 @@ def fix_back_hair(a: str, data_gc: dict, lg: str) -> tuple:
     shade = '202020'
 
     try:
-        return str(z), x, y, rotation, xs, ys, opacity, xskew, yskew, base, trim, shade, line
+        return str(z), str(x), str(y), rotation, xs, ys, opacity, xskew, yskew, base, trim, shade, line
     except Exception as e:
         raise Exception(f"{lb.get(lg).get("fix_back_hair")} {e}")
 
@@ -276,8 +284,10 @@ def fix_ponytail(a: str, data_gc: dict, lg: str) -> tuple:
         tuple: valeur de la queue de cheval GL2 avec caractéristiques.
     """
     z = 0
+    #print("Coordonnées du ponytail GC:", data_gc.get('x_ponytail'), data_gc.get('y_ponytail'))
     x = int(fix_x_y(data_gc.get('x_ponytail'), 'x', lg))
-    y = int(fix_x_y(data_gc.get('y_ponytail'), 'y', lg))
+    y = int(data_gc.get('y_ponytail'))
+    #print("Coordonnées du ponytail GL2 initiales:", x, y)
     rotation = data_gc.get('rotat_ponytail')
     xs = fix_xs_ys(data_gc.get('xs_ponytail'), lg)
     ys = fix_xs_ys(data_gc.get('ys_ponytail'), lg)
@@ -414,8 +424,6 @@ def fix_ponytail(a: str, data_gc: dict, lg: str) -> tuple:
         x = x + 11
     if int(a) == 45:
         x = x - 3
-    if int(a) == 46:
-        y = y - 5
     if int(a) == 47:
         x = x + 4
         y = y - 3
@@ -528,9 +536,10 @@ def fix_ponytail(a: str, data_gc: dict, lg: str) -> tuple:
     if int(a) == 85:
         x = x + 3
         y = y - 7
+    #print("Coordonnées du ponytail GL2 finales:", x, y)
 
     try:
-        return str(z), x, y, rotation, xs, ys, opacity, xskew, yskew, base, trim, shade, line
+        return str(z), str(x), str(y), rotation, xs, ys, opacity, xskew, yskew, base, trim, shade, line
     except Exception as e:
         raise Exception(f"{lb.get(lg).get("fix_ponytail")} {e}")
 
@@ -555,6 +564,7 @@ def fix_r_ponytail(a: str, data_gc: dict, lg: str) -> tuple:
     line = data_gc.get('outline_ponytail')
     shade = '202020'
 
+    #print("valeur de la queue de cheval droite GC:", a)
     c = [
         0, 1, 2, 4, 6, 9, 10, 11, 14, 16, 18, 19, 22, 23, 24, 25, 
         26, 28, 29, 30, 31, 33, 39, 63, 64, 65
@@ -567,6 +577,8 @@ def fix_r_ponytail(a: str, data_gc: dict, lg: str) -> tuple:
         z = int(a)
     elif 67 < int(a):
         z = int(a) - 1
+
+    #print("valeur de la queue de cheval droite GL2:", z)
 
     if int(a) == 3 or int(a) == 7:
         if int(a) == 3:
