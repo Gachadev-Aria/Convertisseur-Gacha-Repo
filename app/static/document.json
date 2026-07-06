@@ -154,6 +154,7 @@
 			"fix_trim_skin": "Erreur dans #fix_trim_skin:",
 			"fix_skin_colors": "Erreur dans #fix_skin_colors:",
 			"fix_xs_ys": "Erreur dans #fix_xs_ys:",
+			"fix_xs_ys_neg": "Erreur dans #fix_xs_ys_neg:",
 			"fix_ears": "Erreur dans #fix_ears:",
 			"fix_shadow": "Erreur dans #fix_shadow:",
 			"fix_hand": "Erreur dans #fix_hand:",
@@ -245,6 +246,9 @@
 			"create_message" : "Erreur dans #create_message:",
 			"blush": "-Le blush", "faceshadow": "-L'ombre du visage",
 			"l_eye": "-L'oeil gauche", "r_eye": "-L'oeil droit",
+			"presets": "-Les yeux prédéfinis ne sont pas transcrits",
+			"l_pupil": "-L'échelle de la pupille gauche",
+			"r_pupil": "-L'échelle de la pupille droite",
 			"line_l_pupil": "-Le contour de la pupille gauche",
 			"line_r_pupil": "-Le contour de la pupille droite",
 			"mouth": "-La bouche", "chin": "-Le menton",
@@ -278,7 +282,8 @@
 			"belt_skirt1": "-La jupe/ceinture du dessus",
 			"belt_skirt2": "-La jupe/ceinture du bas",
 			"absence": "Ce qui n'existe pas:", "difference": "Ce qui est légèrement différent:",
-			"not_pose": "Pose pas encore transcrite"
+			"not_pose": "Pose pas encore transcrite",
+			"pet": "-L'animal de compagnie"
 		},
 		"en": {
 			"erreur": {
@@ -303,6 +308,7 @@
 			"fix_trim_skin": "Error in #fix_trim_skin:",
 			"fix_skin_colors": "Error in #fix_skin_colors:",
 			"fix_xs_ys": "Error in #fix_xs_ys:",
+			"fix_xs_ys_neg": "Error in #fix_xs_ys_neg:",
 			"fix_ears": "Error in #fix_ears:",
 			"fix_shadow": "Error in #fix_shadow:",
 			"fix_hand": "Error in #fix_hand:",
@@ -394,6 +400,9 @@
 			"create_message" : "Error in #create_message:",
 			"blush": "-The blush", "faceshadow": "-The face shadow",
 			"l_eye": "-The left eye", "r_eye": "-The right eye",
+			"presets": "-The presets are not transcribed",
+			"l_pupil": "-The scale of the left pupil",
+			"r_pupil": "-The scale of the right pupil",
 			"line_l_pupil": "-The outline of the left pupil",
 			"line_r_pupil": "-The outline of the right pupil",
 			"mouth": "-The mouth", "chin": "-The chin",
@@ -424,7 +433,8 @@
 			"socks": "-The left sock", "r_sock": "-The right sock",
 			"belt_skirt1": "-The top belt/skirt", "belt_skirt2": "-The bottom belt/skirt",
 			"absence": "What doesn't exist:", "difference": "What is slightly different:",
-			"not_pose": "Pose not transcribed yet"
+			"not_pose": "Pose not transcribed yet",
+			"pet": "-The pet"
 		}
 	},
 
