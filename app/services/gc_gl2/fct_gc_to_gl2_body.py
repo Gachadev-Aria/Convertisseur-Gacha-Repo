@@ -4,10 +4,10 @@
 
     # Importations de modules internes
 from app.services.gc_gl2.fct_fix import *
-from app.services.docjson import lb
+from app.services.json import lb
 
     # Importation de module externe
-import ast, os, json
+import ast, os
 
 ### ----------------------------------------------------------------------- ###
                     ### Fonctions de convertion du corps ###
@@ -238,7 +238,7 @@ def fix_ears(question: str, data_gc: dict, lg: str) -> tuple:
             xs1 = ys1 = ys2 = '20'
             xs2 = '-15'
             base1 = base2 = data_gc.get('main_' + key)
-            trim1 = trim2 = data_gc.get('sub_' + key)
+            trim1 = trim2 = "F5CCDC"
             shade1 = shade2 = '202020'
             line1 = line2 = data_gc.get('outline_' + key)
             opacity1 = opacity2 = '5'
@@ -509,7 +509,6 @@ def fix_head(question: str, data_gc: dict, lg) -> tuple:
         tuple: caractéristiques de la tête GL2.
     """
     x, y = '0', '0'
-    ys = '20'
     xskew, yskew = '0', '0'
     xs = ys = fix_xs_head(data_gc.get('xs_head'), lg)
     rotation = fix_head_rotation(data_gc.get('rotat_head'), data_gc, lg)
@@ -638,11 +637,12 @@ def fix_skin_display(data_gc: dict, lg: str) -> str:
     except Exception as e:
         raise Exception(f"{lb.get(lg).get("fix_skin_display")}: {e}")
 
-def fix_face_layer(a: str, lg: str) -> str:
+def fix_face_layer(a: str, data_gc: dict, lg: str) -> str:
     """
     Fonction permettant traduire l'affichage des parties du viasge GC dans GL2.
     Args:
         a: valeur de l'affichage des parties du visage.
+        data_gc: dictionnaire des données du personnage.
         lg: langue du siteweb.
     Returns:
         str: valeur de l'affichage des parties du visage GL2.
@@ -650,7 +650,10 @@ def fix_face_layer(a: str, lg: str) -> str:
     dico_face_layer = { 1: 3, 2: 1, 3: 2 }
 
     try:
-        return str(dico_face_layer.get(int(a), None))
+        if data_gc.get('face_acc_bottom') != '0':
+            return '1'
+        else:
+            return str(dico_face_layer.get(int(a), None))
     except Exception as e:
         raise Exception(f"{lb.get(lg).get("fix_face_layer")} {e}")
 
