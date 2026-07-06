@@ -4,6 +4,7 @@
 
     # Importations de modules internes
 from app.services.gc_gl2.fct_fix import *
+from app.services.gc_gl2.fct_gc_to_gl2_head import fix_hat
 from app.services.docjson import lb
 
     # Importation de module externe
@@ -30,13 +31,22 @@ def fix_props(a: str, data_gc: dict, lg: str) -> tuple:
         x, y = fix_x_y_l_prop(data_gc.get('x_' + c), data_gc.get('y_' + c), lg)
     elif a == 'right':
         c = 'r_prop'
-        angle = 258
+        angle = 282
         x, y = fix_x_y_r_prop(data_gc.get('x_' + c), data_gc.get('y_' + c), lg)
 
     b = int(data_gc.get(c))
+    
+    #print("Rotation initiale de l'accessoire", a, data_gc.get('rotat_' + c))
 
-    rotation = str(int(data_gc.get('rotat_' + c)) + angle)
-    xs, ys = '20', '20'
+    if c == "r_prop":
+        rotation = str(-int(data_gc.get('rotat_' + c)) + angle)
+    else:
+       rotation = str(int(data_gc.get('rotat_' + c)) + angle)
+    #print(f"Rotation finale de l'accessoire {a}", rotation)
+    if a == "left":
+        xs = ys = fix_xs_ys(data_gc.get("size_l_prop"), lg)
+    else:
+        xs = ys = fix_xs_ys(data_gc.get("size_r_prop"), lg)
     opacity = '1'
     xskew, yskew = '0', '0'
     base = data_gc.get('main_' + c)
@@ -84,8 +94,8 @@ def fix_cape(a: str, data_gc: dict, lg: str) -> tuple:
         tuple: valeur de la cape GL2 et ses caractéristiques.
     """
     z2 = 0
-    x1 = x2 = fix_x_y(data_gc.get('x_cape'), 'x', lg)
-    y1 = y2 = fix_x_y(data_gc.get('y_cape'), 'y', lg)
+    x1 = x2 = int(data_gc.get('x_cape')) - 3
+    y1 = y2 = data_gc.get('y_cape')
     rotation1 = rotation2 = data_gc.get('rotat_cape')
     xs1, xs2 = fix_xs_ys(data_gc.get('xs_cape'), lg), fix_xs_ys(data_gc.get('xs_cape'), lg)
     ys1, ys2 = fix_xs_ys(data_gc.get('ys_cape'), lg), fix_xs_ys(data_gc.get('ys_cape'), lg)
@@ -211,22 +221,26 @@ def fix_wing(a: str, data_gc, lg: str) -> tuple:
     """
     if a == 'wings':
         b = int(data_gc.get('wings'))
-        x = str(-int(fix_x_y(data_gc.get('x_wings'), 'x', lg)))
-        y = str(-int(fix_x_y(data_gc.get('y_wings'), 'y', lg)))
+        x = str(int(fix_x_y(data_gc.get('x_wings'), 'x', lg)))
+        y = str(int(fix_x_y(data_gc.get('y_wings'), 'y', lg)))
         xs = fix_xs_ys(data_gc.get('xs_wings'), lg)
     else:
         b = int(data_gc.get('r_wing'))
         x = str(int(fix_x_y(data_gc.get('x_wings'), 'x', lg)) + 20)
         y = fix_x_y(data_gc.get('y_wings'), 'y', lg)
-        xs = str(int(fix_xs_ys(data_gc.get('xs_wings'), lg)) - 34)
+        xs = str(int(fix_xs_ys(data_gc.get('xs_wings'), lg)) - 33)
 
-    rotation = data_gc.get('rotat_wings')
+    if a == 'wings':    
+        rotation = data_gc.get('rotat_wings')
+    else:
+        rotation = 360 - int(data_gc.get('rotat_wings'))
+
     ys = fix_xs_ys(data_gc.get('ys_wings'), lg)
     opacity = '1'
     xskew, yskew = '0', '0'
-    base = data_gc.get('main_wings')
-    trim = data_gc.get('sub_wings')
-    line = data_gc.get('outline_wings')
+    base = data_gc.get('main_' + a)
+    trim = data_gc.get('sub_' + a)
+    line = data_gc.get('outline_' + a)
     shade = '202020'
 
     z = b
@@ -397,6 +411,13 @@ def fix_logohat(data_gc: dict, lg: str) -> tuple:
     Returns: 
         tuple: valeur du logo du chapeau GL2 et ses caractéristiques.
     """
+    (hat_f, x_hat_f, y_hat_f, rotat_hat_f, xs_hat_f, ys_hat_f, xskew_hat_f,
+            yskew_hat_f, opacity_hat_f, base_hat_f, trim_hat_f, shade_hat_f,
+            line_hat_f, hat_b, x_hat_b, y_hat_b, rotat_hat_b, xs_hat_b, ys_hat_b,
+            xskew_hat_b, yskew_hat_b, opacity_hat_b, base_hat_b, trim_hat_b,
+            shade_hat_b, line_hat_b
+        ) = fix_hat(data_gc.get('hat'), data_gc, lg)
+    
     x, y, rotation = '0', '0', '0'
     xs, ys = '20', '20'
     xskew, yskew = '0', '0'
@@ -404,19 +425,19 @@ def fix_logohat(data_gc: dict, lg: str) -> tuple:
 
     z = 0
 
-    if data_gc.get('hat') == 84:
+    if data_gc.get('hat') == '84':
         z = 1
-        x, y, rotation = '8', '-4', '345'
-        xs, ys = '14', '15'
+        x, y, rotation = int(x_hat_b) + 8, int(y_hat_b) - 4, int(rotat_hat_b) + 345
+        xs, ys = int(xs_hat_b) - 6, int(ys_hat_b) - 5
         base = data_gc.get('sub_hat')
-    if data_gc.get('hat') == 85:
+    if data_gc.get('hat') == '85':
         z = 1
-        x = '15'
-        xs, ys = '22', '22'
+        x = int(x_hat_b) + 15
+        xs, ys = int(xs_hat_b) + 2, int(ys_hat_b) + 2
         base = choice([data_gc.get('sub_hat'), 'FFEE4A'])
 
     try:
-        return str(z), x, y, rotation, xs, ys, xskew, yskew, base
+        return str(z), str(x), str(y), fix_rotation(str(rotation), lg), str(xs), str(ys), str(xskew), str(yskew), str(base)
     except Exception as e:
         raise Exception(f"{lb.get(lg).get("fix_logohat")} {e}")
 
@@ -523,4 +544,4 @@ def fix_FXs(a: str, data_gc: dict, lg: str) -> tuple:
         )
     except Exception as e:
         raise Exception(f"{lb.get(lg).get("fix_FXs")} {e}")
-    
+        
