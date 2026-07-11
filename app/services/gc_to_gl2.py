@@ -250,7 +250,6 @@ def gc_to_gl2(code_gc: str, options: dict, lg: str) -> tuple:
             base_nose, line_nose
         ) = fix_nose(data_gc.get('nose'), data_gc, lg)
         #print("Nose done")
-
     except Exception as e:
         raise Exception(f"{lb.get(lg).get("visage")} {e}")
 
