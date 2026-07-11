@@ -10,5 +10,6 @@ with open("app/static/document.json",
 
 lb = contenu.get("rapport_GC_GL2")
 la = contenu.get("rapport_GL_GC")
-donne_gl = contenu.get("donne_gl")
+lc = contenu.get("rapport_GL_GL2")
+donnee_gl = contenu.get("donnee_gl")
 gl_gc = contenu.get("gl_gc")
