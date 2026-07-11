@@ -2,9 +2,9 @@
 
 ## Description: 
 Un site web gratuit permettant de réussir l'exportation de vos personnages:
--De Gacha Life à Gacha Club
--De Gacha Club à Gacha Life 2
--De Gacha Life à Gacha Life 2
+- De Gacha Life à Gacha Club
+- De Gacha Club à Gacha Life 2
+- De Gacha Life à Gacha Life 2
 Le projet a commencé au mois de novembre 2025.
 
 ---
@@ -45,6 +45,7 @@ Le projet a commencé au mois de novembre 2025.
 ## 🤖 Utilisation de l'IA
 
 Ce projet a été développé avec l'aide d'outils d'intelligence artificielle (Mistral AI).
+
 **Ma contribution** inclut :
 - L'architecture globale du projet.
 - Une bonne partie du design visuel.
