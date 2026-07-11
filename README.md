@@ -1,26 +1,36 @@
-# 🌐 Convertisseur de code interne Gacha
-# De Gacha Club à Gacha Life 2
+# 🌐 Convertisseur de codes internes Gacha
 
 ## Description: 
-Un site web gratuit permettant de réussir l'exportation
-de vos personnages Gacha Club dans Gacha Life 2.
+Un site web gratuit permettant de réussir l'exportation de vos personnages:
+-De Gacha Life à Gacha Club
+-De Gacha Club à Gacha Life 2
+-De Gacha Life à Gacha Life 2
 Le projet a commencé au mois de novembre 2025.
+
 ---
 
 ## 📸 Aperçu
 ### Accueil
 ![Capture d'écran 1 du site](app/assets/capture_site_accueil.png)
 
-### Page secondaire
+### Conversion de Gacha Life à Gacha Club
+![Capture d'écran 1 du site](app/assets/capture1_gl_gc.png)
+![Capture d'écran 2 du site](app/assets/capture2_gl_gc.png)
+
+### Conversion de Gacha Club à Gacha Life 2
 ![Capture d'écran 1 du site](app/assets/capture1_gc_gl2.png)
 ![Capture d'écran 2 du site](app/assets/capture2_gc_gl2.png)
 ![Capture d'écran 3 du site](app/assets/capture3_gc_gl2.png)
 
+### Conversion de Gacha Life à Gacha Life 2
+![Capture d'écran 1 du site](app/assets/capture1_gl_gl2.png)
+![Capture d'écran 2 du site](app/assets/capture2_gl_gl2.png)
+
 ---
 
 ## 🚀 Fonctionnalités
-- ✅ Rapport sur les erreurs pour l'utilisateur
-- ✅ Formulaire en cas de problème de transcription
+- ✅ Rapport bilingue sur les erreurs pour l'utilisateur
+- ✅ Formulaire bilingue en cas de problème de transcription
 - ✅ Site 100% bilingue (Français et Anglais)
 
 ---
