@@ -33,17 +33,17 @@ def fix_profil(data_gl: dict, formulaire: dict, donnee_gl: dict, gl_gc: dict, lg
     if quote == "" and relation == "":
         profil = ""
     elif quote == "":
-        profil = f"{donnee_gl.get(lg).get("1")} {relation}."
+        profil = f"{donnee_gl.get(lg).get("1", "")} {relation}."
     elif relation == "":
         if quote[-1] in [".", "?", "!"]:
-            profil = f"{donnee_gl.get(lg).get("4")} {quote}"
+            profil = f"{donnee_gl.get(lg).get("4", "")} {quote}"
         else:
-            profil = f"{donnee_gl.get(lg).get("4")} {quote}."    
+            profil = f"{donnee_gl.get(lg).get("4", "")} {quote}."    
     else:
         if quote[-1] in [".", "?", "!"]:
-            profil = f"{donnee_gl.get(lg).get("1")} {relation}. {donnee_gl.get(lg).get("4")} {quote}"
+            profil = f"{donnee_gl.get(lg).get("1", "")} {relation}. {donnee_gl.get(lg).get("4", "")} {quote}"
         else:
-            profil = f"{donnee_gl.get(lg).get("1")} {relation}. {donnee_gl.get(lg).get("4")} {quote}."
+            profil = f"{donnee_gl.get(lg).get("1", "")} {relation}. {donnee_gl.get(lg).get("4", "")} {quote}."
 
     rarete = formulaire.get("rarete", "")
     dico_rarete = {
@@ -72,7 +72,7 @@ def fix_profil(data_gl: dict, formulaire: dict, donnee_gl: dict, gl_gc: dict, lg
     club = formulaire.get("element")
 
     if club in [gl_gc.get(lg, {}).get("e6", ""), gl_gc.get(lg, {}).get("e7", "")] :
-        profil += f" {donnee_gl.get(lg).get("6")} {club}."
+        profil += f" {donnee_gl.get(lg).get("6", "")} {club}."
     else:
         a = gl_gc.get(lg, {})
         data_club = {
