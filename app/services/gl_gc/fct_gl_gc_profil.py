@@ -1,7 +1,10 @@
 ### ----------------------------------------------------------------------- ###
-                ### Importations de module interne  ###
+                            ### Importations ###
 ### ----------------------------------------------------------------------- ###
+    # Importation de module interne
 from app.services.docjson import la
+
+    # Importation de module externe
 from random import choice
 ### ----------------------------------------------------------------------- ###
                       ### Fonction de transcription ###
@@ -30,17 +33,17 @@ def fix_profil(data_gl: dict, formulaire: dict, donnee_gl: dict, gl_gc: dict, lg
     if quote == "" and relation == "":
         profil = ""
     elif quote == "":
-        profil = f"Relationship: {relation}."
+        profil = f"{donnee_gl.get(lg).get("1")} {relation}."
     elif relation == "":
         if quote[-1] in [".", "?", "!"]:
-            profil = f"Short quote: {quote}"
+            profil = f"{donnee_gl.get(lg).get("4")} {quote}"
         else:
-            profil = f"Short quote: {quote}."    
+            profil = f"{donnee_gl.get(lg).get("4")} {quote}."    
     else:
         if quote[-1] in [".", "?", "!"]:
-            profil = f"Relationship: {relation}. Short quote: {quote}"
+            profil = f"{donnee_gl.get(lg).get("1")} {relation}. Short quote: {quote}"
         else:
-            profil = f"Relationship: {relation}. Short quote: {quote}."
+            profil = f"{donnee_gl.get(lg).get("1")} {relation}. Short quote: {quote}."
 
     rarete = formulaire.get("rarete", "")
     dico_rarete = {
@@ -48,7 +51,7 @@ def fix_profil(data_gl: dict, formulaire: dict, donnee_gl: dict, gl_gc: dict, lg
         "7": "1,5%", "8": "0,5%"
     }
     if rarete != "":
-        profil += f" Rareté: {dico_rarete.get(rarete)}." 
+        profil += f" {donnee_gl.get(lg).get("5")} {dico_rarete.get(rarete)}." 
     
     creator = formulaire.get("creator", "")
     fav_color = formulaire.get("favcolor", "")
@@ -68,9 +71,8 @@ def fix_profil(data_gl: dict, formulaire: dict, donnee_gl: dict, gl_gc: dict, lg
 
     club = formulaire.get("element")
 
-
     if club in [gl_gc.get(lg, {}).get("e6", ""), gl_gc.get(lg, {}).get("e7", "")] :
-        profil += f" Club favori: {club}."
+        profil += f" {donnee_gl.get(lg).get("6")} {club}."
     else:
         a = gl_gc.get(lg, {})
         data_club = {
