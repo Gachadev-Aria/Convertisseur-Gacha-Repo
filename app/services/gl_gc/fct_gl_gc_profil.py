@@ -41,9 +41,9 @@ def fix_profil(data_gl: dict, formulaire: dict, donnee_gl: dict, gl_gc: dict, lg
             profil = f"{donnee_gl.get(lg).get("4")} {quote}."    
     else:
         if quote[-1] in [".", "?", "!"]:
-            profil = f"{donnee_gl.get(lg).get("1")} {relation}. Short quote: {quote}"
+            profil = f"{donnee_gl.get(lg).get("1")} {relation}. {donnee_gl.get(lg).get("4")} {quote}"
         else:
-            profil = f"{donnee_gl.get(lg).get("1")} {relation}. Short quote: {quote}."
+            profil = f"{donnee_gl.get(lg).get("1")} {relation}. {donnee_gl.get(lg).get("4")} {quote}."
 
     rarete = formulaire.get("rarete", "")
     dico_rarete = {
