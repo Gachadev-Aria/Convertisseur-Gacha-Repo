@@ -913,7 +913,13 @@
 				}, 
 				"34": "Monstre",
 				"35": "Inconnu"
-			}
+			},
+			"1": "Relation: ",
+			"2": "Personnalité: ",
+			"3": "Métier: ",
+			"4": "Citation: ",
+			"5": "Rareté: ",
+			"6": "Club favori: "
 		},
 		"en": {
 			"relation": {
@@ -998,7 +1004,13 @@
 				"33": "Creator", 
 				"34": "Monster",
 				"35": "Unknown"
-			}
+			},
+			"1": "Relationship: ",
+			"2": "Personnality: ",
+			"3": "Job: ",
+			"4": "Short quote: ",
+			"5": "Rarity: ",
+			"6": "Favorite club: "
 		}
 	}
 }
