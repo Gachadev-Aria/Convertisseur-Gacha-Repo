@@ -880,13 +880,16 @@
 					
 					console.log("Statut HTTP :", response.status);
 					if (!response.ok) {
-						// Récupère le message d'erreur du backend
 						const errorData = await response.json();
+						if (response.code === 429) {
+							resultat2Textarea = `${errorData.error}\n\n`;
+							document.getElementById("resultat2Textarea").value = resultat2Textarea.trim();
+							return;
+							}
 						resultat2Textarea = `${trad.erreur.conversion} ${errorData.error}\n\n`;
 						document.getElementById("resultat2Textarea").value = resultat2Textarea.trim();
 						return;
 					}
-
 
 					const retour = await response.json();
 					console.log("Données reçues :", retour);
