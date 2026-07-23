@@ -3,22 +3,19 @@
 ### ----------------------------------------------------------------------- ###
 
     # Importations de module externe
-from flask import Blueprint, request, render_template, redirect, jsonify
-from flask_cors import CORS
+from flask import Blueprint, request, render_template, jsonify
 
     # Importations de modules internes
 from app.services.gc_to_gl2 import gc_to_gl2
 from app.services.gl_to_gc import gl_to_gc
 from app.services.docjson import lb, la, lc
+from app import rate_limit
 
 ### ----------------------------------------------------------------------- ###
                         ###  Routes principales ###
 ### ----------------------------------------------------------------------- ###
 
-# Création du Blueprint (sans instance Flask ici !)
-main_bp = Blueprint('main', __name__)
-
-CORS(main_bp)
+main_bp = Blueprint('__main__', __name__)
 
 @main_bp.route("/captcha")
 def captcha():
@@ -26,35 +23,34 @@ def captcha():
 
 @main_bp.route("/")
 def index():
-    return render_template("accueil.html")  # Doit être dans templates/
-
+    return render_template("accueil.html")
 
 @main_bp.route("/GC_GL2")
 def GC_GL2():
-    return render_template("convertisseur_GC_GL2.html")  # Doit être dans templates/
+    return render_template("convertisseur_GC_GL2.html")
 
 @main_bp.route("/GL_GC")
 def GL_GC():
-    return render_template("convertisseur_GL_GC.html")  # Doit être dans templates/
+    return render_template("convertisseur_GL_GC.html") 
 
 @main_bp.route("/GL_GL2_1")
 def GL_GL2():
-    return render_template("convertisseur_GL_GL2_1.html")  # Doit être dans templates/
-
+    return render_template("convertisseur_GL_GL2_1.html") 
 
 @main_bp.route("/GC_GL2/convertir-GC-GL2", methods=["POST"])
+@rate_limit("7 per minute")
 def convertirGCGL2():
     try:
         data = request.get_json()
         lg = data.get('langue', "")
 
         if not data:
-            return jsonify({"error": lb.get(lg, {}).get('code_gc_non_reçu')}), 400
+            return jsonify({"status": "error", "error": lb.get(lg, {}).get('code_gc_non_reçu')}), 400
 
         code_gc = data.get('code_gc', "")
 
         if not code_gc:
-            return jsonify({"error": lb.get(lg, {}).get('code_gc_vide', )}), 400
+            return jsonify({"status": "error", "error": lb.get(lg, {}).get('code_gc_vide', )}), 400
 
         data_options = data.get('questions', {})
         options = {
@@ -77,31 +73,33 @@ def convertirGCGL2():
         code_gl2, code_pose, rapport = gc_to_gl2(code_gc, options, lg)
 
         return jsonify({
+            "status": "success",
             "code_gl2": code_gl2,
             "code_pose": code_pose,
             "rapport": rapport
         })
 
     except KeyError as e:
-        return jsonify({"error": f"Clé manquante : {str(e)}"}), 400
+        return jsonify({"status": "error", "error": f"Clé manquante : {str(e)}"}), 400
     except ValueError as e:
-        return jsonify({"error": f"Valeur invalide : {str(e)}"}), 400
+        return jsonify({"status": "error", "error": f"Valeur invalide : {str(e)}"}), 400
     except Exception as e:
-        return jsonify({"error": f"{str(e)}"}), 500
+        return jsonify({"status": "error", "error": f"{str(e)}"}), 500
     
 @main_bp.route("/GL_GC/convertir-GL-GC", methods=["POST"])
+@rate_limit("7 per minute")
 def convertirGLGC():
     try:
         data = request.get_json()
         lg = data.get('langue', "")
         
         if not data:
-            return jsonify({"error": la.get(lg, {}).get('code_gl_non_reçu')}), 400
+            return jsonify({"status": "error", "error": la.get(lg, {}).get('code_gl_non_reçu')}), 400
 
         code_gl = data.get('code_gl', "")
 
         if not code_gl:
-            return jsonify({"error": la.get(lg, {}).get('code_gl_vide', )}), 400
+            return jsonify({"status": "error", "error": la.get(lg, {}).get('code_gl_vide', )}), 400
 
         data_options = data.get('data', {})
         options = {
@@ -126,14 +124,16 @@ def convertirGLGC():
         code_gc, rapport = gl_to_gc(code_gl, options, lg)
 
         return jsonify({
+            "status": "success",
             "code_gc": code_gc,
             "rapport": rapport
         })
 
     except Exception as e:
-        return jsonify({"error": str(e)}), 500
+        return jsonify({"status": "error", "error": str(e)}), 500
     
 @main_bp.route("/GL_GL2/convertir-GL-GL2-1", methods=["POST"])
+@rate_limit("7 per minute")
 def convertirGLGL2_1():
     try:
         data = request.get_json()
@@ -182,10 +182,19 @@ def convertirGLGL2_1():
         rapport = f"{lc.get(lg).get("partie1")}\n{rapport1}\n\n{lc.get(lg).get("partie2")}\n{rapport2}"
 
         return jsonify({
+            "status": "success",
             "code_gl2": code_gl2,
             "code_pose": code_pose,
             "rapport": rapport
         })
     
     except Exception as e:
-        return jsonify({"error": str(e)}), 500
+        return jsonify({"status": "error", "error": str(e)}), 500
+
+@main_bp.errorhandler(429)
+def ratelimit_handler(e):
+    return jsonify({
+        "status": "error",
+        "error": "Too many requests ! Wait for 1 minute.",
+        "code": 429
+    }), 429
