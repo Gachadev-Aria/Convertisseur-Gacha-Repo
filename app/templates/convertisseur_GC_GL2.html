@@ -870,8 +870,12 @@
 					// Affiche le statut et le contenu brut
 					console.log("Statut HTTP :", response.status);
 					if (!response.ok) {
-						// Récupère le message d'erreur du backend
 						const errorData = await response.json();
+						if (response.code === 429) {
+							resultat3Textarea = `${errorData.error}\n\n`;
+							document.getElementById("resultat3Textarea").value = resultat3Textarea.trim();
+							return;
+							}
 						resultat3Textarea = `${trad.erreur.conversion} ${errorData.error}\n\n`;
 						document.getElementById("resultat3Textarea").value = resultat3Textarea.trim();
 						return;
