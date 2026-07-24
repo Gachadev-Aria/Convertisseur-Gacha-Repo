@@ -24,8 +24,8 @@ def create_app():
         get_remote_address,
         app=appli,
         strategy="moving-window",
-        in_memory_fallback="50",
-        in_memory_fallback_enabled=True,
+        storage_uri="redis://127.0.0.1:6379",
+        headers_enabled=True
     )
 
     CORS(appli)  # Active les CORS pour toutes les routes
