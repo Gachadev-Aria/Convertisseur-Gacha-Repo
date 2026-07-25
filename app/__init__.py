@@ -24,7 +24,7 @@ def create_app():
         get_remote_address,
         app=appli,
         strategy="moving-window",
-        storage_uri="redis://127.0.0.1:6379",
+        storage_uri="redis://default:ZrFDgP86dg7r3jZw6UKNKaoYTKxfczP5@peaceful-drink-slow-81801.db.redis.io:14285",
         headers_enabled=True
     )
 
