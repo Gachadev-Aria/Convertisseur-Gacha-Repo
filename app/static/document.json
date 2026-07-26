@@ -28,7 +28,7 @@
 				"oui": "Le code a été copié avec succès !",
 				"erreur": "Erreur lors de la copie"
 			},
-			"explications": "<p>Attention, certains élements ne peuvent pas être transcrits pour plusieurs raisons. Il peut y avoir des éléments inexistants, impossible à transcrire ou inutiles.</p><p>La transcription des poses n'est pas encore terminée: il n'y a que les 20 premiers.</p><p>Lors de la conversion, je ne reçois aucun code, que ce soient ceux que tu as tapé ou reçus.</p><p>En cas de problème de conversion, tu peux répondre à ce <a href='captcha' target='_blank'>formulaire</a> qui me sera transmis par mail. Je ferai de son possible pour résoudre le problème dans les meilleurs délais.</p><p>Une fois le problème réglé, je ferai une story Instagram en précisant la date à laquelle le mail a été envoyé. Donc lorsque que tu remplis le formulaire, note la date et l'heure.</p>"
+			"explications": "Un souci avec la conversion ?</br>Remplis ce formulaire anonyme !", "form": "Formulaire"
 		},
 		"en": {
 			"html": "Gacha Club to Gacha Life 2 codes converter",
@@ -58,7 +58,7 @@
 				"oui": "The code was copied successfully !",
 				"erreur": "Error when copying."
 			},
-			"explications": "<p>Be careful, some elements are not convertible due to several reasons. Take care, some elements do not exist, are impossible to convert or are useless.</p><p>The transcription of the poses isn't finished yet: there are only the first twenty.</p><p>During conversion, I don't get any codes, whether the codes you typed or received.</p><p>In case of conversion problem, you can fill out this <a href='captcha' target='_blank'>form</a> and it will be forwarded to me via email. I will do all my best to resolve the problem as quickly as possible.</p><p>Once the problem is done, I will do an Instagram story precising the date the mail was sent.</p><p>So keep in note, the hour and the date when you fill out the form.</p>"
+			"explications": "A problem with the conversion ?</br>Fill out this anonymous form !", "form": "Form"
 		}
 	},
 
@@ -85,7 +85,7 @@
 				"oui": "Le code a été copié avec succès !",
 				"erreur": "Erreur lors de la copie"
 			},
-			"explications": "<p>Attention, certains élements ne peuvent pas être transcrits pour plusieurs raisons. Il peut y avoir des éléments inexistants, impossible à transcrire ou inutiles.</p><p>Lors de la conversion, je ne reçois aucun code, que ce soient ceux que tu as tapés ou reçus.</p><p>En cas de problème de conversion, tu peux répondre à ce <a href='captcha' target='_blank'>formulaire</a> qui me sera transmis par mail. Je ferai de mon possible pour résoudre le problème dans les meilleurs délais.</p><p>Une fois le problème réglé, je ferai une story Instagram en précisant la date à laquelle le mail a été envoyé. Donc lorsque que tu remplis le formulaire, note la date et l'heure.</p>"
+			"explications": "Un souci avec la conversion ?</br>Remplis ce formulaire anonyme !", "form": "Formulaire"
 		},
 		"en":{
 			"titre": "Gacha Life to Gacha Club codes converter",
@@ -108,7 +108,7 @@
 				"oui": "The code was copied successfully !",
 				"erreur": "Error when copying."
 			},
-			"explications": "<p>Be careful, some elements are not convertible due to several reasons. Take care, some elements do not exist, are impossible to convert or are useless.</p><p>During conversion, I don't get any codes, whether the codes you typed or received.</p><p>In case of conversion problem, you can fill out this <a href='captcha' target='_blank'>form</a> and it will be forwarded to me via email. I will do all my best to resolve the problem as quickly as possible.</p><p>Once the problem is done, I will do an Instagram story precising the date the mail was sent.</p><p>So keep in note, the hour and the date when you fill out the form.</p>"
+			"explications": "A problem with the conversion ?</br>Fill out this anonymous form !", "form": "Form"
 		}
 	},
 
@@ -141,7 +141,7 @@
 				"oui": "Le code a été copié avec succès !",
 				"erreur": "Erreur lors de la copie"
 			},
-			"explications": "<p>Attention, certains élements ne peuvent pas être transcrits pour plusieurs raisons. Il peut y avoir des éléments inexistants, impossible à transcrire ou inutiles.</p><p>La transcription des poses n'est pas encore terminée: il n'y a que les 20 premiers.</p><p>Lors de la conversion, je ne reçois aucun code, que ce soient ceux que tu as tapé ou reçus.</p><p>En cas de problème de conversion, tu peux répondre à ce <a href='captcha' target='_blank'>formulaire</a> qui me sera transmis par mail. Je ferai de son possible pour résoudre le problème dans les meilleurs délais.</p><p>Une fois le problème réglé, je ferai une story Instagram en précisant la date à laquelle le mail a été envoyé. Donc lorsque que tu remplis le formulaire, note la date et l'heure.</p>"
+			"explications": "Un souci avec la conversion ?</br>Remplis ce formulaire anonyme !", "form": "Formulaire"
 		},
 		"en": {
 			"html": "Basic codes converter of Gacha Life to Gacha Life 2 ",
@@ -171,7 +171,7 @@
 				"oui": "The code was copied successfully !",
 				"erreur": "Error when copying."
 			},
-			"explications": "<p>Be careful, some elements are not convertible due to several reasons. Take care, some elements do not exist, are impossible to convert or are useless.</p><p>The transcription of the poses isn't finished yet: there are only the first twenty.</p><p>During conversion, I don't get any codes, whether the codes you typed or received.</p><p>In case of conversion problem, you can fill out this <a href='captcha' target='_blank'>form</a> and it will be forwarded to me via email. I will do all my best to resolve the problem as quickly as possible.</p><p>Once the problem is done, I will do an Instagram story precising the date the mail was sent.</p><p>So keep in note, the hour and the date when you fill out the form.</p>"
+			"explications": "A problem with the conversion ?</br>Fill out this anonymous form !", "form": "Form"
 		}
 	},
 
@@ -366,7 +366,8 @@
 			"belt_skirt1": "-La jupe/ceinture du dessus",
 			"belt_skirt2": "-La jupe/ceinture du bas",
 			"absence": "Ce qui n'existe pas:", "difference": "Ce qui est légèrement différent:",
-			"not_pose": "Pose pas encore transcrite",
+			"not_pose": "-Pose pas encore transcrite",
+			"pose": "La pose",
 			"pet": "-L'animal de compagnie"
 		},
 		"en": {
@@ -517,7 +518,7 @@
 			"socks": "-The left sock", "r_sock": "-The right sock",
 			"belt_skirt1": "-The top belt/skirt", "belt_skirt2": "-The bottom belt/skirt",
 			"absence": "What doesn't exist:", "difference": "What is slightly different:",
-			"not_pose": "Pose not transcribed yet",
+			"not_pose": "-Pose not transcribed yet", "pose": "-The pose",
 			"pet": "-The pet"
 		}
 	},
