@@ -27,6 +27,7 @@
 			background-color: #60628b;
 			margin: 25px;
 			padding: 0;
+			display: grid;
 		}
 
 		footer {
@@ -137,7 +138,29 @@
 		    padding: 10px 20px;
 		    flex-wrap: wrap; /* Permet au contenu de s'enrouler */
 		}
-		
+		.barform {
+		    display: flex;
+		    justify-content: space-between;
+		    align-items: center;
+			padding: 5px;
+			width: 100%;
+			gap: 3px;
+		}
+
+		#probleme {
+			display: grid;
+			text-align: center;
+			padding: 20px;
+			gap: 6px;
+			border: solid;
+			border-radius: 2em;
+			border-color: white;
+			border-width: 2px;
+			margin: 20px;
+			color: white;
+			place-self: center;
+		}
+
 		#titre {
 		    font-size: 32px;
 		    margin: 0;
@@ -157,21 +180,15 @@
 			max-width: 100px;
         }
 		
-		.conteneur-bas {
-			max-width: 1700px;
-			margin-left: 0; /* Aligné à gauche */
-			font-size: 17px;
-			color: white;
-			text-align: justify;
-			margin-top: 30px;
-			margin-bottom: 30px;
-		}
-		
 		.conteneur-haut {
 			max-width: 1600px;
 			margin-bottom: 20px;
 			font-size: 16px;
 			color: white;
+		}
+
+		.conteneur {
+			display: grid;
 		}
 		
 		#button1,
@@ -179,7 +196,8 @@
 		#button3,
 		#button4,
 		#buttoninfo,
-		#retour {
+		#retour,
+		#form {
 			background-color: #d5d2fd;
 			color: black;
 			border: none;
@@ -193,29 +211,36 @@
 			box-sizing: border-box; /* Inclut le padding dans la largeur */
 
 		}
+		#form {
+			place-self: center;
+		}
 
 		#buttoninfo:hover,
 		#button1:hover,
 		#button2:hover,
 		#button3:hover,
-		#button4:hover {
+		#button4:hover,
+		#form:hover {
 			background-color: #b4afff;
 		}
 		
 		.form-horizontal {
 			display: flex;
-			flex-wrap: wrap; /* Permet aux éléments de passer à la ligne si nécessaire */
-			gap: 45px; /* Espace entre les conteneurs de questions */
-			align-items: center; /* Aligne les éléments verticalement au centre */
+			flex-wrap: wrap;
+			gap: 25px;
+			align-items: center;
+		}
+		fieldset {
+			border-radius: 0.5rem;
 		}
 
 		/* Conteneur de chaque question */
 		.question-container {
-			  display: flex;
-			  flex-direction: column; /* Empile les éléments verticalement */
-			  gap: 1px; /* Espace entre le texte et la case à cocher */
-			  color: white;
-			  max-width: 220px;
+			display: flex;
+			flex-direction: column;
+			gap: 1px;
+			color: white;
+			max-width: 305px;
 		}	
 		#custom_pose,
 		#pronouns {
@@ -335,9 +360,15 @@
 		        padding: 10px;
 		        text-align: center;
 		    }
+			.barform {
+				display: contents;
+			}
 		
 		    #titre {
-		        font-size: 18px; /* Taille adaptée pour mobile */
+		        font-size: 18px;
+		    }
+			#probleme {
+		        font-size: 16px;
 		    }
 		
 		    #langue-select {
@@ -354,7 +385,9 @@
 				align-items: center;
 				text-align: center;
 				max-width: max-content;
-				font-size: 15px;
+				font-size: 17px;
+				flex-direction: row;
+				gap: 8px;
 			}
 
 			#caracteristique {
@@ -364,10 +397,8 @@
 			.form-horizontal {
 				text-align: center;
 				gap: 15px;
-			}
-
-			.conteneur-bas {
-				text-align: center;
+				display: grid;
+				place-items: center;
 			}
 
 			.conteneur-parent {
@@ -393,8 +424,7 @@
 			#formOptions {
 				justify-content: center; /* Centre le formulaire sur mobile */
 			}
-				}
-					
+				}		
     </style>
   </head>
 
@@ -414,100 +444,108 @@
 		<fieldset>
 		  	<legend><h3 id="caracteristique">Remplis le formulaire sur les caractéristiques de ton personnage:</h3></legend>
 			  	<form id="formOptions" class="form-horizontal">
-					<div class="question-container">
-						<p id="qpronoms">Quels sont les pronoms du personnage ?</p>
-						<textarea type="text" id="pronouns" name="pronouns" placeholder="Ex: elle"></textarea>
-					</div>
-					
-					<div class="question-container">
-						<p id="qoreille">Ton personnage a-t-il des oreilles humaines ?</p>
-						<label id="V1">
-							<input type="checkbox" name="ears" checked value="oui"> Oui
-						</label>
-					</div>
-					
-					<div class="question-container">
-						<p id="qcustom_pose">Pour éviter de supprimer une de tes custom pose, tape un numéro de custom pose.</p>
-						<textarea type="text" id="custom_pose" name="custom_pose" placeholder="Ex: 18"></textarea>
+
+					<div class="barform">
+						<div class="question-container">
+							<p id="qpronoms">Quels sont les pronoms du personnage ?</p>
+							<textarea type="text" id="pronouns" name="pronouns" placeholder="Ex: elle"></textarea>
+						</div>
+						
+						<div class="question-container">
+							<p id="qoreille">Ton personnage a-t-il des oreilles humaines ?</p>
+							<label id="V1">
+								<input type="checkbox" name="ears" checked value="oui"> Oui
+							</label>
+						</div>
+						
+						<div class="question-container">
+							<p id="qcustom_pose">Pour éviter de supprimer une de tes custom pose, tape un numéro de custom pose.</p>
+							<textarea type="text" id="custom_pose" name="custom_pose" placeholder="Ex: 18"></textarea>
+						</div>
+
+						<div class="question-container">
+							<p id="qblush">Le blush a-t-il la priorité sur l'ombre du visage ?</p>
+							<label id="V2">
+								<input type="checkbox" name="blush" checked value="oui"> Oui
+							</label>
+						</div>
 					</div>
 
-					<div class="question-container">
-						<p id="qblush">Le blush a-t-il la priorité sur l'ombre du visage ?</p>
-						<label id="V2">
-							<input type="checkbox" name="blush" checked value="oui"> Oui
-						</label>
+					<div class="barform">
+						<div class="question-container">
+							<p id="qavant_bras_dev">S'il n'a pas l'avant-bras de devant, les vêtements sont-ils présents ? </p>
+							<label id="V3">
+								<input type="checkbox" name="l_forearm" value="oui"> Oui
+							</label>
+						</div>
+						
+						<div class="question-container">
+							<p id="qavant_bras_der">S'il n'a pas l'avant-bras de derrière, les vêtements sont-ils présents ? </p>
+							<label id="V4">
+								<input type="checkbox" name="r_forearm" value="oui">Oui
+							</label>
+						</div>
+						
+						<div class="question-container">
+							<p id="qbras_dev">S'il n'a pas le bras de devant, les vêtements sont-ils présents ? </p>
+							<label id="V5">
+								<input type="checkbox" name="l_arm" value="oui">Oui
+							</label>
+						</div>
+						
+						<div class="question-container">
+							<p id="qbras_der">S'il n'a pas le bras de derrière, les vêtements sont-ils présents ? </p>
+							<label id="V6">
+								<input type="checkbox" name="r_arm" value="oui">Oui
+							</label>
+						</div>
 					</div>
 
-					<div class="question-container">
-						<p id="qavant_bras_dev">S'il n'a pas l'avant-bras de devant, les vêtements sont-ils présents ? </p>
-						<label id="V3">
-							<input type="checkbox" name="l_forearm" value="oui"> Oui
-						</label>
-					</div>
-					
-					<div class="question-container">
-						<p id="qavant_bras_der">S'il n'a pas l'avant-bras de derrière, les vêtements sont-ils présents ? </p>
-						<label id="V4">
-							<input type="checkbox" name="r_forearm" value="oui">Oui
-						</label>
-					</div>
-					
-					<div class="question-container">
-						<p id="qbras_dev">S'il n'a pas le bras de devant, les vêtements sont-ils présents ? </p>
-						<label id="V5">
-							<input type="checkbox" name="l_arm" value="oui">Oui
-						</label>
-					</div>
-					
-					<div class="question-container">
-						<p id="qbras_der">S'il n'a pas le bras de derrière, les vêtements sont-ils présents ? </p>
-						<label id="V6">
-							<input type="checkbox" name="r_arm" value="oui">Oui
-						</label>
-					</div>
-					
-					<div class="question-container">
-						<p id="qcuisse_dev">S'il n'a pas la cuisse de devant, les vêtements sont-ils présents ? </p>
-						<label id="V7">
-							<input type="checkbox" name="l_thigh" value="oui">Oui
-						</label>
-					</div>
-					
-					<div class="question-container">
-						<p id="qcuisse_der">S'il n'a pas la cuisse de derrière, les vêtements sont-ils présents ? </p>
-						<label id="V8">
-							<input type="checkbox" name="r_thigh" value="oui">Oui
-						</label>
-					</div>
-					
-					<div class="question-container">
-						<p id="qmollet_dev">S'il n'a pas le mollet de devant, les vêtements sont-ils présents ? </p>
-						<label id="V9">
-							<input type="checkbox" name="l_calf" value="oui">Oui
-						</label>
-					</div>
-					
-					<div class="question-container">
-						<p id="qmollet_der">S'il n'a pas le mollet de derrière, les vêtements sont-ils présents ? </p>
-						<label id="V10">
-							<input type="checkbox" name="r_calf" value="oui">Oui
-						</label>
-					</div>
-					
-					<div class="question-container">
-						<p id="qtete">Si sa tête n'est pas présente, les cheveux, le visage et les accessoires sont-ils présents ? </p>
-						<label id="V11">
-							<input type="checkbox" name="head" value="oui">Oui
-						</label>
-					</div>
-					
-					<div class="question-container">
-						<p id="qtorse">Si son torse n'est pas présent, les vêtements sont-ils présents ? </p>
-						<label id="V12">
-							<input type="checkbox" name="torso" value="oui">Oui
-						</label>
+					<div class="barform">
+						<div class="question-container">
+							<p id="qcuisse_dev">S'il n'a pas la cuisse de devant, les vêtements sont-ils présents ? </p>
+							<label id="V7">
+								<input type="checkbox" name="l_thigh" value="oui">Oui
+							</label>
+						</div>
+						
+						<div class="question-container">
+							<p id="qcuisse_der">S'il n'a pas la cuisse de derrière, les vêtements sont-ils présents ? </p>
+							<label id="V8">
+								<input type="checkbox" name="r_thigh" value="oui">Oui
+							</label>
+						</div>
+						
+						<div class="question-container">
+							<p id="qmollet_dev">S'il n'a pas le mollet de devant, les vêtements sont-ils présents ? </p>
+							<label id="V9">
+								<input type="checkbox" name="l_calf" value="oui">Oui
+							</label>
+						</div>
+						
+						<div class="question-container">
+							<p id="qmollet_der">S'il n'a pas le mollet de derrière, les vêtements sont-ils présents ? </p>
+							<label id="V10">
+								<input type="checkbox" name="r_calf" value="oui">Oui
+							</label>
+						</div>
 					</div>
 
+					<div class="barform">
+						<div class="question-container">
+							<p id="qtete">Si sa tête n'est pas présente, les cheveux, le visage et les accessoires sont-ils présents ? </p>
+							<label id="V11">
+								<input type="checkbox" name="head" value="oui">Oui
+							</label>
+						</div>
+						
+						<div class="question-container">
+							<p id="qtorse">Si son torse n'est pas présent, les vêtements sont-ils présents ? </p>
+							<label id="V12">
+								<input type="checkbox" name="torso" value="oui">Oui
+							</label>
+						</div>
+					</div>
 				</form>
 		</fieldset>
 	</div>
@@ -537,17 +575,11 @@
 			<button id="button4" onclick="copier_resultat2()">Copier</button>
 		</div>
 	</div>
-	
-	<div class="conteneur-bas" id="explications">
-			<p>Attention certains élements ne peuvent pas être transcrits pour plusieurs raisons.
-				Il peut y avoir des éléments inexistants, impossible à transcrire ou inutiles.</p>
-			<p>La transcription des poses n'est pas terminée: il n'y a que les 20 premiers.</p>
-			<p>Lors de la convertion, je ne reçois aucun code, que ce soient ceux que tu as tapés ou reçus.</p>
-			<p>En cas de problème de conversion, tu peux répondre à ce <a href="captcha" target="_blank">formulaire</a> qui me sera transmis  par mail. 
-				Je ferai de son possible pour résoudre le problème dans les meilleurs délais.</p>
-			<p>Une fois le problème réglé, je ferai une story Instagram en précisant la date à laquelle le mail a été envoyé.
-				Donc lorsque que tu remplis le formulaire, note la date et l'heure.
-			</p>
+	<div class="conteneur">
+		<div id="probleme">
+			<p id="explications">Un souci avec la conversion ?</br>Remplis ce formulaire !</p>
+			<button id="form" onclick="window.location.href = '/GC_GL2/captcha'">Formulaire</button>
+		</div>
 	</div>
 
 	<!-- Modale -->
@@ -729,7 +761,8 @@
 				document.getElementById("button2").textContent = trad.button2;
 				document.getElementById("code_poseGL2").textContent = trad.code_poseGL2;
 				document.getElementById("button4").textContent = trad.button4;
-				document.getElementById("explications").innerHTML = trad.explications || "";
+				document.getElementById("explications").innerHTML = trad.explications;
+				document.getElementById("form").innerHTML = trad.form || "";
 				document.getElementById("V1").innerHTML =
 					`<input type="checkbox" name="ears" checked value="oui"> ${trad.oui}`;
 				document.getElementById("V2").innerHTML =
@@ -922,11 +955,7 @@
 					document.getElementById("resultat3Textarea").value = resultat3Textarea.trim();
 				}
 			}
-		
-			function redirigerCAPTCHA() {
-				window.location.href = 'captcha.html'
-			}
-
+	
 			function redirigerACCUEIL() {
 				window.location.href = '/'
 			}
