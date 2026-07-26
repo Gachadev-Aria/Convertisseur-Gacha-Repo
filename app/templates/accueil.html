@@ -117,21 +117,22 @@
 			margin: 0.2rem;
 		}
 
-		.navbar {
+		.navbar, 
+		#navbar {
 		    display: flex;
 		    justify-content: space-between;
 		    align-items: center;
 		    padding: 10px 20px;
-		    flex-wrap: wrap; /* Permet au contenu de s'enrouler */
+		    flex-wrap: wrap; 
 			gap: 30px;
 		}
 		
 		#titre {
 		    font-size: 32px;
 		    margin: 0;
-		    white-space: normal; /* Permet au texte de s'enrouler */
-		    text-align: center; /* Centre le texte */
-		    width: 100%; /* Prend toute la largeur disponible */
+		    white-space: normal; 
+		    text-align: center;
+		    width: 100%; 
 		}
 		
 		.title {
@@ -251,9 +252,12 @@
 		        padding: 10px;
 		        text-align: center;
 		    }
-		
+
+			#navbar {
+				gap: 10px;
+			}
 		    #titre {
-		        font-size: 18px; /* Taille adaptée pour mobile */
+		        font-size: 18px; 
 		    }
 		
 		    #langue-select {
@@ -267,7 +271,7 @@
   </head>
 
   <body>
-	<div class="navbar">
+	<div id="navbar">
 		<div class="title">
 			<h1 id="titre">Convertisseurs de codes internes Gacha</h1>
 		</div>	
@@ -319,15 +323,16 @@
 							<li><a href="https://render.com/">Render</a></li>
 							<li>Visual Code Studio</li>
 							<li>Python, HTML, JavaScript, CSS</li>
-							<li><a href="https://docs.google.com/forms">Google Forms</a>, 
+							<li><a href="https://docs.google.com/forms">Google Forms</a>,
 								<a href="https://docs.google.com/spreadsheets">Google Sheets</a>, 
 								<a href="https://script.google.com/">Apps Script</a></li>
 							<li><a href="https://designer.microsoft.com/">Microsoft Designer</a></li>
+							<li><a href="https://realfavicongenerator.net/">Real Favicon Generator</a></li>
 						</ul>
                     </div>
 					<div class="carousel-item">
                         <ul>
-							<h5 id="version">Version: v0.7.3-beta</h5>
+							<h5 id="version">Version: v0.7.4-beta</h5>
 						</ul>
                     </div>
                 </div>
@@ -491,12 +496,12 @@
 			
 			// Fermer une modale en cliquant en dehors
 			window.addEventListener("click", (event) => {
-				if (event.target === modal) {
+				if (event.target === modal1) {
 					modal1.style.display = "none";
 				}
 			});
 			window.addEventListener("click", (event) => {
-				if (event.target === modal) {
+				if (event.target === modal2) {
 					modal2.style.display = "none";
 				}
 			});
