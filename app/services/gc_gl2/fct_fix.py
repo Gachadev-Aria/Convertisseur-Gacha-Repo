@@ -798,8 +798,10 @@ def create_message(data_gc: dict, lg: str) -> str:
     if int(data_gc.get("pet_choice")) != 0:
         absence += f"\n{lb.get(lg).get("pet")}"
 
-    if int(data_gc.get("pose")) > 21:
+    if int(data_gc.get("pose")) > 30:
         difference += f"\n-{lb.get(lg).get("not_pose")}"
+    if int(data_gc.get("pose")) in [24, 26]:
+            difference += f"\n-{lb.get(lg).get("pose")}"
     if int(data_gc.get("blush")) == 6:
         difference += f"\n{lb.get(lg).get("blush")}"
     if int(data_gc.get("ponytail")) in [6, 35, 42, 46, 68, 83]:
