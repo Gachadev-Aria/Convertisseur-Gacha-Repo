@@ -26,6 +26,7 @@ Le projet a commencé au mois de novembre 2025.
 ### Conversion de Gacha Life à Gacha Life 2
 ![Capture d'écran 1 du site](app/assets/capture1_gl_gl2.png)
 ![Capture d'écran 2 du site](app/assets/capture2_gl_gl2.png)
+![Capture d'écran 3 du site](app/assets/capture3_gl_gl2.png)
 
 ---
 
