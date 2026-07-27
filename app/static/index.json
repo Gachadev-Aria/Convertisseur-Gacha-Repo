@@ -1,0 +1,25 @@
+{
+	"fr": {
+		"html": "Convertisseur de codes internes Gacha",
+		"titre": "Convertisseur de codes internes Gacha",
+		"YouTube": "Chaîne YouTube:", "Mail": "Adresse mail:", "Insta": "Instagram:",
+		"button1": "Gacha Life à Gacha Club", 
+		"button2": "Gacha Club à Gacha Life 2", 
+		"button3": "Gacha Life à Gacha Life 2",
+		"suite1": "À venir", "suite2": "Version partielle", "suite3": "À venir",
+		"cred": "Crédits", "test": "Beta-testeurs", "tools": "Outils utilisés",
+		"button4": "Conversion basique", "button5": "Conversion avancée"
+		
+	},
+	"en":{
+		"html": "Gacha internal codes converter",
+		"titre": "Gacha internal codes converter",
+		"YouTube": "YouTube Chanel:", "Mail": "Email adress:", "Insta": "Instagram:",
+		"button1": "Gacha Life to Gacha Club", 
+		"button2": "Gacha Club to Gacha Life 2", 
+		"button3": "Gacha Life to Gacha Life 2",
+		"suite1": "Coming soon", "suite2": "Partial version", "suite3": "Coming soon",
+		"cred": "Credits", "test": "Beta-testers", "tools": "Tools used",
+		"button4": "Basic converter", "button5": "Advanced converter"
+	}
+}
