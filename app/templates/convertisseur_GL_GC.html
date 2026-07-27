@@ -727,17 +727,21 @@
 
 		document.addEventListener('DOMContentLoaded', async function() {
 			try {
-				const response = await fetch('../static/document.json');
-				if (!response.ok) {
-					throw new Error(`Fichier JSON introuvable (${response.status})`);
+				const response1 = await fetch('../static/gl_gc.json');
+				if (!response1.ok) {
+					throw new Error(`Fichier JSON1 introuvable (${response1.status})`);
 				}
-				const data = await response.json();
-				window.doc = data;
-				window.gl_gc = data.gl_gc;
-				window.rapport_GL_GC = data.rapport_GL_GC
-				console.log("JSON chargé avec succès");
+				const response2 = await fetch('../static/rapport_GL_GC.json');
+				if (!response2.ok) {
+					throw new Error(`Fichier JSON2 introuvable (${response2.status})`);
+				}
+				const data1 = await response1.json();
+				const data2 = await response2.json();
+				window.gl_gc = data1;
+				window.rapport_GL_GC = data2
+				console.log("JSON chargés avec succès");
 			} catch (error) {
-				console.error("Erreur lors du chargement du JSON :", error);
+				console.error("Erreur lors du chargement des JSON :", error);
 			}
 
 			// ✅ Déclare langueActuelle dans window AVANT toute utilisation
