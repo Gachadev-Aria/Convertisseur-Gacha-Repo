@@ -3,7 +3,7 @@
 ### ----------------------------------------------------------------------- ###
 
     # Importation de module externe
-import math, json
+import math
 
     # Importation de module interne
 from app.services.docjson import lb
