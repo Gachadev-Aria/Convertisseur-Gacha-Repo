@@ -4,12 +4,22 @@
 
 import json
 
-with open("app/static/document.json", 
+with open("app/static/donnee_GL.json", 
           'r', encoding='utf-8') as fichier:
-    contenu = json.load(fichier)
+    donnee_gl = json.load(fichier)
 
-lb = contenu.get("rapport_GC_GL2")
-la = contenu.get("rapport_GL_GC")
-lc = contenu.get("rapport_GL_GL2")
-donnee_gl = contenu.get("donnee_GL")
-gl_gc = contenu.get("gl_gc")
+with open("app/static/gl_gc.json", 
+          'r', encoding='utf-8') as fichier:
+    gl_gc = json.load(fichier)
+
+with open("app/static/rapport_GC_GL2.json", 
+          'r', encoding='utf-8') as fichier:
+    lb = json.load(fichier)
+
+with open("app/static/rapport_GL_GC.json", 
+          'r', encoding='utf-8') as fichier:
+    la = json.load(fichier)
+
+with open("app/static/rapport_GL_GL2.json", 
+          'r', encoding='utf-8') as fichier:
+    lc = json.load(fichier)
