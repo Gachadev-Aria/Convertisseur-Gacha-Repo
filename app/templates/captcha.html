@@ -80,15 +80,12 @@
         // ✅ Encapsule dans une fonction async
           async function chargerDonnees() {
             try {
-                const response = await fetch('../static/document.json');
+                const response = await fetch('../static/captcha.json');
                 if (!response.ok) {
                     throw new Error(`Fichier JSON introuvable (${response.status})`);
                 }
                 const data = await response.json();
-                window.doc = data;
-                window.index = data.index;
-                window.captcha = data.captcha;
-                window.rapport = data.rapport;
+                window.captcha = data;
                 console.log("JSON chargé avec succès");
 
                 // Récupère la langue
