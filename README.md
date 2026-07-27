@@ -41,6 +41,7 @@ Le projet a commencé au mois de novembre 2025.
 - **Backend** : Python (Flask)
 - **Frontend** : HTML, CSS, JavaScript
 - **Déploiement** : Render
+- **Database**: JSON, Redis
 
 ---
 
