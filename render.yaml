@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: Convertisseur-Gacha
+    runtime: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn app:app
+envVars:
+  - fromService:
+      name: redis-rate-limit
+      property: connectionString
+    to: REDIS_URL
+  - type: keyvalue
+    name: redis-rate-limit
+    plan: free 
+    ipAllowList: []
