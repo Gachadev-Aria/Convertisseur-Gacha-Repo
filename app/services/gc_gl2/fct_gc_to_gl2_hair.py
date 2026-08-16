@@ -305,7 +305,7 @@ def fix_ponytail(a: str, data_gc: dict, lg: str) -> tuple:
     if 1 < int(a) < 68:
         z = a
     if 67 < int(a):
-        z = a - 1
+        z = int(a) - 1
 
     if int(a) == 2:
         x = x + 10
