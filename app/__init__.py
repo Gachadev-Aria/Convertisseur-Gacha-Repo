@@ -4,6 +4,7 @@
 from flask import Flask, send_from_directory, current_app
 from flask_limiter import Limiter
 from flask_limiter.util import get_remote_address
+from flask_wtf import CSRFProtect
 from config import Config
 import os
 from flask_cors import CORS
@@ -12,7 +13,8 @@ from functools import wraps
 def create_app():
     template_folder = os.path.abspath(os.path.join(os.path.dirname(__file__), '.', 'templates'))
     static_folder = os.path.abspath(os.path.join(os.path.dirname(__file__), '.', 'static'))
-    
+    redis_url = os.getenv("REDIS_URL", "redis://127.0.0.1:6379")
+
     appli = Flask(
         __name__,
         static_folder=static_folder,
@@ -24,7 +26,7 @@ def create_app():
         get_remote_address,
         app=appli,
         strategy="moving-window",
-        storage_uri="redis://default:ZrFDgP86dg7r3jZw6UKNKaoYTKxfczP5@peaceful-drink-slow-81801.db.redis.io:14285",
+        storage_uri=redis_url,
         headers_enabled=True
     )
 
@@ -38,6 +40,8 @@ def create_app():
 
     # Configuration de l'application
     appli.config.from_object(Config)
+
+    CSRFProtect(appli)
 
     return appli
 
