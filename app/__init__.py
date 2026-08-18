@@ -5,10 +5,11 @@ from flask import Flask, send_from_directory, current_app
 from flask_limiter import Limiter
 from flask_limiter.util import get_remote_address
 from flask_wtf import CSRFProtect
-from config import Config
 import os
 from flask_cors import CORS
+from flask_talisman import Talisman
 from functools import wraps
+from config import Config
     
 def create_app():
     template_folder = os.path.abspath(os.path.join(os.path.dirname(__file__), '.', 'templates'))
@@ -29,7 +30,27 @@ def create_app():
         storage_uri=redis_url,
         headers_enabled=True
     )
-
+    Talisman(
+        appli,
+        force_https=True,               
+        strict_transport_security=True, 
+        strict_transport_security_max_age=31536000,                
+        strict_transport_security_include_subdomains=True,        
+        content_security_policy={       
+            'default-src': "'self'",
+            'script-src': ["'self'", "'unsafe-inline'", "https://cdn.jsdelivr.net"],
+            'style-src': ["'self'", "'unsafe-inline'", "https://fonts.googleapis.com"],
+            'img-src': ["'self'", "data:", "https://*.example.com"],
+            'font-src': ["'self'", "https://fonts.gstatic.com"],
+            'object-src': "'none'",       
+            'frame-ancestors': "'none'",   
+        },
+        content_security_policy_nonce_in=['script-src'],  
+        x_content_type_options=True,     
+        frame_options='DENY',          
+        referrer_policy='strict-origin-when-cross-origin'
+    )
+    
     CORS(appli)  # Active les CORS pour toutes les routes
 
     appli.add_url_rule('/assets/<path:filename>', 'assets', build_only=True)
