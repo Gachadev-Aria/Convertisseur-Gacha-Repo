@@ -3,6 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width" />
+	<meta name="csrf-token" content="{{ csrf_token() }}">
     <title id="html">Convertisseur de code GL à GC</title>
 
 	<!-- Favicon -->
@@ -884,10 +885,11 @@
 					document.getElementById("resultat2Textarea").value = `${trad.code_gl_vide}`;
 					return;
 					}
-				// Récupère tous les champs texte et textarea
+				// Récupère tous les champs texte et textarea et token
 				const textInputs = document.querySelectorAll('input[type="text"], textarea');
 				const choiceInputs = document.querySelectorAll('input[type="choiceInputs"], select');
 				const checkboxes = document.querySelectorAll('input[type="checkbox"]');
+				const csrfToken = document.querySelector('meta[name="csrf-token"]').content;
 				
 				
 				const data = {};
@@ -914,7 +916,7 @@
 					// Envoie les données pour conversion et attend la réponse
 					const response = await fetch('GL_GC/convertir-GL-GC', {
 						method: "POST",
-						headers: { "Content-Type": "application/json" },
+						headers: { "Content-Type": "application/json", "X-CSRFToken": csrfToken },
 						body: JSON.stringify({langue: langue, code_gl: codeGL, data: data}),
 					});
 					console.log("Données envoyées :", { langue: langue, code_gl: codeGL, data: data });
