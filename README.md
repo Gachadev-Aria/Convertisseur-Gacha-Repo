@@ -2,7 +2,7 @@
 
 ## Description: 
 Un site web gratuit permettant de réussir l'exportation de vos personnages:
-- De Gacha Life à Gacha Club
+- De Gacha Life à Gacha Club (Gacha Plus)
 - De Gacha Club à Gacha Life 2
 - De Gacha Life à Gacha Life 2 (basique)
 
