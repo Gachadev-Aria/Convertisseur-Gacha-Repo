@@ -3,6 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width" />
+	<meta name="csrf-token" content="{{ csrf_token() }}">
     <title id="html">Convertisseur basique de code GL à GL2</title>
 
 	<!-- Favicon -->
@@ -652,7 +653,7 @@
 			</div>
 
 			<p id="rapport">Rapport sur la conversion:</p>
-			<textarea id="resultat3Textarea" rows="8" placeholder="Evite ces symboles dans le code à convertir: * et -." readonly></textarea>
+			<textarea id="resultat3Textarea" rows="8" readonly></textarea>
 			<button id="button3" onclick="copier_resultat3()">Copier</button>
 		</div>
 
@@ -966,14 +967,12 @@
 					document.getElementById("resultat3Textarea").value = `${trad.code_gl_vide}`;
 					return;
 					}
-				// Récupère toutes les cases à cocher
+
 				const checkboxes = document.querySelectorAll('input[type="checkbox"]');
-				// Récupère tous les champs numériques
 				const numberInputs = document.querySelectorAll('input[type="number"]');
-				// Récupère tous les champs texte et textarea
 				const textInputs = document.querySelectorAll('input[type="text"], textarea');
-				// Récupère tous les champs à choix
 				const choiceInputs = document.querySelectorAll('input[type="choiceInputs"], select');
+				const csrfToken = document.querySelector('meta[name="csrf-token"]').content;
 
 				const data = {};
 				const errors = [];
@@ -1006,9 +1005,9 @@
 				}
 				console.log("Données envoyées :", { langue: langue, code_gl: codeGL, questions: data });
 				// Envoie les données pour conversion et attend la réponse
-					const response = await fetch('GL_GL2/convertir-GL-GL2-1', {
+					const response = await fetch('GL_GL2_1/convertir-GL-GL2-1', {
 						method: "POST",
-						headers: { "Content-Type": "application/json" },
+						headers: { "Content-Type": "application/json", "X-CSRFToken": csrfToken },
 						body: JSON.stringify({langue: langue, code_gl: codeGL, questions: data})
 					});
 
