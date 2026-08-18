@@ -80,7 +80,7 @@
         // ✅ Encapsule dans une fonction async
           async function chargerDonnees() {
             try {
-                const response = await fetch('../static/captcha.json');
+                const response = await fetch('../static/pages/captcha.json');
                 if (!response.ok) {
                     throw new Error(`Fichier JSON introuvable (${response.status})`);
                 }
