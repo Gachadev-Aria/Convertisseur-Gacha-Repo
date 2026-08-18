@@ -30,7 +30,7 @@ def create_app():
         storage_uri=redis_url,
         headers_enabled=True
     )
-    Talisman(
+    """Talisman(
         appli,
         force_https=False,               
         strict_transport_security=True, 
@@ -49,7 +49,7 @@ def create_app():
         x_content_type_options=True,     
         frame_options='DENY',          
         referrer_policy='strict-origin-when-cross-origin'
-    )
+    )"""
     
     CORS(appli)  # Active les CORS pour toutes les routes
 
