@@ -55,9 +55,6 @@ Ce projet a été développé avec l'aide d'outils d'intelligence artificielle (
 - La logique métier et les fonctionnalités principales.
 - Les tests et la documentation.
 
-**Licence** : [MIT](LICENSE).
-© 2026 [Aria](https://github.com/Gachadev-Aria)
-
 ---
 ## 📧 Contact
 
