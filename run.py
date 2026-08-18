@@ -23,4 +23,4 @@ context.load_cert_chain('cert.pem', 'key.pem')
 
 if __name__ == "__main__":
     port = int(os.environ.get('PORT', 10000)) 
-    app.run(port=port, ssl_context=context)
+    app.run(port=port, ssl_context=context, debug=False)
