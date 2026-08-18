@@ -690,7 +690,7 @@ def custom_pose(a: str, questions: dict, data_gc: dict, lg: str) -> str:
     try:
         current_dir = os.path.dirname(os.path.abspath(__file__))
         static_dir = os.path.join(current_dir, '..', '..', 'static')
-        fichier_path = os.path.join(static_dir, 'GC_poses.json')
+        fichier_path = os.path.join(static_dir, 'convertion', 'GC_poses.json')
         fichier_path = os.path.normpath(fichier_path)
 
         with open(fichier_path, "r", encoding="utf-8-sig") as fichier:
