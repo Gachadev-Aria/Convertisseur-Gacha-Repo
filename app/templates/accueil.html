@@ -284,10 +284,10 @@
 
 	<div class="navbar">
 		<div>
-			<button class="tracked-button" data-action="button1_click" id="button1" onclick="rediriger_GL_GC()">Gacha Life à Gacha Club</button>
+			<button class="tracked-button" data-action="button1_click" id="button1" onclick="redirigerVers('GL_GC')">Gacha Life à Gacha Club</button>
 		</div>
 		<div>
-			<button class="tracked-button" data-action="button2_click" id="button2" onclick="rediriger_GC_GL2()">Gacha Club à Gacha Life 2</button>
+			<button class="tracked-button" data-action="button2_click" id="button2" onclick="redirigerVers('GC_GL2')">Gacha Club à Gacha Life 2</button>
 		</div>
 		<div>
 			<button class="tracked-button" data-action="button3_click" id="button3">Gacha Life à Gacha Life 2</button>
@@ -307,7 +307,7 @@
 						</ul>
                     </div>
                     <div class="carousel-item" id="testeurs">
-                        <h2 id="test">Testeurs</h2>
+                        <h2 id="test">Beta-testeurs</h2>
 						<!-- <h5 id="entourage">Mon entourage</h5> -->
 						<ul>
 							<li>Hajar</li>
@@ -348,11 +348,10 @@
             <span class="close" id="closeModal2">&times;</span>
                 <div class="navbar" id="carouselInner2">
 					<div>
-						<button id="button4" onclick="rediriger_GL_GL2_1()">Conversion basique</button>
+						<button id="button4" onclick="redirigerVers('GL_GL2_1')">Conversion basique</button>
 					</div>
 					<div>
-						<button id="button5" onclick="">Conversion avancée</button>
-						<p id="suite1">A venir</p>
+						<button id="button5">Conversion avancée</button>
 					</div>
             	</div>
         </div>
@@ -361,7 +360,7 @@
 	<div class="navbar">
 	</div>
     
-		<script>
+		<script nonce="{{ csp_nonce() }}">
 			document.addEventListener('DOMContentLoaded', async function() {
 				try {
 					const response = await fetch('../static/index.json');
@@ -449,16 +448,10 @@
 				appliquerLangue(langue);
 			}
 
-			function rediriger_GC_GL2() {
-				window.location.href = 'GC_GL2'
-			}
-			function rediriger_GL_GC() {
-				window.location.href = 'GL_GC'
-			}
-			function rediriger_GL_GL2_1() {
-				window.location.href = 'GL_GL2_1'
-			}
-
+			function redirigerVers(url) {
+     		   window.location.href = url;
+            }
+			
 			const modal1 = document.getElementById("page+");
 			const button_parametres = document.getElementById("button_parametres");
 			const closeModal1 = document.getElementById("closeModal1");
