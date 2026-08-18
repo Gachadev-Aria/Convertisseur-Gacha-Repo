@@ -3,7 +3,7 @@ services:
     name: convertisseur-gacha
     runtime: python
     buildCommand: pip install -r requirements.txt
-    startCommand: python app.py
+    startCommand: python run.py
     envVars:
       - key: REDIS_URL
         fromService:
