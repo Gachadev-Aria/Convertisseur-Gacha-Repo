@@ -18,9 +18,6 @@ import os, ssl
 
 app = create_app()
 
-context = ssl.SSLContext(ssl.PROTOCOL_TLSv1_2)
-context.load_cert_chain('cert.pem', 'key.pem')
-
 if __name__ == "__main__":
     port = int(os.environ.get('PORT', 10000)) 
-    app.run(port=port, ssl_context=context, debug=False)
+    app.run(port=port, debug=False)
