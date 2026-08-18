@@ -45,7 +45,7 @@ def create_app():
             'object-src': "'none'",       
             'frame-ancestors': "'none'",   
         },
-        content_security_policy_nonce_in=['script-src'],  
+        content_security_policy_nonce_in=[],  
         x_content_type_options=True,     
         frame_options='DENY',          
         referrer_policy='strict-origin-when-cross-origin'
