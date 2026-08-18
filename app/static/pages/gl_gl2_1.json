@@ -1,0 +1,62 @@
+{
+	"fr": {
+		"html": "Convertisseur basique de codes Gacha Life à Gacha Life 2",
+		"titre": "Convertisseur basique de codes Gacha Life à Gacha Life 2",
+		"caracteristique": "Remplis le formulaire sur les caractéristiques de ton personnage:",
+		"qpronoms": "Quels sont les pronoms du personnage ?", "qhead": "La taille de la tête (Head):",
+		"qoreille": "Ton personnage a-t-il des oreilles humaines ?",
+		"qcustom_pose": "Pour éviter de supprimer une de tes custom pose, tape un numéro de custom pose.",
+		"qblush": "Le blush a-t-il la priorité sur l'ombre du visage ?",
+		"CodeGL": "Colle tes codes Gacha Life ci-dessous:", "tuto": "Tutoriel",
+		"button1": "Convertir le code", "button2": "Copier", "button3": "Copier", "button4": "Copier",
+		"rapport": "Rapport sur la conversion:", "CodeGL2": "Code Gacha Life 2:",
+		"code_poseGL2": "Code Gacha Life 2 de la custom pose:",
+		"qshadow": "Ton personnage a-t-il une ombre ?", "oui": "Oui",
+		"qbirthday": "Date de naissance:", "qage": "Âge:", "qquote": "Petite citation (Short quote):",
+		"qrarete": "Rareté (Rarity):", "qcreator": "Créateur (Creator):",
+		"qfavcolor": "Couleur préférée (Favorite color):", "qpreset": "Yeux prédéfinis (Preset):",
+		"qfavfood": "Nourriture ou boisson favorite (Favorite food or drink):",
+		"qlocation": "Lieu (Location):", "qelement": "Elément (Element):",
+		"qhair": "Ton personnage a-t-il une seconde couleur de cheveux (fade) ?",
+		"qview": "Ton personnage regarde-t-il du côté droit ?", "qchin": "Menton:",
+		"e1": "Eau", "e2": "Vent", "e3": "Feu", "e4": "Lumière", "e5":"Ténèbres", "e6": "Neutre", "e7": "Inconnu",
+		"qhighlight": "Ton personnage a-t-il un reflet dans ses yeux ?",
+		"placeholder_pronouns": "Ex: elle",
+		"YouTube": "Chaîne YouTube:", "Mail": "Adresse mail:", "Insta": "Instagram:", "cvrt": "<br><br><br>Convertion",
+		"copier": {
+			"oui": "Le code a été copié avec succès !",
+			"erreur": "Erreur lors de la copie"
+		},
+		"explications": "Un souci avec la conversion ?</br>Remplis ce formulaire anonyme !", "form": "Formulaire"
+	},
+	"en": {
+		"html": "Basic codes converter of Gacha Life to Gacha Life 2 ",
+		"titre": "Basic codes converter of Gacha Life to Gacha Life 2 ",
+		"caracteristique": "Fill out the form about the attributes of your character:",
+		"qpronoms": "What are the character's pronouns ?", "qhead": "The headsize (Head):",
+		"qoreille": "Does your character have human ears ?",
+		"qcustom_pose": "To avoid deleting one of your custom poses,  enter a custom pose number.",
+		"qblush": "Does the blush have the priority over the face shadow ?",
+		"CodeGL": "Paste below your Gacha Life codes:", "tuto": "Tutorial",
+		"button1": "Convert the code", "button2": "Copy", "button3": "Copy", "button4": "Copy",
+		"rapport": "Conversion report:", "CodeGL2": "Gacha Life 2 code:",
+		"code_poseGL2": "Gacha Life 2 code for custom pose:", "cvrt": "<br><br><br>Convertion",
+		"qshadow": "Does your character have a shadow ?", "oui": "Yes",
+		"qbirthday": "Birthdate:", "qage": "Age:", "qquote": "Short quote:",
+		"qrarete": "Rarity:", "qcreator": "Creator:", "qchin": "Chin:",
+		"qfavcolor": "Favorite color:", "qfavfood": "Favorite food or drink:",
+		"qlocation": "Location:", "qelement": "Element:", "qpreset": "Preset:",
+		"formulaire": "Fill out the form about the attributes of your character:",
+		"qhair": "Does your character have a second hair color (fade) ?",
+		"qview": "Is your character looking to the right side ?",
+		"qhighlight": "Does your character have eyes highlight ?",
+		"e1": "Water", "e2": "Wind", "e3": "Fire", "e4": "Light", "e5":"Dark", "e6": "Neutral", "e7": "Unknown",
+		"placeholder_pronouns": "Ex: she/her",
+		"YouTube": "YouTube Chanel:", "Mail": "Email adress:", "Insta": "Instagram:", 
+		"copier": {
+			"oui": "The code was copied successfully !",
+			"erreur": "Error when copying."
+		},
+		"explications": "A problem with the conversion ?</br>Fill out this anonymous form !", "form": "Form"
+	}
+}
