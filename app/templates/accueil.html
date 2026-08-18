@@ -277,8 +277,8 @@
 		</div>	
 		<button id="button_parametres">+</button>
 		<select id="langue-select" onchange="changerLangue()">
-			<option value="fr">Français</option>
-			<option value="en">English</option>
+			<option value="fr" id="fr">Français</option>
+			<option value="en" id="en">English</option>
 		</select>
 	</div>
 
@@ -352,6 +352,7 @@
 					</div>
 					<div>
 						<button id="button5" onclick="rediriger_GL_GL2_2()">Conversion avancée</button>
+						<p id="suite1">A venir</p>
 					</div>
             	</div>
         </div>
@@ -363,7 +364,7 @@
 		<script>
 			document.addEventListener('DOMContentLoaded', async function() {
 				try {
-					const response = await fetch('../static/index.json');
+					const response = await fetch('../static/pages/index.json');
 					if (!response.ok) {
 						throw new Error(`Fichier JSON introuvable (${response.status})`);
 					}
@@ -416,7 +417,7 @@
 				
 				// Met à jour les éléments HTML
 				document.getElementById("titre").innerHTML = trad.titre
-            	document.title = trad.html
+				document.title = trad.html
 				document.getElementById("button1").innerHTML = trad.button1
 				document.getElementById("button2").innerHTML = trad.button2
 				document.getElementById("button3").innerHTML = trad.button3
@@ -529,7 +530,6 @@
 
 			// Initialisation
 			updateCarousel();
-			
 		</script>
 
     <footer>
