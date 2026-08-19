@@ -140,7 +140,7 @@ def convertirGLGC():
     except Exception as e:
         return jsonify({"status": "error", "error": str(e)}), 500
     
-@main_bp.route("/GL_GL2/convertir-GL-GL2-1", methods=["POST"])
+@main_bp.route("/GL_GL2_1/convertir-GL-GL2-1", methods=["POST"])
 @rate_limit("7 per minute")
 def convertirGLGL2_1():
     try:
