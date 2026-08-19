@@ -64,7 +64,7 @@ def gl_to_gc(code_gl: str, formulaire: dict, lg: str) -> tuple:
     
     try: # Body #
         icon = fix_icon(data_gl, lg)
-        height, xs_height, head_size, xs_head = fix_xs_head_size_height(data_gl, lg)
+        height, xs_height, head_size, xs_head = fix_xs_head_size_height(data_gl, lg, formulaire)
         pose, rotat_head, flip, rotat_pose, shadow, main_shadow, l_hand, r_hand = fix_pose(data_gl, formulaire, lg)
         main_skin, outline_skin = fix_skin(data_gl, lg)
     except Exception as e:
