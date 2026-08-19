@@ -105,7 +105,7 @@ def fix_chat(lg: str) -> tuple:
         tuple: caracteristiques du chat GC.
     """
     name_font = chat_font = bubble_type = chat_style = "1"
-    emote = "0"
+    emote = "1"
     name_font_color = main_bubble = "FFFFFF"
     chat_font_color = outline_bubble = "020202"
     
