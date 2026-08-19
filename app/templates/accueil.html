@@ -461,14 +461,11 @@
 				window.location.href = 'GL_GL2_1'
 			}
 
-
 			const modal1 = document.getElementById("page+");
 			const button_parametres = document.getElementById("button_parametres");
 			const carouselInner1 = document.getElementById("carouselInner1");
 			const prevBtn = document.getElementById("prevBtn");
 			const nextBtn = document.getElementById("nextBtn");
-
-			
 
 			// Variables pour le carrousel
 			let currentStep = 0;
@@ -479,11 +476,6 @@
 			button_parametres.addEventListener("click", () => {
 				modal1.style.display = "block";
 			});
-	
-			// Fermer une modale
-			closeModal2.addEventListener("click", () => {
-				modal2.style.display = "none";
-			});
 			
 			// Fermer une modale en cliquant en dehors
 			window.addEventListener("click", (event) => {
@@ -492,7 +484,6 @@
 				}
 			});
 	
-
 			// Navigation dans le carrousel
 			function updateCarousel() {
 				carouselInner1.style.transform = `translateX(-${currentStep * 100}%)`;
@@ -516,7 +507,6 @@
 			// Initialisation
 			updateCarousel();
 		</script>
-
     <footer>
 		<h5 id="YouTube">Chaîne YouTube: <a href="https://www.youtube.com/@gach-aria" target="_blank">°Gach-Aria°</a></h5>
 		<h5 id="Mail">Adresse mail: <a href="mailto:aria.and.idriss@gmail.com">aria.and.idriss@gmail.com</a></h5>
