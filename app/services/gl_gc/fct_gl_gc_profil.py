@@ -28,22 +28,22 @@ def fix_profil(data_gl: dict, formulaire: dict, donnee_gl: dict, gl_gc: dict, lg
     quote = formulaire.get("quote", "")
 
     relation = donnee_gl.get(lg, {}).get("relation", {}).get(str(data_gl.get("prelat", "")))
-    if lg == "fr" and data_gl.get("prelat", "") in [1, 11, 16, 28, 29, 30, 33]:
+    if lg == "fr" and data_gl.get("prelat", "") in [1, 6, 11, 16, 28, 29, 30, 33]:
         relation = relation.get(str(data_gl.get("pgend")))
     if quote == "" and relation == "":
         profil = ""
     elif quote == "":
-        profil = f"{donnee_gl.get(lg).get("1", "")} {relation}."
+        profil = f"{donnee_gl.get(lg).get("1", "")}{relation}."
     elif relation == "":
         if quote[-1] in [".", "?", "!"]:
-            profil = f"{donnee_gl.get(lg).get("4", "")} {quote}"
+            profil = f"{donnee_gl.get(lg).get("4", "")}{quote}"
         else:
-            profil = f"{donnee_gl.get(lg).get("4", "")} {quote}."    
+            profil = f"{donnee_gl.get(lg).get("4", "")}{quote}."    
     else:
         if quote[-1] in [".", "?", "!"]:
-            profil = f"{donnee_gl.get(lg).get("1", "")} {relation}. {donnee_gl.get(lg).get("4", "")} {quote}"
+            profil = f"{donnee_gl.get(lg).get("1", "")}{relation}. {donnee_gl.get(lg).get("4", "")}{quote}"
         else:
-            profil = f"{donnee_gl.get(lg).get("1", "")} {relation}. {donnee_gl.get(lg).get("4", "")} {quote}."
+            profil = f"{donnee_gl.get(lg).get("1", "")}{relation}. {donnee_gl.get(lg).get("4", "")}{quote}."
 
     rarete = formulaire.get("rarete", "")
     dico_rarete = {
@@ -127,9 +127,9 @@ def fix_profil(data_gl: dict, formulaire: dict, donnee_gl: dict, gl_gc: dict, lg
     }
     fav_character = dico_fav_character.get(club)
     
-    for n in dico_fav_character_name:  # n est une clé du dictionnaire (ex: un frozenset)
+    for n in dico_fav_character_name:
         if (isinstance(n, frozenset) and name in n) or name == n:
-            fav_character = str(dico_fav_character_name[n])  # Utilise n comme clé
+            fav_character = str(dico_fav_character_name[n])
             break
 
     fav_title = club
