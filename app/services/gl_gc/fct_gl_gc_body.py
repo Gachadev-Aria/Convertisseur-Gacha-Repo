@@ -42,13 +42,14 @@ def fix_skin(data_gl: dict, lg: str) -> tuple:
     except Exception as e:
         raise Exception(f"{la.get(lg).get("fix_skin")} {e}")
 
-def fix_xs_head_size_height(data_gl: dict, lg: str) -> tuple:
+def fix_xs_head_size_height(data_gl: dict, lg: str, formulaire: dict) -> tuple:
     """
     Fonction permettant de déterminer l'échelle de la taille et de la tête
     dans GC et de transcrire la taille et la tête GL dans GC.
     Args:
         data_gl: dictionnaire des données du peronnage.
         lg: langue du siteweb.
+        formulaire: dictionnaire des données du formulaire.
     Returns:
         tuple: caractéristiques de la tête et de la taille.
     """
@@ -68,12 +69,34 @@ def fix_xs_head_size_height(data_gl: dict, lg: str) -> tuple:
         else:
             xs_height = int(xs_height) - (int(height) - 11)
 
-    if 228 < data_gl.get("pstan") < 241:
+    elif 228 < data_gl.get("pstan") < 241:
         if int(xs_height) < 11:
             xs_height = int(xs_height) - int(height) - 2
         else:
             xs_height = int(xs_height) - int(height)
-
+    else:
+        if formulaire.get("headsize") == 5:       
+            head_size = 13
+            xs_head = 17
+        elif formulaire.get("headsize") == 6:       
+            head_size = 15
+            xs_head = 33
+        elif formulaire.get("headsize") == 7:       
+            head_size = 16
+            xs_head = 20
+        elif formulaire.get("headsize") == 1:
+            head_size = 17
+            xs_head = 31
+        elif formulaire.get("headsize") == 2:
+            head_size = 18
+            xs_head = 31
+        elif formulaire.get("headsize") == 3:
+            head_size = 1
+            xs_head = 4
+        elif formulaire.get("headsize") == 4:
+            head_size = 3
+            xs_head = 8
+        
     try:
         return height, xs_height, head_size, xs_head
     except Exception as e:
