@@ -210,7 +210,7 @@ def fix_hair_tip(a: str, data_gc: dict, lg: str) -> tuple:
     """
     z = a
     #print("Coordonnées du ahoge GC:", data_gc.get('x_ahoge'), data_gc.get('y_ahoge'))
-    x = int(fix_x_y_hair_tip(data_gc.get('x_ahoge'), 'x', lg)) + int(data_gc.get('x_ahoge'))
+    x = int(fix_x_y_hair_tip(data_gc.get('x_ahoge'), 'x', lg))
     #y = int(fix_x_y_hair_tip(data_gc.get('y_ahoge'), 'y', lg)) + int(data_gc.get('y_ahoge'))
     y = data_gc.get('y_ahoge')
     
