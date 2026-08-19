@@ -461,7 +461,7 @@ def fix_eyebrows(data_gl: dict, lg: str) -> tuple:
     a = int(data_gl.get("pbrow"))
     x, y, rotat = x_r, y_r, rotat_r ="0", "0", "0"
     xs, ys = xs_r, ys_r = "1", "1"
-    main = main_r = "333333"
+    main = main_r = fix_color(data_gl.get("haircolor"), data_gl, lg)
     outline = outline_r = "020202"
 
     if a in [1, 2, 3, 7, 8, 16, 17, 18, 22, 23, 31, 32, 33, 37, 38, 46, 47]:
