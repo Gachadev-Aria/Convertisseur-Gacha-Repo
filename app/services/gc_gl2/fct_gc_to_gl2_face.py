@@ -1636,7 +1636,7 @@ def fix_eyes_highlight(a: str, data_gc: dict, lg: str) -> tuple:
         if a == 69:
             z, x, y = 3, '-4', '-3'
         if a == 70:
-            z, y, xs, ys = 3, '1', '21', '16'
+            z, y, xs, ys = 3, '-3', '-2', '22', '14'
         if a == 71:
             z, x, y, xs, ys = 3, '-9', '-1', '28', '21'
         if a == 72:
@@ -1834,7 +1834,7 @@ def fix_r_eye_highlight(a: str, data_gc: dict, lg: str) -> tuple:
         if a == 69:
             z, x, y, xs = 3, '2', '-4', '13'
         if a == 70:
-            z, x, xs, ys = 3, '2', '13', '16'
+            z, x, xs, ys = 3, '11', '-3', '-17', '17'
         if a == 71:
             z, x, xs, ys = 3, '-4', '18', '19'
         if a == 72:
