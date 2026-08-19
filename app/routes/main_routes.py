@@ -183,10 +183,16 @@ def convertirGLGL2_1():
             "blush": data_options.get('blush')
         }
 
-        code_gc, rapport1 = gl_to_gc(code_gl, options, lg)
-        
-        code_gl2, code_pose, rapport2 = gc_to_gl2(code_gc, options, lg)
+        try:
+            code_gc, rapport1 = gl_to_gc(code_gl, options, lg)
+        except Exception as e:
+            return jsonify({"status": "error", "error": f"1: {str(e)}"}), 500
 
+        try:
+            code_gl2, code_pose, rapport2 = gc_to_gl2(code_gc, options, lg)
+        except Exception as e:
+            return jsonify({"status": "error", "error": f"2: {str(e)}"}), 500
+        
         rapport = f"{lc.get(lg).get("partie1")}\n{rapport1}\n\n{lc.get(lg).get("partie2")}\n{rapport2}"
 
         return jsonify({
