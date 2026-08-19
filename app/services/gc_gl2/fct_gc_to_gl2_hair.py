@@ -2365,7 +2365,7 @@ def fix_front_highlight(a: str, data_gc: dict, lg: str) -> tuple:
             x, y, rotation = int(x) - 49, int(y) + 18, int(rotation) + 32
             xs, ys = '4', '14'
         if b == 226:
-            x, y, rotation = int(x) + 58, int(y) - 75
+            x, y = int(x) + 58, int(y) - 75
             xs, ys = '18', '18'
         if b == 227:
             x, y = int(x) + 17, int(y) + 38
