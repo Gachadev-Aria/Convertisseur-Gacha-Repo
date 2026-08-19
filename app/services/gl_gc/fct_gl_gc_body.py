@@ -63,16 +63,16 @@ def fix_xs_head_size_height(data_gl: dict, lg: str) -> tuple:
     xs_height, xs_head = b
     
     if 240 < data_gl.get("pstan") < 253:
-        if xs_height < 11:
-            xs_height = xs_height + (11 - height)
+        if int(xs_height) < 11:
+            xs_height = int(xs_height) + (11 - int(height))
         else:
-            xs_height = xs_height - (height - 11)
+            xs_height = int(xs_height) - (int(height) - 11)
 
     if 228 < data_gl.get("pstan") < 241:
-        if xs_height < 11:
-            xs_height = xs_height - height - 2
+        if int(xs_height) < 11:
+            xs_height = int(xs_height) - int(height) - 2
         else:
-            xs_height = xs_height - height
+            xs_height = int(xs_height) - int(height)
 
     try:
         return height, xs_height, head_size, xs_head
