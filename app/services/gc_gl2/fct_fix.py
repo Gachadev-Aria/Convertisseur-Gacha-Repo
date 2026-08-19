@@ -80,8 +80,6 @@ def fix_x_y(a: str, type: str, lg: str) -> str:
             y = abs(int(a))
             if y == 0:
                 y_new = 0
-            elif y <= 22:
-                y_new = 27 * (22 - y) / 22
             elif y <= 58:
                 y_new = 74 * (y - 22) / (58 - 22)
             else:
