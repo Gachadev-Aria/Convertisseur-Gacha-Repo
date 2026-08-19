@@ -150,7 +150,7 @@
 		"belt_skirt1": "-La jupe/ceinture du dessus",
 		"belt_skirt2": "-La jupe/ceinture du bas",
 		"absence": "Ce qui n'existe pas:", "difference": "Ce qui est légèrement différent:",
-		"not_pose": "-Pose pas encore transcrite",
+		"not_pose": "Pose pas encore transcrite",
 		"pose": "La pose",
 		"pet": "-L'animal de compagnie"
 	},
@@ -302,7 +302,7 @@
 		"socks": "-The left sock", "r_sock": "-The right sock",
 		"belt_skirt1": "-The top belt/skirt", "belt_skirt2": "-The bottom belt/skirt",
 		"absence": "What doesn't exist:", "difference": "What is slightly different:",
-		"not_pose": "-Pose not transcribed yet", "pose": "-The pose",
+		"not_pose": "Pose not transcribed yet", "pose": "-The pose",
 		"pet": "-The pet"
 	}
 }
