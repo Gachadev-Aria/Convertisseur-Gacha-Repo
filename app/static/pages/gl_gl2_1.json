@@ -22,7 +22,7 @@
 		"e1": "Eau", "e2": "Vent", "e3": "Feu", "e4": "Lumière", "e5":"Ténèbres", "e6": "Neutre", "e7": "Inconnu",
 		"qhighlight": "Ton personnage a-t-il un reflet dans ses yeux ?",
 		"placeholder_pronouns": "Ex: elle",
-		"YouTube": "Chaîne YouTube:", "Mail": "Adresse mail:", "Insta": "Instagram:", "cvrt": "<br><br><br>Convertion",
+		"YouTube": "Chaîne YouTube:", "Mail": "Adresse mail:", "Insta": "Instagram:", "cvrt": "<br><br><br>Conversion",
 		"copier": {
 			"oui": "Le code a été copié avec succès !",
 			"erreur": "Erreur lors de la copie"
