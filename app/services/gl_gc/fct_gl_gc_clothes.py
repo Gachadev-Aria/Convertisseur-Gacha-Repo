@@ -908,9 +908,13 @@ def fix_shoulders(data_gl: dict, lg: str) -> tuple:
     if sleeves == 5:
         z1 = z2 = 4
         outline = outline_r = sub
-    elif sleeves in [9, 10, 11, 26]:
+    elif sleeves in [9, 10]:
         z1 = z2 = 2
         main = main_r = sub = sub_r = fix_color(data_gl.get("psleea"), data_gl, lg)
+    elif sleeves in [11, 26]:
+        z1 = z2 = 2
+        main = main_r = fix_color(data_gl.get("psleea"), data_gl, lg)
+        sub = sub_r = fix_color(data_gl.get("psleec"), data_gl, lg)
     elif sleeves == 28:
         z1 = z2 = 7
     elif sleeves == 40:
