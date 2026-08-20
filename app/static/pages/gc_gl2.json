@@ -22,7 +22,7 @@
 		"rapport": "Rapport sur la conversion:", "CodeGL2": "Code Gacha Life 2:",
 		"code_poseGL2": "Code Gacha Life 2 de la custom pose:", "oui": "Oui",
 		"placeholder_pronouns": "Ex: elle", "placeholder_rapport": "Evite ces symboles dans le code à convertir: * et -.",
-		"YouTube": "Chaîne YouTube:", "Mail": "Adresse mail:", "Insta": "Instagram:", "cvrt": "<br><br><br>Convertion",
+		"YouTube": "Chaîne YouTube:", "Mail": "Adresse mail:", "Insta": "Instagram:", "cvrt": "<br><br><br>Conversion",
 		"copier": {
 			"oui": "Le code a été copié avec succès !",
 			"erreur": "Erreur lors de la copie"
