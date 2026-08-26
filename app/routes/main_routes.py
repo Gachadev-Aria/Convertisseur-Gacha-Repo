@@ -205,6 +205,30 @@ def convertirGLGL2_1():
     except Exception as e:
         return jsonify({"status": "error", "error": str(e)}), 500
 
+@main_bp.route('/verify-recaptcha', methods=['POST'])
+def verify_recaptcha():
+    data = request.get_json()
+    token = data.get('token')
+
+    if not token:
+        return jsonify({"success": False, "error": "Token manquant"}), 400
+
+    # Envoie le token à Google pour vérification
+    response = requests.post(
+        "https://www.google.com/recaptcha/api/siteverify",
+        data={
+            "secret": os.getenv('RECAPTCHA_SECRET_KEY'),
+            "response": token
+        }
+    )
+
+    result = response.json()
+
+    if result.get("success"):
+        return jsonify({"success": True})
+    else:
+        return jsonify({"success": False, "error": "CAPTCHA invalide"}), 400
+
 @main_bp.errorhandler(429)
 def ratelimit_handler(e):
     return jsonify({
