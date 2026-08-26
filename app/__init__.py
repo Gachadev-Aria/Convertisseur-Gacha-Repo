@@ -10,6 +10,7 @@ from flask_cors import CORS
 from flask_talisman import Talisman
 from functools import wraps
 from config import Config
+import redis
     
 def create_app():
     template_folder = os.path.abspath(os.path.join(os.path.dirname(__file__), '.', 'templates'))
@@ -38,7 +39,10 @@ def create_app():
         strict_transport_security_include_subdomains=True,        
         content_security_policy={       
             'default-src': "'self'",
-            'script-src': ["'self'", "'unsafe-inline'", "https://cdn.jsdelivr.net"],
+            'script-src': ["'self'", "'unsafe-inline'", "https://cdn.jsdelivr.net", "https://www.google.com", "https://www.gstatic.com"],
+            'frame-src': ["https://www.google.com"],
+            'style-src': ["'self'", "'unsafe-inline'", "https://www.google.com"],
+            'connect-src': ["'self'", "https://www.google.com"],
             'style-src': ["'self'", "'unsafe-inline'", "https://fonts.googleapis.com"],
             'img-src': ["'self'", "data:", "https://*.example.com"],
             'font-src': ["'self'", "https://fonts.gstatic.com"],
@@ -46,9 +50,14 @@ def create_app():
             'frame-ancestors': "'none'",   
         },
         content_security_policy_nonce_in=[],  
-        x_content_type_options=True,     
-        frame_options='DENY',          
-        referrer_policy='strict-origin-when-cross-origin'
+        x_content_type_options=True,
+        frame_options='DENY',
+        referrer_policy='strict-origin-when-cross-origin',
+        feature_policy={                
+            'microphone': "'none'",
+            'camera': "'none'",
+        },
+
     )
     
     CORS(appli)  # Active les CORS pour toutes les routes
@@ -63,6 +72,15 @@ def create_app():
     appli.config.from_object(Config)
 
     CSRFProtect(appli)
+
+    try:
+        r = redis.Redis.from_url(redis_url)
+        if r.ping():
+            appli.logger.info("✅ Connexion à Redis réussie !")
+        else:
+            appli.logger.warning("❌ Redis ne répond pas.")
+    except Exception as e:
+        appli.logger.error(f"❌ Erreur Redis : {str(e)}")
 
     return appli
 
