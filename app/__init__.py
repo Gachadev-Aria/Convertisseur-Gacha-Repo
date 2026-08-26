@@ -32,29 +32,59 @@ def create_app():
         headers_enabled=True
     )
     Talisman(
-        appli,
-        force_https=False,               
-        strict_transport_security=True, 
-        strict_transport_security_max_age=31536000,                
-        strict_transport_security_include_subdomains=True,        
-        content_security_policy={       
-            'default-src': "'self'",
-            'script-src': ["'self'", "'unsafe-inline'", "https://cdn.jsdelivr.net", "https://www.google.com", "https://www.gstatic.com"],
-            'frame-src': ["https://www.google.com"],
-            'style-src': ["'self'", "'unsafe-inline'", "https://fonts.googleapis.com", "https://www.google.com"],
-            'img-src': ["'self'", "data:", "https://*.example.com"],
-            'font-src': ["'self'", "https://fonts.gstatic.com"],
-            'object-src': "'none'",       
-            'frame-ancestors': "'none'",   
+    appli,
+    force_https=False,
+    strict_transport_security=True,
+    strict_transport_security_max_age=31536000,
+    strict_transport_security_include_subdomains=True,
+    content_security_policy={
+        'default-src': "'self'",
+        'script-src': [
+            "'self'",
+            "'unsafe-inline'",  # Nécessaire pour reCAPTCHA (v2)
+            "https://cdn.jsdelivr.net",
+            "https://www.google.com",
+            "https://www.gstatic.com",
+            "https://www.recaptcha.net"
+        ],
+        'frame-src': [
+            "'self'",
+            "https://www.google.com",
+            "https://recaptcha.google.com"  # Pour reCAPTCHA v2 (iframe)
+        ],
+        'style-src': [
+            "'self'",
+            "'unsafe-inline'",
+            "https://www.google.com",
+            "https://fonts.googleapis.com"
+        ],
+        'connect-src': [
+            "'self'",
+            "https://www.google.com",
+            "https://www.gstatic.com"
+        ],
+        'img-src': [
+            "'self'",
+            "data:",
+            "https://*.example.com",
+            "https://www.gstatic.com"  # Pour les images de reCAPTCHA
+        ],
+        'font-src': [
+            "'self'",
+            "https://fonts.gstatic.com"
+        ],
+        'object-src': "'none'",
+        'frame-ancestors': "'none'",
         },
-        content_security_policy_nonce_in=[],  
+        content_security_policy_nonce_in=[],
         x_content_type_options=True,
         frame_options='DENY',
         referrer_policy='strict-origin-when-cross-origin',
-        feature_policy={                
+        feature_policy={
             'microphone': "'none'",
             'camera': "'none'",
-        },
+        }
+
 
     )
     
