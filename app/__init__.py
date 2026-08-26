@@ -41,7 +41,7 @@ def create_app():
         'default-src': "'self'",
         'script-src': [
             "'self'",
-            "'unsafe-inline'",  # Nécessaire pour reCAPTCHA (v2)
+            "'unsafe-inline'", 
             "https://cdn.jsdelivr.net",
             "https://www.google.com",
             "https://www.gstatic.com",
@@ -50,7 +50,7 @@ def create_app():
         'frame-src': [
             "'self'",
             "https://www.google.com",
-            "https://recaptcha.google.com"  # Pour reCAPTCHA v2 (iframe)
+            "https://recaptcha.google.com"
         ],
         'style-src': [
             "'self'",
@@ -67,7 +67,7 @@ def create_app():
             "'self'",
             "data:",
             "https://*.example.com",
-            "https://www.gstatic.com"  # Pour les images de reCAPTCHA
+            "https://www.gstatic.com"
         ],
         'font-src': [
             "'self'",
