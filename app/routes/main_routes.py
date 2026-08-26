@@ -206,7 +206,7 @@ def verify_recaptcha():
         return jsonify({"success": False, "error": "Token manquant"}), 400
 
     # Envoie le token à Google pour vérification
-    response = requests.post(
+    response = request.post(
         "https://www.google.com/recaptcha/api/siteverify",
         data={
             "secret": os.getenv('RECAPTCHA_SECRET_KEY'),
