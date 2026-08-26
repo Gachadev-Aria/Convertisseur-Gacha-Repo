@@ -696,7 +696,7 @@ def custom_pose(a: str, questions: dict, data_gc: dict, lg: str) -> str:
         with open(fichier_path, "r", encoding="utf-8-sig") as fichier:
             contenu = json.load(fichier)
         
-        if int(a) > 32:
+        if int(a) > 36:
             a = "1"
             
         pose_base = contenu.get(a)
