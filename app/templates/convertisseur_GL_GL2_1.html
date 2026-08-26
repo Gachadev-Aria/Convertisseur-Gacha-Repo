@@ -670,7 +670,7 @@
 	<div class="conteneur">
 		<div id="probleme">
 			<p id="explications">Un souci avec la conversion ?</br>Remplis ce formulaire !</p>
-			<button id="form" onclick="window.location.href = '/GL_GL2_1/captcha'">Formulaire</button>
+			<button id="form" onclick="rediriger_CAPTCHA()">Formulaire</button>
 		</div>
 	</div>
 	
@@ -733,6 +733,9 @@
     </div>
 
 		<script>
+			function rediriger_CAPTCHA() {
+				window.location.href = '/captcha'
+			}
 			const modal = document.getElementById("tutorialModal");
 			const buttoninfo = document.getElementById("buttoninfo");
 			const closeModal = document.getElementById("closeModal");
