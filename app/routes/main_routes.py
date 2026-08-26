@@ -17,16 +17,8 @@ from app import rate_limit
 
 main_bp = Blueprint('__main__', __name__)
 
-@main_bp.route("/GL_GC/captcha")
-def captcha1():
-    return render_template("captcha.html")
-
-@main_bp.route("/GC_GL2/captcha")
-def captcha2():
-    return render_template("captcha.html")
-
-@main_bp.route("/GL_GL2_1/captcha")
-def captcha3():
+@main_bp.route("/captcha")
+def captcha():
     return render_template("captcha.html")
 
 @main_bp.route("/")
