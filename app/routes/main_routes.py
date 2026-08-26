@@ -4,6 +4,7 @@
 
     # Importations de module externe
 from flask import Blueprint, request, render_template, jsonify
+import requests, os
 
     # Importations de modules internes
 from app.services.gc_to_gl2 import gc_to_gl2
