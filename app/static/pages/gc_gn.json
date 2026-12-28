@@ -1,0 +1,36 @@
+{
+	"fr": {
+		"html": "Convertisseur de codes Gacha Club/Plus à Gacha Nebula",
+		"titre": "Convertisseur de codes Gacha Club/Plus à Gacha Nebula",
+		"CodeGC": "Colle ton code Gacha Club/Plus ci-dessous:", "tuto": "Tutoriel",
+		"caracteristique": "Remplis le formulaire sur les caractéristiques de ton personnage et de la conversion:",
+		"qpronoms": "Quels sont les pronoms du personnage ?", "qgenre": "Quel est le genre du personnage ?",
+		"qsexualité": "Quelle est l'orientation sexuelle du personnage ?",
+		"button1": "Convertir le code", "button2": "Copier", "button3": "Copier", "button4": "Copier",
+		"rapport": "Rapport sur la conversion:", "CodeGN": "Code Offline Gacha Nebula:",
+		"placeholder_rapport": "Evite ces symboles dans le code à convertir: * et -.",
+		"cvrt": "<br><br><br>Conversion",
+		"copier": {
+			"oui": "Le code a été copié avec succès !",
+			"erreur": "Erreur lors de la copie"
+		},
+		"explications": "Un souci avec la conversion ?</br>Remplis ce formulaire anonyme !", "form": "Formulaire"
+	},
+	"en": {
+		"html": "Gacha Club/Plus to Gacha Nebula codes converter",
+		"titre": "Gacha Club/Plus to Gacha Nebula codes converter",
+		"CodeGC": "Paste below your Gacha Club/Plus code:", "tuto": "Tutorial",
+		"caracteristique": "Fill out the form about the attributes of your character and of the convertion:",
+		"qpronoms": "What are the character's pronouns ?", "qgenre": "What is the character's gender ?",
+		"qsexualité": "What is the character's sexuality ?",
+		"button1": "Convert the code", "button2": "Copy", "button3": "Copy", "button4": "Copy",
+		"rapport": "Conversion report:", "CodeGN": "Offline Gacha Nebula code:",
+		"cvrt": "<br><br><br>Convertion",
+		"placeholder_rapport": "Exclude these symbols from the code to convert: * and -.",
+		"copier": {
+			"oui": "The code was copied successfully !",
+			"erreur": "Error when copying."
+		},
+		"explications": "A problem with the conversion ?</br>Fill out this anonymous form !", "form": "Form"
+	}
+}

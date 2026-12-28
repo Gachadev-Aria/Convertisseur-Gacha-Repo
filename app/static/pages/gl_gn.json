@@ -1,0 +1,50 @@
+{
+	"fr": {
+		"titre": "Convertisseur de codes Gacha Life à Gacha Nebula",
+		"html": "Convertisseur de codes Gacha Life à Gacha Nebula",
+		"formulaire": "Remplis le formulaire sur les caractéristiques de ton personnage:",
+		"CodeGL": "Colle tes codes Gacha Life ci-dessous, à la suite:",
+		"button1": "Convertir le code", "button2": "Copier", "button3": "Copier",
+		"rapport": "Rapport sur la conversion:", "CodeGN": "Code Offline Gacha Nebula 1.7:",
+		"qshadow": "Ton personnage a-t-il une ombre ?", "oui": "Oui",
+		"qbirthday": "Date de naissance:", "qage": "Âge:", "qquote": "Petite citation (Short quote):",
+		"qrarete": "Rareté (Rarity):", "qcreator": "Créateur (Creator):",
+		"qfavcolor": "Couleur préférée (Favorite color):", "qpreset": "Yeux prédéfinis (Preset):",
+		"qfavfood": "Nourriture ou boisson favorite (Favorite food or drink):",
+		"qlocation": "Lieu (Location):", "qelement": "Elément (Element):", "qhead": "La taille de la tête (Head):",
+		"qhair": "Ton personnage a-t-il une seconde couleur de cheveux (fade) ?",
+		"qpronoms": "Quels sont les pronoms du personnage ?", "qgenre": "Quel est le genre du personnage ?",
+		"qsexualité": "Quelle est l'orientation sexuelle du personnage ?",
+		"qchin": "Menton:", "cvrt": "<br><br><br>Conversion",
+		"e1": "Eau", "e2": "Vent", "e3": "Feu", "e4": "Lumière", "e5":"Ténèbres", "e6": "Neutre", "e7": "Inconnu",
+		"copier": {
+			"oui": "Le code a été copié avec succès !",
+			"erreur": "Erreur lors de la copie"
+		},
+		"explications": "Un souci avec la conversion ?</br>Remplis ce formulaire anonyme !", "form": "Formulaire"
+	},
+	"en":{
+		"titre": "Gacha Life to Gacha Nebula codes converter",
+		"html": "Gacha Life to Gacha Nebula codes converter",
+		"CodeGL": "Paste below your Gacha Life codes in the sequence: ",
+		"button1": "Convert the code", "button2": "Copy", "button3": "Copy",
+		"rapport": "Conversion report:", "CodeGN": "Offline Gacha Nebula code:",
+		"qshadow": "Does your character have a shadow ?", "oui": "Yes",
+		"qbirthday": "Birthdate:", "qage": "Age:", "qquote": "Short quote:",
+		"qrarete": "Rarity:", "qcreator": "Creator:", "qchin": "Chin:",
+		"qfavcolor": "Favorite color:", "qfavfood": "Favorite food or drink:",
+		"qlocation": "Location:", "qelement": "Element:", "qpreset": "Preset:",
+		"qpronoms": "What are the character's pronouns ?",
+		"qgenre": "What is the character's gender ?",
+		"qsexualité": "What is the character's sexuality ?",
+		"formulaire": "Fill out the form about the attributes of your character:",
+		"qhair": "Does your character have a second hair color (fade) ?", "qhead": "The headsize (Head):",
+		"cvrt": "<br><br><br>Convertion",
+		"e1": "Water", "e2": "Wind", "e3": "Fire", "e4": "Light", "e5":"Dark", "e6": "Neutral", "e7": "Unknown",
+		"copier": {
+			"oui": "The code was copied successfully !",
+			"erreur": "Error when copying."
+		},
+		"explications": "A problem with the conversion ?</br>Fill out this anonymous form !", "form": "Form"
+	}
+}
