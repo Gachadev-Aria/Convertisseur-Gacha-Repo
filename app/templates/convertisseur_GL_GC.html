@@ -3,57 +3,65 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width" />
-	<meta name="csrf-token" content="{{ csrf_token() }}">
-    <title id="html">Convertisseur de code GL à GC</title>
+	<meta name="csrf-token" content="{{ csrf_token() }}" />
+	<meta name="color-scheme" content="light">
+    <title id="html">Convertisseur de codes Gacha Life à Gacha Club/Plus</title>
 
-	<!-- Favicon -->
-	<link rel="icon" href="{{ url_for('static', filename='favicon.ico') }}" type="image/x-icon">
-    <link rel="icon" href="{{ url_for('static', filename='favicon.svg') }}" type="image/svg+xml">
-    <link rel="icon" type="image/png" sizes="96x96" href="{{ url_for('static', filename='favicon-96x96.png') }}">
-    <link rel="apple-touch-icon" sizes="180x180" href="{{ url_for('static', filename='apple-touch-icon.png') }}">
-    <link rel="manifest" href="{{ url_for('static', filename='favicon/site.webmanifest') }}">
-    <meta name="theme-color" content="#ffffff">
-    <link rel="icon" type="image/png" sizes="192x192" href="{{ url_for('static', filename='web-app-manifest-192x192.png') }}">
-    <link rel="icon" type="image/png" sizes="512x512" href="{{ url_for('static', filename='web-app-manifest-512x512.png') }}">
-
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@300..700&display=swap" rel="stylesheet">
+	{% include "favicon.html" %}
 
     <style>
+		:root {
+			color-scheme: light;
+		}		
 		body {
 			font-family: 'Comfortaa', sans-serif;
 			font-size: 20px;
 			color: black;
-			background-color: #1a223a;
 			margin: 25px;
 			padding: 0;
+			animation: changebgbody 7s infinite;
+			transition: opacity 0.5s ease;
+		}
+		@keyframes changebgbody {
+			0% {
+				background-color: #B3FFE2; 
+			}
+			50% {
+				background-color: #CBBBFA;
+			}
+			100% {
+				background-color: #B3FFE2;
+			}
 		}
 
+		/* footer */
 		footer {
 			background-color: white;
 			text-align: center;
 			min-height: 100px;
+			gap: 5px;
 			padding: 20px 0;
 			display: flex;
 			flex-direction: column;
 			justify-content: center;
 			border-radius: 10px;
 		}
-
-		footer h5 {
-			margin: 5px 0;
+		#footer {
+			gap: 20px;
+			display: flex;
+			flex-direction: row;
+			justify-content: center;
+		}
+		footer small {
 			color: black;
-		}
-
-		footer a {
-			color: inherit;
 			text-decoration: none;
-			margin-top: 10px;
+			margin-top: 5px;
 		}
-
-		footer a:hover {
-			text-decoration: underline;
+		footer a {
+			animation: changecolorh1 7s infinite;
+			transition: opacity 0.5s ease;
+			text-decoration: none;
+			margin-top: 5px;
 		}
 
 		h1 {
@@ -61,9 +69,20 @@
 			text-align: center;
 			margin: 0;
 			padding: 20px 0;
-			color: #8ea1c2;
-			text-shadow: 3px 3px 1px black;
-			background-color: #1a223a;
+			text-shadow: 2px 2px 1px black;
+			animation: changecolorh1 7s infinite;
+			transition: opacity 0.5s ease;
+		}
+		@keyframes changecolorh1 {
+			0% {
+				color: #5a8071; 
+			}
+			50% {
+				color: #665e7d;
+			}
+			100% {
+				color: #5a8071;
+			}
 		}
 
 		input {
@@ -76,8 +95,6 @@
 		#buttoninfo,
 		#retour,
 		#form {
-			background-color: #8ea1c2;
-			color: rgb(0, 0, 0);
 			border: none;
 			padding: 10px 20px;
 			font-family: 'Comfortaa', sans-serif;
@@ -86,7 +103,21 @@
 			cursor: pointer;
 			margin-top: 5px;
 			width: fit-content;
+			animation: changebgbutton 7s infinite;
+			transition: opacity 0.5s ease;
 		}
+		@keyframes changebgbutton {
+			0% {
+				background-color: #5a8071; 
+			}
+			50% {
+				background-color: #665e7d;
+			}
+			100% {
+				background-color: #5a8071;
+			}
+		}
+
 		#form {
 			place-self: center;
 		}
@@ -101,19 +132,21 @@
 			border-radius: 5px;
 			border: 1px solid #cccccc;
 			resize: vertical;
-			background-color: #eeeeee
-			}
+			animation: changebgtextarea 7s infinite;
+			transition: opacity 0.5s ease;
+		}
 
 		#age {
 			width: 100%;
 			max-width: 70px;
 			padding: 3px;
 			font-family: 'Comfortaa', sans-serif;
-			font-size: 13px;
+			font-size: 16px;
 			border-radius: 5px;
 			border: 1px solid #cccccc;
 			resize: vertical;
-			background-color: white;
+			animation: changebgtextarea 7s infinite;
+			transition: opacity 0.5s ease;
 		}
 
 		#birthday,
@@ -122,50 +155,69 @@
 			max-width: 100px;
 			padding: 3px;
 			font-family: 'Comfortaa', sans-serif;
-			font-size: 13px;
+			font-size: 16px;
 			border-radius: 5px;
 			border: 1px solid #cccccc;
 			resize: vertical;
-			background-color: white;
-			}
+			animation: changebgtextarea 7s infinite;
+			transition: opacity 0.5s ease;
+		}
 
 		#quote,
 		#creator,
-		#fav_food, 
+		#fav_food,
 		#location {
 			width: 100%;
 			max-width: 200px;
 			padding: 3px;
 			font-family: 'Comfortaa', sans-serif;
-			font-size: 13px;
+			font-size: 16px;
 			border-radius: 5px;
 			border: 1px solid #cccccc;
 			resize: vertical;
-			background-color: white;
-			}
+			animation: changebgtextarea 7s infinite;
+			transition: opacity 0.5s ease;
+		}
+
+		select {
+			font-family: 'Comfortaa', sans-serif;
+			font-size: 16px;
+			animation: changebgtextarea 7s infinite;
+			transition: opacity 0.5s ease;
+		}
+
+		@keyframes changebgtextarea {
+		0% {
+			background-color: #f0fff9; 
+		}
+		50% {
+			background-color: #f5f1fe;
+		}
+		100% {
+			background-color: #f0fff9;
+		}
+		}
 
 		.conteneur-haut {
 			max-width: 1600px;
 			margin-bottom: 20px;
 			font-size: 16px;
-			color: white;
 		}
 
 		.conteneur-parent {
 			display: flex;
 			gap: 25px;
 			font-size: 17px;
-			flex-wrap: wrap; /* Permet aux éléments de s'empiler sur mobile */
+			flex-wrap: wrap;
 			margin-top: 25px;
 			margin-bottom: 50px;
 		}
 		.conteneur-gauche, .conteneur-droit {
 			flex: 1;
-			min-width: 300px; /* Largeur minimale pour éviter que les conteneurs soient trop étroits */
+			min-width: 300px;
 			display: flex;
 			flex-direction: column;
 			row-gap: 5px;
-			color: white;
 			text-align: left;
 			max-height: 700px;
 		}
@@ -174,7 +226,6 @@
 			display: flex;
 			flex-direction: column; 
 			gap: 1px;
-			color: white;
 			max-width: 260px;
 		}
 
@@ -187,6 +238,8 @@
 
 		fieldset {
 			border-radius: 0.5rem;
+			border-color: black;
+    		border-width: thin;
 		}
 
 		p,
@@ -234,21 +287,18 @@
 			gap: 6px;
 			border: solid;
 			border-radius: 2em;
-			border-color: white;
 			border-width: 2px;
 			margin: 20px;
-			color: white;
 			place-self: center;
 		}
 		
 		#titre {
 		    font-size: 32px;
 		    margin: 0;
-		    white-space: normal; /* Permet au texte de s'enrouler */
-		    text-align: center; /* Centre le texte */
-		    width: 100%; /* Prend toute la largeur disponible */
-		}
-		
+		    white-space: normal; 
+		    text-align: center; 
+		    width: 100%; 
+		}	
 		.title {
             text-align: center;
             flex-grow: 1;
@@ -259,20 +309,15 @@
             display: inline-block;
 			max-width: 100px;
         }
-		
-		#buttoninfo:hover,
-		#button1:hover,
-		#button2:hover,
-		#button3:hover,
-		#form:hover {
-			background-color: #7995c5;
-		}
 
 		select {
             padding: 8px;
             font-size: 16px;
             border-radius: 4px;
             border: 1px solid #ccc;
+			font-family: 'Comfortaa', sans-serif;
+			animation: changebgtextarea 7s infinite;
+			transition: opacity 0.5s ease;
         }
 
 		.modal {
@@ -289,26 +334,14 @@
 
         /* Contenu de la modale */
         .modal-content {
-            background-color: #1a223a;
             margin: 5% auto;
             padding: 20px;
             border-radius: 10px;
             width: 80%;
             max-width: 900px;
             position: relative;
-        }
-
-		.close {
-            color: #FFFFFF;
-            position: absolute;
-            top: 10px;
-            right: 20px;
-            font-size: 28px;
-            font-weight: bold;
-            cursor: pointer;
-        }
-        .close:hover {
-            color: grey;
+			animation: changebgbody 7s infinite;
+			transition: opacity 0.5s ease;
         }
 
         /* Carrousel */
@@ -361,7 +394,6 @@
 		h2, 
 		#stepCounter {
 			text-align: center;
-			color: white;
 		}
 
 		.boutons-gauche {
@@ -453,37 +485,30 @@
 
   <body>
 	<div class="navbar">
-		<button id="retour" onclick="window.location.href = '/'">←</button>
+		<button id="retour" onclick="redirigerACCUEIL()">←</button>
 		<div class="title">
-			<h1 id="titre">Convertisseurs de code Gacha Life à Gacha Club</h1>
+			<h1 id="titre">Convertisseurs de codes Gacha Life à Gacha Club</h1>
 		</div>	
-		<select id="langue-select" onchange="changerLangue()">
-			<option value="fr">Français</option>
-			<option value="en">English</option>
-		</select>
+		{% include "select.html" %}
 	</div>
 
 	<div class="conteneur-haut">
 		<fieldset>
 			<legend><h3 id="formulaire">Remplis le formulaire sur les caractéristiques de ton personnage:</h3></legend>
 				<form id="formOptions" class="form-horizontal">
-
 					<div class="barform">
 						<div class="question-container">
 							<p id="qbirthday">Date de</br>naissance:</p>
 							<textarea type="text" id="birthday" name="birthday"></textarea>
 						</div>
-
 						<div class="question-container">
 							<p id="qage">Âge:</p>
 							<textarea type="text" id="age" name="age" ></textarea>
 						</div>
-
 						<div class="question-container">
 							<p id="qquote">Petite citation</br>(Short quote):</p>
 							<textarea type="text" id="quote" name="quote" ></textarea>
 						</div>
-
 						<div class="question-container">
 							<p id="qrarete">Rareté (Rarity):</p>
 							<select type="choiceInputs" id="rarete" name="rarete" >
@@ -503,18 +528,15 @@
 						<div class="question-container">
 							<p id="qcreator">Créateur (Creator):</p>
 							<textarea type="text" id="creator" name="creator" ></textarea>
-						</div>
-						
+						</div>						
 						<div class="question-container">
 							<p id="qfavcolor">Couleur préférée</br>(Favorite color):</p>
 							<textarea type="text" id="fav_color" name="fav_color" ></textarea>
-						</div>
-						
+						</div>						
 						<div class="question-container">
 							<p id="qfavfood">Nourriture ou boisson préférée</br>(Favorite food or drink):</p>
 							<textarea type="text" id="fav_food" name="favfood" ></textarea>
-						</div>
-		
+						</div>		
 						<div class="question-container">
 							<p id="qlocation">Lieu (Location):</p>
 							<textarea type="text" id="location" name="location" ></textarea>
@@ -534,7 +556,6 @@
 								<option id="e7" value="Inconnu">Inconnu</option>
 							</select>
 						</div>
-
 						<div class="question-container">
 							<p id="qpreset">Yeux prédéfinis</br>(Preset):</p>
 							<select type="choiceInputs" id="preset" name="preset" >
@@ -551,7 +572,6 @@
 								<option value="10">10</option>
 							</select>
 						</div>	
-
 						<div class="question-container">
 							<p id="qchin">Menton:</p>
 							<select type="choiceInputs" id="chin" name="chin" >
@@ -562,7 +582,6 @@
 								<option value="5">5</option>
 							</select>
 						</div>	
-
 						<div class="question-container">
 							<p id="qhead">Taille de la tête (Head):</p>
 							<select type="choiceInputs" id="head" name="headsize" >
@@ -574,7 +593,7 @@
 								<option value="6">6</option>
 								<option value="7"></option>
 							</select>
-						</div>	
+						</div>
 					</div>
 
 					<div class="barform">
@@ -583,22 +602,19 @@
 							<label id="shadow">
 								<input type="checkbox" name="shadow" value="oui" checked>Oui
 							</label>
-						</div>		
-						
+						</div>								
 						<div class="question-container">
 							<p id="qhair">Ton personnage</br>a-t-il une seconde</br>couleur de cheveux</br>(fade) ?</p>
 							<label id="hair">
 								<input type="checkbox" name="hair" value="oui"> Oui
 							</label>
 						</div>		
-
 						<div class="question-container">
 							<p id="qhighlight">Ton personnage a-t-il un reflet dans ses yeux ?</p>
 							<label id="highlight">
 								<input type="checkbox" name="highlight" value="oui"> Oui
 							</label>
-						</div>
-						
+						</div>						
 						<div class="question-container">
 							<p id="qview">Ton personnage regarde-t-il du côté droit ?</p>
 							<label id="view">
@@ -617,140 +633,47 @@
 		  	<textarea id="codeInput" rows="8" placeholder="pname = 'Picc';pgend = 1;pfron = 125;prear = 0;pback = 0;ppony = 0;..."></textarea>
 		  	<div class="boutons-gauche">
 				<button id="button1" onclick="convertirCode()">Convertir le code</button>
-				<button id="buttoninfo">?</button>
+				<!-- <button id="buttoninfo">?</button> -->
 			</div>
 
 		  <p id="rapport">Rapport sur la conversion:</p>
 		  <textarea id="resultat2Textarea" rows="8" readonly></textarea>
-		  <button id="button3" onclick="copier_resultat2()">Copier</button>
+		  <button id="button3" onclick="copierResultat('resultat2Textarea')"">Copier</button>
 		</div>
 		
 		<div class="conteneur-droit">
-			<p id="CodeGC">Code Gacha Club:</p>
+			<p id="CodeGC">Code Gacha Club/Plus:</p>
 			<textarea id="resultat1Textarea" rows="11" readonly></textarea>
-			<button id="button2" onclick="copier_resultat1()">Copier</button>
+			<button id="button2" onclick="copierResultat('resultat1Textarea')">Copier</button>
 			<div id="probleme">
 				<p id="explications">Un souci avec la conversion ?</br>Remplis ce formulaire !</p>
-				<button id="form" onclick="rediriger_CAPTCHA()">Formulaire</button>
+				<button id="form" onclick="redirigerCAPTCHA()">Formulaire</button>
 			</div>
 		</div>
 	</div>	
 
-	<!-- Modale -->
-    <div id="tutorialModal" class="modal">
-        <div class="modal-content">
-            <span class="close" id="closeModal">&times;</span>
-            <h2 id="tuto">Tutoriel</h2>
-            <div class="carousel">
-                <div class="carousel-inner" id="carouselInner">
-                    <div class="carousel-item">
-                        <img src="../static/tuto/GL_tuto1.png">
-                    </div>
-                    <div class="carousel-item" id="tuto2">
-                        <img src="../static/tuto/GL_tuto2.png">
-                    </div>
-                    <div class="carousel-item">
-                        <img src="../static/tuto/GL_tuto3.png">
-                    </div>
-					<div class="carousel-item">
-                        <h1 id="cvrt"><br><br><br>Convertion</h1>
-                    </div>
-					<div class="carousel-item">
-                        <img src="../static/tuto/GC_tuto1.png">
-                    </div>
-                    <div class="carousel-item">
-                        <img src="../static/tuto/GC_tuto12.png">
-                    </div>
-                    <div class="carousel-item">
-                        <img src="../static/tuto/GC_tuto121.png">
-                    </div>
-					
-                </div>
-                <button class="carousel-control prev" id="prevBtn">&#10094;</button>
-                <button class="carousel-control next" id="nextBtn">&#10095;</button>
-            </div>
-            <p id="stepCounter">1/3</p>
-        </div>
-    </div>
-	
+	<script src="{{ url_for('static', filename='js/common_script.js') }}"></script>
 	<script>
-		function rediriger_CAPTCHA() {
-			window.location.href = '/captcha'
-		}
-		const modal = document.getElementById("tutorialModal");
-		const buttoninfo = document.getElementById("buttoninfo");
-		const closeModal = document.getElementById("closeModal");
-		const carouselInner = document.getElementById("carouselInner");
-		const prevBtn = document.getElementById("prevBtn");
-		const nextBtn = document.getElementById("nextBtn");
-		const stepCounter = document.getElementById("stepCounter");
-
-		// Variables pour le carrousel
-		let currentStep = 0;
-		const totalSteps = carouselInner.children.length;
-
-		// Ouvrir la modale
-		buttoninfo.addEventListener("click", () => {
-			modal.style.display = "block";
-		});
-
-		// Fermer la modale
-		closeModal.addEventListener("click", () => {
-			modal.style.display = "none";
-		});
-
-		// Fermer la modale en cliquant en dehors
-		window.addEventListener("click", (event) => {
-			if (event.target === modal) {
-				modal.style.display = "none";
-			}
-		});
-
-		// Navigation dans le carrousel
-		function updateCarousel() {
-			carouselInner.style.transform = `translateX(-${currentStep * 100}%)`;
-			stepCounter.textContent = `${currentStep + 1}/${totalSteps}`;
-		}
-
-		prevBtn.addEventListener("click", () => {
-			if (currentStep > 0) {
-				currentStep--;
-				updateCarousel();
-			}
-		});
-
-		nextBtn.addEventListener("click", () => {
-			if (currentStep < totalSteps - 1) {
-				currentStep++;
-				updateCarousel();
-			}
-		});
-
-		// Initialisation
-		updateCarousel();
-
 		document.addEventListener('DOMContentLoaded', async function() {
 			try {
 				const response1 = await fetch('../static/pages/gl_gc.json');
 				if (!response1.ok) {
 					throw new Error(`Fichier JSON1 introuvable (${response1.status})`);
 				}
-				const response2 = await fetch('../static/convertion/rapport_GL_GC.json');
+				const response2 = await fetch('../static/convertion/rapport.json');
 				if (!response2.ok) {
 					throw new Error(`Fichier JSON2 introuvable (${response2.status})`);
 				}
 				const data1 = await response1.json();
 				const data2 = await response2.json();
 				window.gl_gc = data1;
-				window.rapport_GL_GC = data2
+				window.rapport = data2
 				console.log("JSON chargés avec succès");
 			} catch (error) {
 				console.error("Erreur lors du chargement des JSON :", error);
 			}
 
-			// ✅ Déclare langueActuelle dans window AVANT toute utilisation
-			window.langueActuelle = "fr"; // Valeur par défaut
-			window.traductionsActuelles = {}; // Initialise aussi traductionsActuelles
+			window.traductionsActuelles = {};
 
 			chargerTraductions();
 		});
@@ -758,19 +681,19 @@
 		async function chargerTraductions() {
 			try {
 				const langue = localStorage.getItem("langue") || "fr";
-				window.langueActuelle = langue;
+				langueActuelle = langue;
 				// Vérifie que window.gl_gc existe et a une propriété 'fr'
 				if (!window.gl_gc || !window.gl_gc[langue]) {
 					console.error("window.gl_gc ou window.gl_gc[langue] est undefined !");
-					window.langueActuelle = "fr";
+					langueActuelle = "fr";
 					initialiserLangue();
 				} else {
-					window.langueActuelle = langue;
+					langueActuelle = langue;
 					initialiserLangue();
 				}
 			} catch (error) {
 				console.error("Erreur :", error);
-				window.langueActuelle = "fr";
+				langueActuelle = "fr";
 				initialiserLangue();
 			}		
 		}
@@ -787,7 +710,7 @@
 		function appliquerLangue(langue) {
 			const trad = window.gl_gc[langue] || window.gl_gc.fr;
 			window.traductionsActuelles = trad; // ✅ Met à jour les traductions actuelles
-			
+
 			// Met à jour les éléments HTML
 			document.getElementById("titre").innerHTML = trad.titre
 			document.title = trad.html
@@ -822,25 +745,16 @@
 			document.getElementById("qhighlight").innerHTML = trad.qhighlight
 			document.getElementById("qview").innerHTML = trad.qview
 			document.getElementById("qchin").innerHTML = trad.qchin
-			document.getElementById("tuto").innerHTML = trad.tuto
+			document.getElementById("qhair").innerHTML = trad.qhair
 			document.getElementById("highlight").innerHTML =
 				`<input type="checkbox" name="highlight" value="oui"> ${trad.oui}`;		
 			document.getElementById("view").innerHTML =
 				`<input type="checkbox" name="view" value="oui"> ${trad.oui}`;						
 			document.getElementById("shadow").innerHTML =
 				`<input type="checkbox" name="shadow" value="oui" checked> ${trad.oui}`;
-			document.getElementById("qhair").innerHTML = trad.qhair
 			document.getElementById("hair").innerHTML =
-				`<input type="checkbox" name="hair" value="oui"> ${trad.oui}`;				
-			document.getElementById("YouTube").innerHTML = 
-				`${trad.YouTube} <a href="https://www.youtube.com/@gach-aria" target="_blank">°Gach-Aria°</a>`;
-			document.getElementById("Mail").innerHTML = 
-				`${trad.Mail} <a href="mailto:aria.and.idriss@gmail.com">aria.and.idriss@gmail.com</a>`;
-			document.getElementById("Insta").innerHTML = 
-				`${trad.Insta} <a href="https://www.instagram.com/aria._.idr/" target="_blank">@aria._.idr</a>`;
+				`<input type="checkbox" name="hair" value="oui"> ${trad.oui}`;
 			
-			// Met à jour les messages d'erreur dans ton code existant
-			// Exemple : dans ta fonction de conversion
 			window.traductionsActuelles = trad; // Stocke les traductions actuelles dans une variable globale
 			localStorage.setItem('userLanguage', langue);
 		}
@@ -848,128 +762,101 @@
 		// Fonction pour initialiser la langue
 		function initialiserLangue() {
 			const langue = localStorage.getItem("langue") || "fr";
-			window.langueActuelle = langue; // ✅ Met à jour la variable globale
+			langueActuelle = langue;
 			document.getElementById("langue-select").value = langue;
 			appliquerLangue(langue);
 		}
 
-		function copier_resultat1() {
-				const trad = window.traductionsActuelles;
-				const resultat1Textarea = document.getElementById("resultat1Textarea");
-				resultat1Textarea.select(); // Sélectionne le texte dans le textarea
-				navigator.clipboard.writeText(resultat1Textarea.value)
-				.catch(err => {
-					console.error("Erreur lors de la copie:", err);
-				});
-		}
-		function copier_resultat2() {
-			const trad = window.traductionsActuelles;
-			const resultat2Textarea = document.getElementById("resultat2Textarea");
-			resultat2Textarea.select(); // Sélectionne le texte dans le textarea
-			navigator.clipboard.writeText(resultat2Textarea.value)
-			.catch(err => {
-				console.error("Erreur lors de la copie:", err);
-			});
-		}
-
 		async function convertirCode() {
-				
-				const langue = window.langueActuelle || "fr";
-				const trad = window.rapport_GL_GC[langue];
+			const langue = window.langueActuelle || "fr";
+			const trad = window.rapport[langue];
 
-				// Initialise le contenu des resultat
-				document.getElementById("resultat1Textarea").value = ""
-				document.getElementById("resultat2Textarea").value = ""
-			
-				let resultat2Textarea = "";
+			// Initialise le contenu des resultat
+			document.getElementById("resultat1Textarea").value = ""
+			document.getElementById("resultat2Textarea").value = ""
+		
+			let resultat2Textarea = "";
 
-				const codeGL = document.getElementById("codeInput").value;
-				if (!codeGL.trim()) {
-					document.getElementById("resultat2Textarea").value = `${trad.code_gl_vide}`;
-					return;
-					}
-				// Récupère tous les champs texte et textarea et token
-				const textInputs = document.querySelectorAll('input[type="text"], textarea');
-				const choiceInputs = document.querySelectorAll('input[type="choiceInputs"], select');
-				const checkboxes = document.querySelectorAll('input[type="checkbox"]');
-				const csrfToken = document.querySelector('meta[name="csrf-token"]').content;
-				
-				
-				const data = {};
-				const errors = [];
-
-				textInputs.forEach(input => {
-					data[input.name] = input.value.trim() || "";
-				});
-
-				choiceInputs.forEach(input => {
-					data[input.name] = input.value.trim() || "";
-				});
-
-				checkboxes.forEach(checkbox => {
-					data[checkbox.name] = checkbox.checked ? "oui" : "non";
-				});
-
-				if (errors.length > 0) {
-					alert("Erreurs:\n" + errors.join("\n"));
-					return;
+			const codeGL = document.getElementById("codeInput").value;
+			if (!codeGL.trim()) {
+				document.getElementById("resultat2Textarea").value = `${trad.code_gl_vide}`;
+				return;
 				}
+			// Récupère tous les champs texte et textarea et token
+			const textInputs = document.querySelectorAll('input[type="text"], textarea');
+			const choiceInputs = document.querySelectorAll('input[type="choiceInputs"], select');
+			const checkboxes = document.querySelectorAll('input[type="checkbox"]');
+			const csrfToken = document.querySelector('meta[name="csrf-token"]').content;
+			
+			const data = {};
+			const errors = [];
 
-				try {
-					// Envoie les données pour conversion et attend la réponse
-					const response = await fetch('GL_GC/convertir-GL-GC', {
-						method: "POST",
-						headers: { "Content-Type": "application/json", "X-CSRFToken": csrfToken },
-						body: JSON.stringify({langue: langue, code_gl: codeGL, data: data}),
-					});
-					console.log("Données envoyées :", { langue: langue, code_gl: codeGL, data: data });
-					
-					console.log("Statut HTTP :", response.status);
-					if (!response.ok) {
-						const errorData = await response.json();
-						if (response.code === 429) {
-							resultat2Textarea = `${errorData.error}\n\n`;
-							document.getElementById("resultat2Textarea").value = resultat2Textarea.trim();
-							return;
-							}
-						resultat2Textarea = `${trad.erreur.conversion} ${errorData.error}\n\n`;
+			textInputs.forEach(input => {
+				data[input.name] = input.value.trim() || "";
+			});
+
+			choiceInputs.forEach(input => {
+				data[input.name] = input.value.trim() || "";
+			});
+
+			checkboxes.forEach(checkbox => {
+				data[checkbox.name] = checkbox.checked ? "oui" : "non";
+			});
+
+			if (errors.length > 0) {
+				alert("Erreurs:\n" + errors.join("\n"));
+				return;
+			}
+
+			try {
+				// Envoie les données pour conversion et attend la réponse
+				const response = await fetch('GL_GC/convertir-GL-GC', {
+					method: "POST",
+					headers: { "Content-Type": "application/json", "X-CSRFToken": csrfToken },
+					body: JSON.stringify({langue: langue, code_gl: codeGL, data: data}),
+				});
+				console.log("Données envoyées :", { langue: langue, code_gl: codeGL, data: data });
+				
+				console.log("Statut HTTP :", response.status);
+				if (!response.ok) {
+					const errorData = await response.json();
+					if (response.code === 429) {
+						resultat2Textarea = `${errorData.error}\n\n`;
 						document.getElementById("resultat2Textarea").value = resultat2Textarea.trim();
 						return;
-					}
-
-					const retour = await response.json();
-					console.log("Données reçues :", retour);
-
-					if (retour.error) {
-						resultat2Textarea += `${trad.code_gl_non_reçu}\n${retour.error}\n\n`;
-					}
-				
-					// Ajoute le message si il existe
-					const messageFromPython = retour.rapport || "";
-					if (messageFromPython.trim() !== "") {
-						resultat2Textarea += `${trad.message}\n${messageFromPython}\n\n`;
-					}
-					
-					
-
-					// Met à jour les textareas
-					document.getElementById("resultat1Textarea").value = retour.code_gc || "";
-					document.getElementById("resultat2Textarea").value = resultat2Textarea;
-
-				} catch (error) {
-					// Gère les erreurs réseau (ex: problème de connexion)
-					resultat2Textarea += `${trad.erreur.reseau} ${error.message}\n\n`;
+						}
+					resultat2Textarea = `${trad.erreur.conversion} ${errorData.error}\n\n`;
 					document.getElementById("resultat2Textarea").value = resultat2Textarea.trim();
+					return;
 				}
-			}
-		
+
+				const retour = await response.json();
+				console.log("Données reçues :", retour);
+
+				if (retour.error) {
+					resultat2Textarea += `${trad.code_gl_non_reçu}\n${retour.error}\n\n`;
+				}
+			
+				// Ajoute le message si il existe
+				const messageFromPython = retour.rapport || "";
+				if (messageFromPython.trim() !== "") {
+					resultat2Textarea += `${trad.message}\n${messageFromPython}\n\n`;
+				}
+
+				// Met à jour les textareas
+				document.getElementById("resultat1Textarea").value = retour.code_gc || "";
+				document.getElementById("resultat2Textarea").value = resultat2Textarea;
+
+			} catch (error) {
+				// Gère les erreurs réseau (ex: problème de connexion)
+				resultat2Textarea += `${trad.erreur.reseau} ${error.message}\n\n`;
+				document.getElementById("resultat2Textarea").value = resultat2Textarea.trim();
+				}
+		}
 	</script>
 
-    <footer>
-		<h5 id="YouTube">Chaîne YouTube: <a href="https://www.youtube.com/@gach-aria" target="_blank">°Gach-Aria°</a></h5>
-		<h5 id="Mail">Adresse mail: <a href="mailto:aria.and.idriss@gmail.com">aria.and.idriss@gmail.com</a></h5>
-		<h5 id="Insta">Instagram: <a href="https://www.instagram.com/aria._.idr/" target="_blank">@aria._.idr</a></h5>
-    </footer>
+    {% include "footer.html" %}
 	
   </body>
+
 </html>

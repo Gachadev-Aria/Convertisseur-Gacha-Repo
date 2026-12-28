@@ -1,0 +1,642 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+	<meta name="csrf-token" content="{{ csrf_token() }}"/>
+	<meta name="color-scheme" content="light">
+    <title id="html">Convertisseur de code GC à GN</title>
+
+	{% include "favicon.html" %}
+
+    <style>
+		:root {
+			color-scheme: light;
+		}
+		body {
+			font-family: 'Comfortaa', sans-serif;
+			font-size: 20px;
+			color: black;
+			background-color: #907C95;
+			margin: 25px;
+			padding: 0;
+			display: grid;
+		}
+
+		/* footer */
+		footer {
+			background-color: white;
+			text-align: center;
+			min-height: 100px;
+			gap: 5px;
+			padding: 20px 0;
+			display: flex;
+			flex-direction: column;
+			justify-content: center;
+			border-radius: 10px;
+		}
+		#footer {
+			gap: 20px;
+			display: flex;
+			flex-direction: row;
+			justify-content: center;
+		}
+		footer small {
+			color: black;
+			text-decoration: none;
+			margin-top: 5px;
+		}
+		footer a {
+			color: #8F7C94;
+			text-decoration: none;
+			margin-top: 5px;
+		}
+		h1 {
+			font-size: 40px;
+			text-align: center;
+			margin: 0;
+			padding: 20px 0;
+			color: #c8beca;
+			text-shadow: 2px 2px 1px black;
+		}
+
+		p,
+		li {
+			line-height: 1.5;
+			letter-spacing: 1px;
+			margin: 5px 0;
+		}	
+
+		* {
+			box-sizing: border-box;
+		}
+		
+		#codeInput {
+			width: 100%;
+			max-width: 700px;
+			max-height: 170px;
+			padding: 10px;
+			font-family: 'Comfortaa', sans-serif;
+			font-size: 16px;
+			border-radius: 5px;
+			border: 1px solid #cccccc;
+			box-sizing: border-box;
+			background-color: #e9e5ea;
+			}
+			
+		#resultat1Textarea,
+		#resultat2Textarea,
+		#resultat3Textarea {
+			width: 100%;
+			max-width: 700px;
+			padding: 10px;
+			font-family: 'Comfortaa', sans-serif;
+			font-size: 16px;
+			border-radius: 5px;
+			border: 1px solid #cccccc;
+			box-sizing: border-box;
+			background-color: #e9e5ea;
+		}
+			
+		img {
+			display: block;
+			margin: 0 auto;
+			max-width: 100%;
+		}
+		input {
+			margin: 0.2rem;
+		}
+
+		.conteneur-haut {
+			max-width: 1600px;
+			margin-bottom: 20px;
+			font-size: 16px;
+		}
+		.conteneur-parent {
+			display: flex;
+			gap: 25px;
+			margin-top: 10px;
+			font-size: 17px;
+			flex-wrap: wrap;
+			margin-bottom: 50px;
+		}
+		.conteneur-gauche, .conteneur-droit {
+			flex: 1;
+			min-width: 300px;
+			display: flex;
+			flex-direction: column;
+			row-gap: 5px;
+			text-align: left;
+			max-height: 700px;
+		}
+
+		.question-container {
+			display: flex;
+			flex-direction: column;
+			gap: 1px;
+			max-width: 340px;
+		}	
+		
+		.navbar {
+		    display: flex;
+		    justify-content: space-between;
+		    align-items: center;
+		    padding: 10px 20px;
+		    flex-wrap: wrap;
+		}
+		.barform {
+		    display: flex;
+		    justify-content: space-between;
+		    align-items: center;
+			padding: 5px;
+			width: 100%;
+			gap: 3px;
+		}
+
+		#probleme {
+			display: grid;
+			text-align: center;
+			padding: 20px;
+			gap: 6px;
+			border: solid;
+			border-radius: 2em;
+			border-width: 2px;
+			margin: 20px;
+			place-self: center;
+		}
+
+		#titre {
+		    font-size: 32px;
+		    margin: 0;
+		    white-space: normal; 
+		    text-align: center; 
+		    width: 100%;
+		}
+		
+		.title {
+            text-align: center;
+            flex-grow: 1;
+        }
+
+		.langue {
+            position: relative;
+            display: inline-block;
+			max-width: 100px;
+        }
+		
+		.conteneur {
+			display: grid;
+		}
+		#pronouns,
+		#genre,
+		#sexualité {
+			width: 100%;
+			max-width: 100px;
+			padding: 3px;
+			font-family: 'Comfortaa', sans-serif;
+			font-size: 16px;
+			border-radius: 5px;
+			border: 1px solid #cccccc;
+			background-color: #e9e5ea;
+		}
+		
+		#button1,
+		#button2,
+		#button3,
+		#button4,
+		#buttoninfo,
+		#retour,
+		#form {
+			background-color: #c8beca;
+			border: none;
+			padding: 10px 20px;
+			font-family: 'Comfortaa', sans-serif;
+			font-size: 16px;
+			border-radius: 5px;
+			cursor: pointer;
+			margin-top: 5px;
+			width: fit-content;
+
+		}
+		#form {
+			place-self: center;
+		}
+
+		#buttoninfo:hover,
+		#button1:hover,
+		#button2:hover,
+		#button3:hover,
+		#button4:hover,
+		#form:hover {
+			background-color: #bcb0bf;
+		}
+
+		select {
+			border-radius: 4px;
+            border: 1px solid #ccc;
+			padding: 8px;
+			font-family: 'Comfortaa', sans-serif;
+			font-size: 16px;
+			background-color: #e9e5ea;
+		}
+
+		.modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.8);
+            overflow: auto;
+        }
+		.form-horizontal {
+			display: flex;
+			flex-wrap: wrap;
+			gap: 25px;
+			align-items: center;
+		}
+		fieldset {
+			border-radius: 0.5rem;
+			border-color: black;
+    		border-width: thin;
+		}
+
+        /* Contenu de la modale */
+        .modal-content {
+            background-color: #907c95;
+            margin: 5% auto;
+            padding: 20px;
+            border-radius: 10px;
+            width: 80%;
+            max-width: 900px;
+            position: relative;
+        }
+
+        /* Carrousel */
+        .carousel {
+            position: relative;
+            width: 100%;
+            height: 400px;
+            overflow: hidden;
+        }
+        .carousel-inner {
+            display: flex;
+            transition: transform 0.5s ease;
+            height: 100%;
+        }
+        .carousel-item {
+            min-width: 100%;
+            height: 100%;
+        }
+		.carousel-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+        /* Boutons de navigation */
+        .carousel-control {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(0, 0, 0, 0.5);
+            color: white;
+            border: none;
+            padding: 10px;
+            cursor: pointer;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .prev {
+            left: 10px;
+        }
+        .next {
+            right: 10px;
+		}
+		h2,
+		#stepCounter {
+			text-align: center;
+			color: white
+		}
+
+		.boutons-gauche {
+			display: flex;
+			gap: 10px;
+			align-items: center;
+		}
+
+		/* Style pour mobile */
+		@media (max-width: 768px) {
+		    .navbar {
+		        flex-direction: row;
+		        padding: 10px;
+		        text-align: center;
+		    }
+			.barform {
+				display: contents;
+			}
+		    #titre {
+		        font-size: 18px;
+		    }
+			#probleme {
+		        font-size: 16px;
+		    }
+		
+		    #langue-select {
+		        width: 100%;
+		        margin-top: 10px;
+		        font-size: 16px;
+		    }
+
+			.modal-content {
+				max-width: 600px;
+			}
+
+			#caracteristique {
+				text-align: center;
+			}
+			.question-container {
+				align-items: center;
+				text-align: center;
+				max-width: max-content;
+				font-size: 17px;
+				flex-direction: row;
+				gap: 8px;
+			}
+			.conteneur-parent {
+				flex-direction: column;
+			}
+			.conteneur-gauche, .conteneur-droit {
+				max-width: 100%;
+				margin-right: 0;
+				margin-left: 0;
+			}
+			
+			.form-horizontal {
+				text-align: center;
+				gap: 15px;
+				display: grid;
+				place-items: center;
+			}
+
+			/* Boutons côte à côte dans conteneur-gauche */
+			.boutons-gauche {
+				flex-wrap: wrap;
+			}
+
+			/* Réduit la taille des textarea sur mobile */
+			textarea {
+				font-size: 16px; 
+			}
+
+				}		
+    </style>
+  </head>
+
+  <body>
+
+	<div class="navbar">
+		<button id="retour" onclick="redirigerACCUEIL()">←</button>
+		<div class="title">		
+			<h1 id="titre">Convertisseur de code Gacha Club à Gacha Nebula</h1>
+		</div>	
+		{% include "select.html" %}
+	</div>
+
+	<div class="conteneur-haut">
+		<fieldset>
+		  	<legend><h3 id="caracteristique">Remplis le formulaire sur les caractéristiques de ton personnage:</h3></legend>
+			  	<form class="form-horizontal">
+					<div class="barform">
+						<div class="question-container">
+							<p id="qpronoms">Quels sont les pronoms du personnage ?</p>
+							<textarea type="text" id="pronouns" name="pronouns"></textarea>
+						</div>
+						<div class="question-container">
+							<p id="qgenre">Quel est le genre du personnage ?</p>
+							<textarea type="text" id="genre" name="genre"></textarea>
+						</div>
+						<div class="question-container">
+							<p id="qsexualité">Quelle est l'orientation sexuelle du personnage ?</p>
+							<textarea type="text" id="sexualité" name="sexualité"></textarea>
+						</div>
+					</div>
+				</form>
+		</fieldset>
+	</div>
+
+    <div class="conteneur-parent">
+		<div class="conteneur-gauche">
+			<p id="CodeGC">Colle ton code Gacha Club ci-dessous:</p>
+			<textarea id="codeInput" rows="8" placeholder="Gacha DJ|Lunime|2/22|20||Gacha DJ (Girl) of Gacha Club|..."></textarea>
+
+			<!-- Boutons côte à côte -->
+			<div class="boutons-gauche">
+				<button id="button1" onclick="convertirCode()">Convertir le code</button>
+				<!-- <button id="buttoninfo">?</button> -->
+			</div>
+
+			<p id="rapport">Rapport sur la conversion:</p>
+			<textarea id="resultat3Textarea" rows="8" readonly></textarea>
+			<button id="button3" onclick="copierResultat('resultat3Textarea')">Copier</button>
+		</div>
+
+		<div class="conteneur-droit">
+			<p id="CodeGN">Code Gacha Nebula:</p>
+			<textarea id="resultat1Textarea" rows="11" readonly></textarea>
+			<button id="button2" onclick="copierResultat('resultat1Textarea')">Copier</button>
+			<div id="probleme">
+				<p id="explications">Un souci avec la conversion ?</br>Remplis ce formulaire !</p>
+				<button id="form" onclick="redirigerCAPTCHA()">Formulaire</button>
+			</div>
+		</div>
+	</div>
+
+	<script src="{{ url_for('static', filename='js/common_script.js') }}"></script>
+	<script>
+	
+		document.addEventListener('DOMContentLoaded', async function() {
+			try {
+				const response1 = await fetch('../static/pages/gc_gn.json');
+				const response2 = await fetch('../static/convertion/rapport.json');
+				if (!response1.ok) {
+					throw new Error(`Fichier JSON1 introuvable (${response1.status})`);
+				}
+				if (!response2.ok) {
+					throw new Error(`Fichier JSON2 introuvable (${response2.status})`);
+				}
+				const data1 = await response1.json();
+				const data2 = await response2.json();
+				window.gc_gn = data1;
+				window.rapport= data2;
+				console.log("JSON chargés avec succès");
+			} catch (error) {
+				console.error("Erreur lors du chargement des JSON :", error);
+			}
+
+			// ✅ Déclare langueActuelle dans window AVANT toute utilisation
+			window.langueActuelle = "fr"; // Valeur par défaut
+			window.traductionsActuelles = {}; // Initialise aussi traductionsActuelles
+
+			chargerTraductions();
+		});
+
+		async function chargerTraductions() {
+			try {
+				const langue = localStorage.getItem("langue") || "fr";
+				window.langueActuelle = langue;
+				// Vérifie que window.GC_GN existe et a une propriété 'fr'
+				if (!window.gc_gn || !window.gc_gn[langue]) {
+					console.error("window.gc_gn ou window.gc_gn[langue] est undefined !");
+					window.langueActuelle = "fr";
+					initialiserLangue();
+				} else {
+					window.langueActuelle = langue;
+					initialiserLangue();
+				}
+			} catch (error) {
+				console.error("Erreur :", error);
+				window.langueActuelle = "fr";
+				initialiserLangue();
+			}		
+		}
+		
+		// Fonction pour changer la langue
+		function changerLangue() {
+			const select = document.getElementById("langue-select");
+			const langue = select.value;
+			localStorage.setItem("langue", langue);
+			appliquerLangue(langue);
+		}
+
+		// Fonction pour appliquer la langue
+		function appliquerLangue(langue) {
+			const trad = window.gc_gn[langue] || window.gc_gn.fr;
+			window.traductionsActuelles = trad;
+			
+			// Met à jour les éléments HTML
+			document.getElementById("titre").innerHTML = trad.titre;
+			document.title = trad.html;
+			document.getElementById("caracteristique").innerHTML = trad.caracteristique;
+			document.getElementById("CodeGC").textContent = trad.CodeGC;
+			document.getElementById("button1").textContent = trad.button1;
+			document.getElementById("rapport").textContent = trad.rapport;
+			document.getElementById("button3").textContent = trad.button3;
+			document.getElementById("CodeGN").textContent = trad.CodeGN;
+			document.getElementById("button2").textContent = trad.button2;
+			document.getElementById("explications").innerHTML = trad.explications;
+			document.getElementById("form").innerHTML = trad.form || "";
+			document.getElementById("qpronoms").innerHTML = trad.qpronoms;
+			document.getElementById("qgenre").innerHTML = trad.qgenre;
+			document.getElementById("qsexualité").innerHTML = trad.qsexualité;
+			
+			window.traductionsActuelles = trad; // Stocke les traductions actuelles dans une variable globale
+			localStorage.setItem('userLanguage', langue);
+		}
+
+		// Fonction pour initialiser la langue
+		function initialiserLangue() {
+			const langue = localStorage.getItem("langue") || "fr";
+			window.langueActuelle = langue; // ✅ Met à jour la variable globale
+			document.getElementById("langue-select").value = langue;
+			appliquerLangue(langue);
+		};
+
+		async function convertirCode() {
+			const langue = window.langueActuelle || "fr";
+			const trad = window.rapport[langue];
+
+			// Initialise le contenu des resultat
+			document.getElementById("resultat1Textarea").value = "";
+			document.getElementById("resultat3Textarea").value = "";
+
+			let resultat3Textarea = "";
+
+			const codeGC = document.getElementById("codeInput").value;
+			if (!codeGC.trim()) {
+				document.getElementById("resultat3Textarea").value = `${trad.code_gc_vide}`;
+				return;
+				};
+			
+			const choiceInputs = document.querySelectorAll('input[type="choiceInputs"], select');
+			const textInputs = document.querySelectorAll('input[type="text"], textarea');
+			const csrfToken = document.querySelector('meta[name="csrf-token"]').content;
+
+			const data = {};
+			const errors = [];
+
+			textInputs.forEach(input => {
+				data[input.name] = input.value.trim() || "";
+			});
+			choiceInputs.forEach(input => {
+					data[input.name] = input.value.trim() || "";
+			});
+
+			if (errors.length > 0) {
+				alert("Erreurs:\n" + errors.join("\n"));
+				return;
+			};
+			
+			console.log("Données envoyées :", { langue: langue, code_gc: codeGC, options: data });
+			// Envoie les données pour conversion et attend la réponse
+				const response = await fetch('GC_GN/convertir-GC-GN', {
+					method: "POST",
+					headers: { "Content-Type": "application/json", "X-CSRFToken": csrfToken},
+					body: JSON.stringify({langue: langue, code_gc: codeGC, options: data})
+				});
+				console.log("Données envoyées :", { langue: langue, code_gc: codeGC, options: data });
+				// Affiche le statut et le contenu brut
+				console.log("Statut HTTP :", response.status);
+				if (!response.ok) {
+					const errorData = await response.json();
+					if (response.status === 429) {
+						resultat3Textarea = `${errorData.error}\n\n`;
+						document.getElementById("resultat3Textarea").value = resultat3Textarea.trim();
+						return;
+						};
+					resultat3Textarea = `${trad.erreur.conversion} ${errorData.error}\n\n`;
+					document.getElementById("resultat3Textarea").value = resultat3Textarea.trim();
+					return;
+				};
+
+				const retour = await response.json();
+				console.log("Données reçues :", retour);
+			
+			try {
+				
+				if (retour.error) {
+					resultat3Textarea += `${trad.code_gC_non_reçu} ${retour.error}\n\n`;
+				};
+			
+				// Ajoute le message si il existe
+				const messageFromPython = retour.rapport || "";
+				if (messageFromPython.trim() !== "") {
+					resultat3Textarea += `${trad.message}\n${messageFromPython}\n\n`;
+				};
+				
+				// Supprime les sauts de ligne en trop à la fin
+				resultat3Textarea = resultat3Textarea.trim();
+
+				// Met à jour les textareas
+				document.getElementById("resultat1Textarea").value = retour.code_gn || "";
+				document.getElementById("resultat3Textarea").value = resultat3Textarea;
+
+			} catch (error) {
+				// Gère les erreurs réseau (ex: problème de connexion)
+				resultat3Textarea += `${trad.erreur.reseau} ${error.message}\n\n`;
+				document.getElementById("resultat3Textarea").value = resultat3Textarea.trim();
+			};
+		};
+
+	</script>
+
+   {% include "footer.html" %}
+	
+  </body>
+</html>

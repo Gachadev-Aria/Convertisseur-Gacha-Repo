@@ -1,179 +1,182 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="fr">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="csrf-token" content="{{ csrf_token() }}">
-  <title>CAPTCHA</title>
-  <!-- Charge reCAPTCHA v2 -->
-  <script src="https://www.google.com/recaptcha/api.js" async defer></script>
-  <style>
-    body {
-      font-family: Arial, sans-serif;
-      margin: 0;
-      padding: 0;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      min-height: 100vh;
-      background-color: #f9f9f9;
-      text-align: center;
-    }
-    .container {
-      max-width: 600px;
-      width: 100%;
-      padding: 20px;
-      box-sizing: border-box;
-    }
-    h1 {
-      color: #4285F4;
-    }
-    .captcha-container {
-      margin: 20px 0;
-      display: flex;
-      justify-content: center;
-    }
-    button {
-      background-color: #4285F4;
-      color: white;
-      border: none;
-      padding: 12px 20px;
-      border-radius: 4px;
-      cursor: pointer;
-      font-size: 16px;
-      margin-top: 10px;
-    }
-    button:disabled {
-      background-color: #cccccc;
-      cursor: not-allowed;
-    }
-    .error {
-      color: red;
-      margin: 10px 0;
-    }
-  </style>
-</head>
-<body>
-  <div class="container">
-    <h1 id="titre">Veuillez valider le CAPTCHA</h1>
-    <p id="corps">Pour accéder au formulaire, merci de valider le CAPTCHA ci-dessous.</p>
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="csrf-token" content="{{ csrf_token() }}">
+    <meta name="color-scheme" content="light">
+    <title>CAPTCHA</title>
+    <!-- Charge reCAPTCHA v2 -->
+    <script src="https://www.google.com/recaptcha/api.js" async defer></script>
 
-    <!-- Conteneur pour le CAPTCHA v2 -->
-    <div class="captcha-container">
-      <div class="g-recaptcha" data-sitekey="6LeWBhQtAAAAAHrJOmdUAQz0WKsHx2N3T5YlVFm6" data-callback="onCaptchaSuccess"></div>
+    <style>
+      :root {
+        color-scheme: light;
+      }
+      body {
+        font-family: Arial, sans-serif;
+        margin: 0;
+        padding: 0;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 100vh;
+        background-color: #f9f9f9;
+        text-align: center;
+      }
+      .container {
+        max-width: 600px;
+        width: 100%;
+        padding: 20px;
+        box-sizing: border-box;
+      }
+      h1 {
+        color: #4285F4;
+      }
+      .captcha-container {
+        margin: 20px 0;
+        display: flex;
+        justify-content: center;
+      }
+      button {
+        background-color: #4285F4;
+        color: white;
+        border: none;
+        padding: 12px 20px;
+        border-radius: 4px;
+        cursor: pointer;
+        font-size: 16px;
+        margin-top: 10px;
+      }
+      button:disabled {
+        background-color: #cccccc;
+        cursor: not-allowed;
+      }
+      .error {
+        color: red;
+        margin: 10px 0;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <h1 id="titre">Veuillez valider le CAPTCHA</h1>
+      <p id="corps">Pour accéder au formulaire, merci de valider le CAPTCHA ci-dessous.</p>
+
+      <div class="captcha-container">
+        <div class="g-recaptcha" data-sitekey="6LeWBhQtAAAAAHrJOmdUAQz0WKsHx2N3T5YlVFm6" data-callback="onCaptchaSuccess"></div>
+      </div>
+
+      <button id="validateButton" disabled>Valider et accéder au formulaire</button>
+      <p id="errorMessage" class="error"></p>
     </div>
 
-    <!-- Bouton de validation -->
-    <button id="validateButton" disabled>Valider et accéder au formulaire</button>
-    <p id="errorMessage" class="error"></p>
-  </div>
-
-  <script>
-    function getLangue() {
+    <script>
+      function getLangue() {
+          try {
+          // Essaie de récupérer depuis localStorage
+          return localStorage.getItem('userLanguage') || 'fr';
+          } catch (error) {
+          console.warn("Impossible d'accéder à localStorage :", error);
+          // Fallback : utilise un cookie ou une valeur par défaut
+          const cookieLangue = document.cookie
+              .split('; ')
+              .find(row => row.startsWith('userLanguage='))
+              ?.split('=')[1];
+          return cookieLangue || 'fr';
+          }
+      }
+      // Fonction pour charger les données JSON
+      async function chargerDonnees() {
         try {
-        // Essaie de récupérer depuis localStorage
-        return localStorage.getItem('userLanguage') || 'fr';
+          const response = await fetch('../static/pages/captcha.json');
+          if (!response.ok) {
+            throw new Error(`Fichier JSON introuvable (${response.status})`);
+          }
+          const data = await response.json();
+          window.captcha = data;
+          console.log("JSON chargé avec succès");
+
+          // Récupère la langue
+          window.langue = getLangue();
+
+          // Vérifie que window.captcha et window.captcha[window.langue] existent
+          if (!window.captcha || !window.captcha[window.langue]) {
+            console.error("window.captcha ou window.captcha[window.langue] est undefined !");
+            return;
+          }
+
+          window.texte = window.captcha[window.langue];
+
+          // Met à jour les éléments HTML
+          document.getElementById("titre").innerText = window.texte.titre;
+          document.getElementById("corps").innerText = window.texte.corps;
+          document.getElementById("validateButton").innerText = window.texte.validateButton;
         } catch (error) {
-        console.warn("Impossible d'accéder à localStorage :", error);
-        // Fallback : utilise un cookie ou une valeur par défaut
-        const cookieLangue = document.cookie
-            .split('; ')
-            .find(row => row.startsWith('userLanguage='))
-            ?.split('=')[1];
-        return cookieLangue || 'fr';
-        }
-    }
-    // Fonction pour charger les données JSON
-    async function chargerDonnees() {
-      try {
-        const response = await fetch('../static/pages/captcha.json');
-        if (!response.ok) {
-          throw new Error(`Fichier JSON introuvable (${response.status})`);
-        }
-        const data = await response.json();
-        window.captcha = data;
-        console.log("JSON chargé avec succès");
-
-        // Récupère la langue
-        window.langue = getLangue();
-
-        // Vérifie que window.captcha et window.captcha[window.langue] existent
-        if (!window.captcha || !window.captcha[window.langue]) {
-          console.error("window.captcha ou window.captcha[window.langue] est undefined !");
-          return;
-        }
-
-        window.texte = window.captcha[window.langue];
-
-        // Met à jour les éléments HTML
-        document.getElementById("titre").innerText = window.texte.titre;
-        document.getElementById("corps").innerText = window.texte.corps;
-        document.getElementById("validateButton").innerText = window.texte.validateButton;
-      } catch (error) {
-        console.error("Erreur lors du chargement du JSON :", error);
-      }
-    }
-
-    // Active le bouton une fois que le CAPTCHA est validé
-    function onCaptchaSuccess() {
-      const validateButton = document.getElementById("validateButton");
-      const errorMessage = document.getElementById("errorMessage");
-      if (validateButton) validateButton.disabled = false;
-      if (errorMessage) errorMessage.textContent = "";
-    }
-
-    // Gère le clic sur le bouton
-    document.getElementById("validateButton").addEventListener("click", function() {
-        const response = grecaptcha.getResponse();
-        if (response.length > 0) {
-            // Envoie le token au backend pour vérification
-            const csrfToken = document.querySelector('meta[name="csrf-token"]').content;
-            fetch('/verify-recaptcha', {
-            method: 'POST',
-            headers: {
-                'Content-Type': 'application/json',
-                "X-CSRFToken": csrfToken
-            },
-            body: JSON.stringify({ token: response }),
-            })
-            .then(response => response.json())
-            .then(data => {
-            if (data.success) {
-                redirigerVers(); // Redirige si le token est valide
-            } else {
-                alert("Erreur : CAPTCHA invalide. Réessayez.");
-            }
-            })
-            .catch(error => {
-            console.error("Erreur lors de la vérification :", error);
-            alert("Une erreur est survenue. Veuillez réessayer.");
-            });
-        } else {
-            alert("Veuillez valider le CAPTCHA.");
-        }
-        });
-
-    // Redirige vers le formulaire
-    function redirigerVers() {
-      switch (window.langue) {
-        case  "fr":
-          redirigerVersFormulaire("https://docs.google.com/forms/d/e/1FAIpQLSemgLCNqPeFHSxJ1MYEJaQXKPstpPzZP83grGraWSYMxXVsdg/viewform?usp=dialog");
-          break;
-        case "en":
-          redirigerVersFormulaire("https://docs.google.com/forms/d/e/1FAIpQLSfVnp26DoTPZx9CioLSz14-MI-vdjxVNnYKlr368PlIeOVaJQ/viewform?usp=dialog");
-          break;
+          console.error("Erreur lors du chargement du JSON :", error);
         }
       }
 
-    // Charge tout au chargement de la page
-    document.addEventListener('DOMContentLoaded', function() {
-      chargerDonnees();
-    });
-
-    function redirigerVersFormulaire(form) {
-        window.open(form);
+      // Active le bouton une fois que le CAPTCHA est validé
+      function onCaptchaSuccess() {
+        const validateButton = document.getElementById("validateButton");
+        const errorMessage = document.getElementById("errorMessage");
+        if (validateButton) validateButton.disabled = false;
+        if (errorMessage) errorMessage.textContent = "";
       }
 
-  </script>
-</body>
+      // Gère le clic sur le bouton
+      document.getElementById("validateButton").addEventListener("click", function() {
+          const response = grecaptcha.getResponse();
+          if (response.length > 0) {
+              // Envoie le token au backend pour vérification
+              const csrfToken = document.querySelector('meta[name="csrf-token"]').content;
+              fetch('/verify-recaptcha', {
+              method: 'POST',
+              headers: {
+                  'Content-Type': 'application/json',
+                  "X-CSRFToken": csrfToken
+              },
+              body: JSON.stringify({ token: response }),
+              })
+              .then(response => response.json())
+              .then(data => {
+              if (data.success) {
+                  redirigerVers();
+              } else {
+                  alert("Erreur : CAPTCHA invalide. Réessayez.");
+              }
+              })
+              .catch(error => {
+              console.error("Erreur lors de la vérification :", error);
+              alert("Une erreur est survenue. Veuillez réessayer.");
+              });
+          } else {
+              alert("Veuillez valider le CAPTCHA.");
+          }
+          });
+
+      // Redirige vers le formulaire
+      function redirigerVers() {
+        switch (window.langue) {
+          case "fr":
+            redirigerVersFormulaire("https://docs.google.com/forms/d/e/1FAIpQLSemgLCNqPeFHSxJ1MYEJaQXKPstpPzZP83grGraWSYMxXVsdg/viewform?usp=dialog");
+            break;
+          case "en":
+            redirigerVersFormulaire("https://docs.google.com/forms/d/e/1FAIpQLSfVnp26DoTPZx9CioLSz14-MI-vdjxVNnYKlr368PlIeOVaJQ/viewform?usp=dialog");
+            break;
+          }
+        }
+
+      // Charge tout au chargement de la page
+      document.addEventListener('DOMContentLoaded', function() {
+        chargerDonnees();
+      });
+
+      function redirigerVersFormulaire(form) {
+          window.open(form);
+        }
+
+    </script>
+  </body>
 </html>
