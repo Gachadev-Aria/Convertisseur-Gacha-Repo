@@ -41,7 +41,6 @@ def create_app():
         'default-src': "'self'",
         'script-src': [
             "'self'",
-            "'unsafe-inline'", 
             "https://cdn.jsdelivr.net",
             "https://www.google.com",
             "https://www.gstatic.com",
@@ -54,7 +53,6 @@ def create_app():
         ],
         'style-src': [
             "'self'", 
-            "'unsafe-inline'",
             "https://www.google.com",
             "https://fonts.googleapis.com"
         ],
@@ -84,8 +82,6 @@ def create_app():
             'microphone': "'none'",
             'camera': "'none'",
         }
-
-
     )
     
     CORS(appli)  # Active les CORS pour toutes les routes
