@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+
+Contact: aria.and.idriss@gmail.com
+License: https://github.com/Gachadev-Aria/Convertisseur-Gacha-Repo/blob/main/LICENSE
+Sitemap: https://convertisseur-codes-gacha.onrender.com/sitemap.xml

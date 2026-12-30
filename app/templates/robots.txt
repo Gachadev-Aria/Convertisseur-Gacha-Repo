@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://convertisseur-codes-gacha.onrender.com/sitemap.xml
