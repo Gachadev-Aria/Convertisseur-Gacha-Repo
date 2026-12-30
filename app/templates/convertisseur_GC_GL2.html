@@ -1,347 +1,20 @@
 <!doctype html>
-<html lang="fr">
+<html lang="en">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width" />
 	<meta name="csrf-token" content="{{ csrf_token() }}">
 	<meta name="color-scheme" content="light">
     <title id="html">Convertisseur de code GC à GL2</title>
+	<link rel="stylesheet" href="{{ url_for('static', filename='css/GC_GL2.css') }}">
 
 	{% include "favicon.html" %}
 
-    <style>
-		:root {
-			color-scheme: light;
-		}
-		body {
-			font-family: 'Comfortaa', sans-serif;
-			font-size: 20px;
-			color: black;
-			background-color: #DDDDDD;
-			margin: 25px;
-			padding: 0;
-			display: grid;
-		}
-
-		/* footer */
-		footer {
-			background-color: white;
-			text-align: center;
-			min-height: 100px;
-			gap: 5px;
-			padding: 20px 0;
-			display: flex;
-			flex-direction: column;
-			justify-content: center;
-			border-radius: 10px;
-		}
-		#footer {
-			gap: 20px;
-			display: flex;
-			flex-direction: row;
-			justify-content: center;
-		}
-		footer a {
-			color: #6f6f6f;
-			text-decoration: none;
-			margin-top: 5px;
-		}
-		footer small {
-			color: black;
-			text-decoration: none;
-			margin-top: 5px;
-		}
-
-		h1 {
-			font-size: 40px;
-			text-align: center;
-			margin: 0;
-			padding: 20px 0;
-			color: #6f6f6f;
-			text-shadow: 2px 2px 1px black;
-		}
-
-		p,
-		li {
-			line-height: 1.5;
-			letter-spacing: 1px;
-			margin: 5px 0;
-		}	
-
-		* {
-			box-sizing: border-box;
-		}
-		
-		#codeInput {
-			width: 100%;
-			max-width: 700px;
-			max-height: 170px;
-			padding: 10px;
-			font-family: 'Comfortaa', sans-serif;
-			font-size: 16px;
-			border-radius: 5px;
-			border: 1px solid #cccccc;
-			box-sizing: border-box;
-			background-color: #f8f8f8;
-		}
-			
-		#resultat1Textarea,
-		#resultat2Textarea,
-		#resultat3Textarea {
-			width: 100%;
-			max-width: 700px;
-			padding: 10px;
-			font-family: 'Comfortaa', sans-serif;
-			font-size: 16px;
-			border-radius: 5px;
-			border: 1px solid #cccccc;
-			box-sizing: border-box;
-			background-color: #f8f8f8;
-		}
-			
-		img {
-			display: block;
-			margin: 0 auto;
-			max-width: 100%;
-		}
-		input {
-			margin: 0.2rem;
-		}
-		
-		.conteneur-parent {
-			display: flex;
-			gap: 25px;
-			margin-top: 10px;
-			font-size: 17px;
-			flex-wrap: wrap; /* Permet aux éléments de s'empiler sur mobile */
-		}
-		.conteneur-gauche, .conteneur-droit {
-			flex: 1;
-			min-width: 300px; /* Largeur minimale pour éviter que les conteneurs soient trop étroits */
-			display: flex;
-			flex-direction: column;
-			row-gap: 5px;
-			text-align: left;
-			max-height: 700px;
-		}
-		
-		.navbar {
-		    display: flex;
-		    justify-content: space-between;
-		    align-items: center;
-		    padding: 10px 20px;
-		    flex-wrap: wrap; /* Permet au contenu de s'enrouler */
-		}
-		.barform {
-		    display: flex;
-		    justify-content: space-between;
-		    align-items: center;
-			padding: 5px;
-			width: 100%;
-			gap: 3px;
-		}
-
-		#probleme {
-			display: grid;
-			text-align: center;
-			padding: 20px;
-			gap: 6px;
-			border: solid;
-			border-radius: 2em;
-			border-width: 2px;
-			margin: 20px;
-			place-self: center;
-		}
-
-		#titre {
-		    font-size: 32px;
-		    margin: 0;
-		    white-space: normal; 
-		    text-align: center; 
-		    width: 100%;
-		}
-		
-		.title {
-            text-align: center;
-            flex-grow: 1;
-        }
-
-		.langue {
-            position: relative;
-            display: inline-block;
-			max-width: 100px;
-        }
-		
-		.conteneur-haut {
-			max-width: 1600px;
-			margin-bottom: 20px;
-			font-size: 16px;
-		}
-
-		.conteneur {
-			display: grid;
-		}
-		
-		#button1,
-		#button2,
-		#button3,
-		#button4,
-		#buttoninfo,
-		#retour,
-		#form {
-			background-color: #6f6f6f;
-			border: none;
-			padding: 10px 20px;
-			font-family: 'Comfortaa', sans-serif;
-			font-size: 16px;
-			border-radius: 5px;
-			cursor: pointer;
-			margin-top: 5px;
-			width: fit-content;
-
-		}
-		#form {
-			place-self: center;
-		}
-
-		#buttoninfo:hover,
-		#button1:hover,
-		#button2:hover,
-		#button3:hover,
-		#button4:hover,
-		#form:hover {
-			background-color: #585858;
-		}
-		
-		.form-horizontal {
-			display: flex;
-			flex-wrap: wrap;
-			gap: 25px;
-			align-items: center;
-		}
-		fieldset {
-			border-radius: 0.5rem;
-			border-color: black;
-    		border-width: thin;
-		}
-
-		/* Conteneur de chaque question */
-		.question-container {
-			display: flex;
-			flex-direction: column;
-			gap: 1px;
-			max-width: 305px;
-		}	
-		#custom_pose,
-		#pronoms {
-			width: 100%;
-			max-width: 100px;
-			padding: 3px;
-			font-family: 'Comfortaa', sans-serif;
-			font-size: 16px;
-			border-radius: 5px;
-			border: 1px solid #cccccc;
-			background-color: white;
-			}
-		
-		select {
-            padding: 8px;
-            font-size: 16px;
-            border-radius: 4px;
-            border: 1px solid #ccc;
-			font-family: 'Comfortaa', sans-serif;
-			background-color: #f8f8f8;
-        }
-
-		#stepCounter {
-			text-align: center;
-			color: black
-		}
-
-		.boutons-gauche {
-			display: flex;
-			gap: 10px; /* Espace entre button1 et buttoninfo */
-			align-items: center;
-		}
-
-		/* Style pour mobile */
-		@media (max-width: 768px) {
-		    .navbar {
-		        flex-direction: row;
-		        padding: 10px;
-		        text-align: center;
-		    }
-			.barform {
-				display: contents;
-			}
-		
-		    #titre {
-		        font-size: 18px;
-		    }
-			#probleme {
-		        font-size: 16px;
-		    }
-		
-		    #langue-select {
-		        width: 100%;
-		        margin-top: 10px;
-		        font-size: 16px;
-		    }
-
-			.modal-content {
-				max-width: 600px;
-			}
-
-			.question-container {
-				align-items: center;
-				text-align: center;
-				max-width: max-content;
-				font-size: 17px;
-				flex-direction: row;
-				gap: 8px;
-			}
-
-			#caracteristique {
-				text-align: center;
-			}
-
-			.form-horizontal {
-				text-align: center;
-				gap: 15px;
-				display: grid;
-				place-items: center;
-			}
-
-			.conteneur-parent {
-				flex-direction: column; /* Empile les conteneurs verticalement */
-			}
-
-			.conteneur-gauche, .conteneur-droit {
-				max-width: 100%; /* Prend toute la largeur sur mobile */
-				margin-right: 0;
-				margin-left: 0;
-			}
-
-			/* Boutons côte à côte dans conteneur-gauche */
-			.boutons-gauche {
-				flex-wrap: wrap; /* Permet aux boutons de s'empiler si pas assez de place */
-			}
-
-			/* Réduit la taille des textarea sur mobile */
-			textarea {
-				font-size: 16px; /* Taille de police adaptée */
-			}
-
-			#formOptions {
-				justify-content: center; /* Centre le formulaire sur mobile */
-			}
-				}		
-    </style>
   </head>
 
   <body>
 	<div class="navbar">
-		<button id="retour" onclick="redirigerACCUEIL()">←</button>
+		<button id="retour">←</button>
 		<div class="title">		
 			<h1 id="titre">Convertisseur de code Gacha Club à Gacha Life 2</h1>
 		</div>	
@@ -454,34 +127,34 @@
 
 			<!-- Boutons côte à côte -->
 			<div class="boutons-gauche">
-				<button id="button1" onclick="convertirCode()">Convertir le code</button>
+				<button id="button1">Convertir le code</button>
 				<!-- <button id="buttoninfo">?</button> -->
 			</div>
 
 			<p id="rapport">Rapport sur la conversion:</p>
 			<textarea id="resultat3Textarea" rows="8" readonly></textarea>
-			<button id="button3" onclick="copierResultat('resultat3Textarea')">Copier</button>
+			<button id="button3">Copier</button>
 		</div>
 
 		<div class="conteneur-droit">
 			<p id="CodeGL2">Code Gacha Life 2:</p>
 			<textarea id="resultat1Textarea" rows="11" readonly></textarea>
-			<button id="button2" onclick="copierResultat('resultat1Textarea')">Copier</button>
+			<button id="button2">Copier</button>
 			<p id="code_poseGL2">Code Gacha Life 2 de la custom pose:</p>
 			<textarea id="resultat2Textarea" rows="3" readonly></textarea>
-			<button id="button4" onclick="copierResultat('resultat2Textarea')">Copier</button>
+			<button id="button4">Copier</button>
 		</div>
 	</div>
 
 	<div class="conteneur">
 		<div id="probleme">
 			<p id="explications">Un souci avec la conversion ?</br>Remplis ce formulaire !</p>
-			<button id="form" onclick="redirigerCAPTCHA()">Formulaire</button>
+			<button id="form">Formulaire</button>
 		</div>
 	</div>
-	
 	<script src="{{ url_for('static', filename='js/GC_GL2.js') }}"></script>
-    {% include "footer.html" %}	
+
+    {% include "footer.html" %}
 
   </body>
   
