@@ -325,7 +325,15 @@ def verify_recaptcha():
         return jsonify({"success": True})
     else:
         return jsonify({"success": False, "error": "CAPTCHA invalide"}), 400
-    
+
+@main_bp.route("/sitemap.xml")
+def sitemap():
+    return render_template("sitemap.xml")
+
+@main_bp.route("/robots.txt")
+def robots():
+    return render_template("robots.txt")
+
 @main_bp.errorhandler(429)
 def ratelimit_handler(e):
     return jsonify({
