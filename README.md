@@ -1,4 +1,4 @@
-# v0-14-1-beta
+# v0-14-2-beta
 
 # En français
 - [README](https://github.com/Gachadev-Aria/Convertisseur-Gacha/blob/main/FR/README.fr.md)
