@@ -1,0 +1,305 @@
+:root {
+    color-scheme: light;
+    --primary-color: #DDDDDD;
+    --secondary-color: #6f6f6f;
+    --tertiary-color: #fcfcfc;
+}
+body {
+    font-family: 'Comfortaa', sans-serif;
+    font-size: 20px;
+    color: black;
+    background-color: var(--primary-color);
+    margin: 25px;
+    padding: 0;
+    display: grid;
+}
+
+/* footer */
+footer {
+    background-color: var(--tertiary-color);
+    text-align: center;
+    min-height: 100px;
+    gap: 5px;
+    padding: 20px 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    border-radius: 10px;
+}
+#footer {
+    gap: 20px;
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+}
+footer a {
+    color: var(--secondary-color);
+    text-decoration: none;
+    margin-top: 5px;
+}
+footer small {
+    color: black;
+    text-decoration: none;
+    margin-top: 5px;
+}
+
+h1 {
+    font-size: 40px;
+    text-align: center;
+    margin: 0;
+    padding: 20px 0;
+    color: var(--secondary-color);
+    text-shadow: 2px 2px 1px black;
+}
+
+p,
+li {
+    line-height: 1.5;
+    letter-spacing: 1px;
+    margin: 5px 0;
+}	
+
+* {
+    box-sizing: border-box;
+}
+textarea {
+    width: 100%;
+    border: 1px solid #cccccc;
+    resize: vertical;
+    background-color: var(--tertiary-color);
+    font-family: 'Comfortaa', sans-serif;
+    border-radius: 5px;
+    font-size: 16px;
+    box-sizing: border-box;
+}
+
+#codeInput {
+    max-width: 700px;
+    max-height: 170px;
+    padding: 10px;
+}
+    
+#resultat1Textarea,
+#resultat2Textarea,
+#resultat3Textarea {
+    max-width: 700px;
+    padding: 10px;
+}
+    
+img {
+    display: block;
+    margin: 0 auto;
+    max-width: 100%;
+}
+input {
+    margin: 0.2rem;
+}
+
+.conteneur-parent {
+    display: flex;
+    gap: 25px;
+    margin-top: 10px;
+    font-size: 17px;
+    flex-wrap: wrap; /* Permet aux éléments de s'empiler sur mobile */
+}
+.conteneur-gauche, .conteneur-droit {
+    flex: 1;
+    min-width: 300px; /* Largeur minimale pour éviter que les conteneurs soient trop étroits */
+    display: flex;
+    flex-direction: column;
+    row-gap: 5px;
+    text-align: left;
+    max-height: 700px;
+}
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 20px;
+    flex-wrap: wrap; /* Permet au contenu de s'enrouler */
+}
+.barform {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 5px;
+    width: 100%;
+    gap: 3px;
+}
+
+#probleme {
+    display: grid;
+    text-align: center;
+    padding: 20px;
+    gap: 6px;
+    border: solid;
+    border-radius: 2em;
+    border-width: 2px;
+    margin: 20px;
+    place-self: center;
+}
+
+#titre {
+    font-size: 32px;
+    margin: 0;
+    white-space: normal; 
+    text-align: center; 
+    width: 100%;
+}
+
+.title {
+    text-align: center;
+    flex-grow: 1;
+}
+
+.langue {
+    position: relative;
+    display: inline-block;
+    max-width: 100px;
+}
+
+.conteneur-haut {
+    max-width: 1600px;
+    margin-bottom: 20px;
+    font-size: 16px;
+}
+
+.conteneur {
+    display: grid;
+}
+
+#button1,
+#button2,
+#button3,
+#button4,
+#buttoninfo,
+#retour,
+#form {
+    background-color: var(--secondary-color);
+    border: none;
+    padding: 10px 20px;
+    font-family: 'Comfortaa', sans-serif;
+    font-size: 16px;
+    border-radius: 5px;
+    cursor: pointer;
+    margin-top: 5px;
+    width: fit-content;
+
+}
+#form {
+    place-self: center;
+}
+
+.form-horizontal {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 25px;
+    align-items: center;
+}
+fieldset {
+    border-radius: 0.5rem;
+    border-color: black;
+    border-width: thin;
+}
+
+/* Conteneur de chaque question */
+.question-container {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+    max-width: 305px;
+}	
+#custom_pose,
+#pronoms {
+    max-width: 100px;
+    padding: 3px;
+    }
+
+select {
+    padding: 8px;
+    font-size: 16px;
+    border-radius: 4px;
+    border: 1px solid #ccc;
+    font-family: 'Comfortaa', sans-serif;
+    background-color: #f8f8f8;
+}
+
+.boutons-gauche {
+    display: flex;
+    gap: 10px; /* Espace entre button1 et buttoninfo */
+    align-items: center;
+}
+
+/* Style pour mobile */
+@media (max-width: 768px) {
+    .navbar {
+        flex-direction: row;
+        padding: 10px;
+        text-align: center;
+    }
+    .barform {
+        display: contents;
+    }
+
+    #titre {
+        font-size: 18px;
+    }
+    #probleme {
+        font-size: 16px;
+    }
+
+    #langue-select {
+        width: 100%;
+        margin-top: 10px;
+        font-size: 16px;
+    }
+
+    .modal-content {
+        max-width: 600px;
+    }
+
+    .question-container {
+        align-items: center;
+        text-align: center;
+        max-width: max-content;
+        font-size: 17px;
+        flex-direction: row;
+        gap: 8px;
+    }
+
+    #caracteristique {
+        text-align: center;
+    }
+
+    .form-horizontal {
+        text-align: center;
+        gap: 15px;
+        display: grid;
+        place-items: center;
+    }
+
+    .conteneur-parent {
+        flex-direction: column; /* Empile les conteneurs verticalement */
+    }
+
+    .conteneur-gauche, .conteneur-droit {
+        max-width: 100%; /* Prend toute la largeur sur mobile */
+        margin-right: 0;
+        margin-left: 0;
+    }
+
+    /* Boutons côte à côte dans conteneur-gauche */
+    .boutons-gauche {
+        flex-wrap: wrap; /* Permet aux boutons de s'empiler si pas assez de place */
+    }
+
+    /* Réduit la taille des textarea sur mobile */
+    textarea {
+        font-size: 16px; /* Taille de police adaptée */
+    }
+
+    #formOptions {
+        justify-content: center; /* Centre le formulaire sur mobile */
+    }
+}		

@@ -1,0 +1,234 @@
+:root {
+    color-scheme: light;
+    --primary-color: #272727;
+    --secondary-color: white;
+}
+body {
+    font-family: 'Comfortaa', sans-serif;
+    font-size: 20px;
+    color: white;
+    background-color: var(--primary-color);
+    margin: 25px;
+    padding: 0;
+}
+
+/* footer */
+footer {
+    background-color: var(--secondary-color);
+    text-align: center;
+    min-height: 100px;
+    gap: 5px;
+    padding: 20px 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    border-radius: 10px;
+}
+#footer {
+    gap: 20px;
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+}
+footer a, footer small {
+    color: var(--primary-color);
+    text-decoration: none;
+    margin-top: 5px;
+}
+
+h1 {
+    font-size: 40px;
+    text-align: center;
+    margin: 0;
+    padding: 20px 0;
+    text-shadow: 3px 3px 1px black;
+}
+
+h2,
+h5 {
+    text-align: center;
+}
+
+#button1,
+#button2,
+#button3,
+#button4,
+#button5 {
+    width: 300px;
+    height: 300px;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 5px;
+    cursor: pointer;
+    margin-top: 5px;
+    background-size: cover;
+}
+#button1 {
+    animation: changeImage1 7s infinite;
+    transition: opacity 0.5s ease;
+}
+#button2 {
+    background-image: url('../boutons/GCGL2.png');
+}
+#button3 {
+    background-image: url('../boutons/GLGL2.png');
+}
+#button4 {
+    animation: changeImage4 7s infinite;
+    transition: opacity 0.5s ease;
+}
+#button5 {
+    background-image: url('../boutons/GLG....png');
+}
+@keyframes changeImage1 {
+0% {
+    background-image: url('../boutons/GLGC.png')
+}
+50% {
+    background-image: url('../boutons/GLGC.png')
+}
+100% {
+    background-image: url('../boutons/GLGC.png')
+}
+}
+@keyframes changeImage4 {
+0% {
+    background-image: url('../boutons/GCG....png')
+}
+50% {
+    background-image: url('../boutons/GCG....png')
+}
+100% {
+    background-image: url('../boutons/GCG....png')
+}
+}
+
+p,
+li {
+    line-height: 1.5;
+    letter-spacing: 1px;
+    text-align: center;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+input {
+    margin: 0.2rem;
+}
+
+#navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 20px;
+    flex-wrap: wrap;
+    gap: 40px;
+}
+
+.navbar {
+    display: flex;
+    align-items: center;
+    padding: 10px 20px;
+    flex-wrap: nowrap;
+    gap: clamp(2px, 2vw, 35px);
+    place-self: center;
+}
+
+#titre {
+    font-size: 32px;
+    margin: 0;
+    white-space: normal; 
+    text-align: center;
+    width: 100%;
+}
+
+.title {
+    text-align: center;
+    flex-grow: 1;
+}
+
+.langue {
+    position: relative;
+    display: inline-block;
+    max-width: 100px;
+}
+    
+.pack {
+    display: flex;
+    gap: 200px; /* Espace entre les boutons */
+    margin-top: 110px;
+    margin-bottom: 110px;
+    justify-content: center;
+}
+
+select {
+    padding: 8px;
+    font-size: 16px;
+    border-radius: 4px;
+    border: 1px solid #ccc;
+    font-family: 'Comfortaa', sans-serif;
+}
+
+/* Style pour mobile */
+@media (max-width: 768px) {
+    .navbar {
+        flex-direction: column;
+        padding: 10px;
+        text-align: center;
+        gap: 20px;
+    }
+
+    #navbar {
+        gap: 10px;
+    }
+    #titre {
+        font-size: 18px; 
+    }
+
+    #langue-select {
+        width: 100%;
+        margin-top: 10px;
+        font-size: 16px;
+    }
+    #button1,
+    #button2,
+    #button3,
+    #button4,
+    #button5 {
+        height: 150px;
+    }
+
+    @keyframes changeImage1 {
+        0% {
+            background-image: url('../boutons/GLGC-t.png')
+        }
+        50% {
+            background-image: url('../boutons/GLGC-t.png')
+        }
+        100% {
+            background-image: url('../boutons/GLGC-t.png')
+        }
+    }
+    #button2 {
+        background-image: url('../boutons/GCGL2-t.png');
+    }
+    #button3 {
+        background-image: url('../boutons/GLGL2-t.png');
+    }
+    @keyframes changeImage4 {
+        0% {
+            background-image: url('../boutons/GCG...-t.png')
+        }
+        50% {
+            background-image: url('../boutons/GCG...-t.png')
+        }
+        100% {
+            background-image: url('../boutons/GCG...-t.png')
+        }
+    }
+    #button5 {
+        background-image: url('../boutons/GLG...-t.png');
+    }
+}
