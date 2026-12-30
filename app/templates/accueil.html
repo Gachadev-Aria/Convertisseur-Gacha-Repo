@@ -4,249 +4,20 @@
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width" />
 		<meta name="color-scheme" content="light">
+		<meta name="description" content="Free converter to export OCs between Gacha Life, Gacha Club, Gacha Life 2 and Gacha Nebula">
+  		<meta name="author" content="°Gach-Aria°">
+		<meta property="og:title" content="Gacha Internal Codes Gacha">
+		<meta property="og:site_name" content="Gacha Internal Codes Gacha">
+		<meta property="og:description" content="This website can let you export you OCs more easily ! ">
+		<meta property="og:image" content="https://convertisseur-codes-gacha.onrender.com/static/favicon/web-app-manifest-512x512.png">
+		<meta property="og:url" content="https://convertisseur-codes-gacha.onrender.com/">
+		<meta property="og:type" content="website">
+		<link rel="canonical" href="https://convertisseur-codes-gacha.onrender.com/">
+
 		<title id="html">Convertisseurs de codes internes Gacha</title>
+		<link rel="stylesheet" href="{{ url_for('static', filename='css/accueil.css') }}">
 
 		{% include "favicon.html" %}
-
-		<style>
-			:root {
-				color-scheme: light;
-			}
-			body {
-				font-family: 'Comfortaa', sans-serif;
-				font-size: 20px;
-				color: white;
-				background-color: #272727;
-				margin: 25px;
-				padding: 0;
-			}
-
-			/* footer */
-			footer {
-				background-color: white;
-				text-align: center;
-				min-height: 100px;
-				gap: 5px;
-				padding: 20px 0;
-				display: flex;
-				flex-direction: column;
-				justify-content: center;
-				border-radius: 10px;
-			}
-			#footer {
-				gap: 20px;
-				display: flex;
-				flex-direction: row;
-				justify-content: center;
-			}
-			footer a, footer small {
-				color: #272727;
-				text-decoration: none;
-				margin-top: 5px;
-			}
-
-			h1 {
-				font-size: 40px;
-				text-align: center;
-				margin: 0;
-				padding: 20px 0;
-				text-shadow: 3px 3px 1px #000000;
-			}
-
-			h2,
-			h5 {
-				text-align: center;
-			}
-
-			#button1,
-			#button2,
-			#button3,
-			#button4,
-			#button5 {
-				width: 300px;
-				height: 300px;
-				border: none;
-				padding: 10px 20px;
-				border-radius: 5px;
-				cursor: pointer;
-				margin-top: 5px;
-				background-size: cover;
-			}
-			#button1 {
-				animation: changeImage1 7s infinite;
-				transition: opacity 0.5s ease;
-			}
-			#button2 {
-				background-image: url('../static/boutons/GCGL2.png');
-			}
-			#button3 {
-				background-image: url('../static/boutons/GLGL2.png');
-			}
-			#button4 {
-				animation: changeImage4 7s infinite;
-				transition: opacity 0.5s ease;
-			}
-			#button5 {
-				background-image: url('../static/boutons/GLG....png');
-			}
-			@keyframes changeImage1 {
-			0% {
-				background-image: url('../static/boutons/GLGC.png')
-			}
-			50% {
-				background-image: url('../static/boutons/GLGC.png')
-			}
-			100% {
-				background-image: url('../static/boutons/GLGC.png')
-			}
-			}
-			@keyframes changeImage4 {
-			0% {
-				background-image: url('../static/boutons/GCG....png')
-			}
-			50% {
-				background-image: url('../static/boutons/GCG....png')
-			}
-			100% {
-				background-image: url('../static/boutons/GCG....png')
-			}
-			}
-
-			p,
-			li {
-				line-height: 1.5;
-				letter-spacing: 1px;
-				text-align: center;
-			}
-
-			* {
-				box-sizing: border-box;
-			}
-
-			input {
-				margin: 0.2rem;
-			}
-	
-			#navbar {
-				display: flex;
-				justify-content: space-between;
-				align-items: center;
-				padding: 10px 20px;
-				flex-wrap: wrap;
-				gap: 40px;
-			}
-
-			.navbar {
-				display: flex;
-				align-items: center;
-				padding: 10px 20px;
-				flex-wrap: nowrap;
-				gap: clamp(2px, 2vw, 35px);
-				place-self: center;
-			}
-			
-			#titre {
-				font-size: 32px;
-				margin: 0;
-				white-space: normal; 
-				text-align: center;
-				width: 100%;
-			}
-			
-			.title {
-				text-align: center;
-				flex-grow: 1;
-			}
-
-			.langue {
-				position: relative;
-				display: inline-block;
-				max-width: 100px;
-			}
-				
-			.pack {
-				display: flex;
-				gap: 200px; /* Espace entre les boutons */
-				margin-top: 110px;
-				margin-bottom: 110px;
-				justify-content: center;
-			}
-
-			button:hover {
-				background-color: #b8b5f0;
-			}
-
-			select {
-				padding: 8px;
-				font-size: 16px;
-				border-radius: 4px;
-				border: 1px solid #ccc;
-				font-family: 'Comfortaa', sans-serif;
-			}
-
-			/* Style pour mobile */
-			@media (max-width: 768px) {
-				.navbar {
-					flex-direction: column;
-					padding: 10px;
-					text-align: center;
-					gap: 20px;
-				}
-
-				#navbar {
-					gap: 10px;
-				}
-				#titre {
-					font-size: 18px; 
-				}
-			
-				#langue-select {
-					width: 100%;
-					margin-top: 10px;
-					font-size: 16px;
-				}
-				#button1,
-				#button2,
-				#button3,
-				#button4,
-				#button5 {
-					height: 150px;
-					}
-
-				@keyframes changeImage1 {
-					0% {
-						background-image: url('../static/boutons/GLGC-t.png')
-					}
-					50% {
-						background-image: url('../static/boutons/GLGC-t.png')
-					}
-					100% {
-						background-image: url('../static/boutons/GLGC-t.png')
-					}
-				}
-				#button2 {
-					background-image: url('../static/boutons/GCGL2-t.png');
-				}
-				#button3 {
-					background-image: url('../static/boutons/GLGL2-t.png');
-				}
-				@keyframes changeImage4 {
-					0% {
-						background-image: url('../static/boutons/GCG...-t.png')
-					}
-					50% {
-						background-image: url('../static/boutons/GCG...-t.png')
-					}
-					100% {
-						background-image: url('../static/boutons/GCG...-t.png')
-					}
-				}
-				#button5 {
-					background-image: url('../static/boutons/GLG...-t.png');
-				}
-			}
-
-		</style>
   
 	</head>
 
@@ -259,19 +30,20 @@
 	</div>
 
 	<div class="navbar">
-		<button type="button" id="button1" onclick="rediriger_GL_GC()"></button>
-		<button type="button" id="button2" onclick="rediriger_GC_GL2()"></button>
+		<button type="button" id="button1"></button>
+		<button type="button" id="button2"></button>
 		<button type="button" id="button3"></button>
 	</div>
 
 	<div class="navbar">
-		<button type="button" id="button4" onclick="rediriger_GC_GN()"></button>
-		<button type="button" id="button5" onclick="rediriger_GL_GN()"></button>
+		<button type="button" id="button4"></button>
+		<button type="button" id="button5"></button>
 	</div>
 
 	<div class="navbar">
 	</div>
 		<script src="{{ url_for('static', filename='js/accueil.js') }}"></script>
+
     {% include "footer.html" %}
 	
   </body>
