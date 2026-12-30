@@ -33,7 +33,7 @@ def create_app():
     )
     Talisman(
     appli,
-    force_https=False,
+    force_https=True,
     strict_transport_security=True,
     strict_transport_security_max_age=31536000,
     strict_transport_security_include_subdomains=True,
@@ -53,7 +53,8 @@ def create_app():
             "https://recaptcha.google.com"
         ],
         'style-src': [
-            "'self'", #"'unsafe-inline'",
+            "'self'", 
+            "'unsafe-inline'",
             "https://www.google.com",
             "https://fonts.googleapis.com"
         ],
