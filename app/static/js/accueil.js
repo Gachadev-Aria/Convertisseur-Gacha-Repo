@@ -1,18 +1,17 @@
-function rediriger_GC_GL2() {
-    window.location.href = 'GC_GL2';
+const dico = new Map()
+dico.set("button1", 'GL_GC') 
+dico.set("button2", 'GC_GL2') 
+dico.set("button3", 'GL_GL2') 
+dico.set("button4", 'GC_GN') 
+dico.set("button5", 'GL_GN')
+
+for (const [button, chemin] of dico) {
+    console.log(chemin)
+    document.getElementById(button).addEventListener("click", function() {
+        window.location.href = chemin;
+    });
 };
-function rediriger_GL_GC() {
-    window.location.href = 'GL_GC';
-};
-function rediriger_GL_GL2() {
-    window.location.href = 'GL_GL2';
-};
-function rediriger_GC_GN() {
-    window.location.href = 'GC_GN';
-};
-function rediriger_GL_GN() {
-    window.location.href = 'GL_GN';
-};
+
 document.addEventListener('DOMContentLoaded', async function() {
     try {
         const response = await fetch('../static/pages/accueil.json');

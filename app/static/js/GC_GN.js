@@ -1,10 +1,3 @@
-function redirigerACCUEIL() {
-    window.location.href = '/'
-}
-function redirigerCAPTCHA() {
-    window.location.href = '/captcha'
-}
-
 document.addEventListener('DOMContentLoaded', async function() {
     try {
         const response1 = await fetch('../static/pages/gc_gn.json');
@@ -186,4 +179,18 @@ async function convertirCode() {
     };
 };
 
-
+document.getElementById("retour").addEventListener("click", function() {
+    window.location.href = '/';
+});
+document.getElementById("form").addEventListener("click", function() {
+    window.location.href = '/captcha';
+});
+document.getElementById("button1").addEventListener("click", function() {
+    convertirCode();
+});
+document.getElementById("button2").addEventListener("click", function() {
+    copierResultat('resultat1Textarea');
+});
+document.getElementById("button3").addEventListener("click", function() {
+    copierResultat('resultat3Textarea');
+});

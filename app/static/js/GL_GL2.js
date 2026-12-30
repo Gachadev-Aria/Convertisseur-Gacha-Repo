@@ -1,10 +1,3 @@
-function redirigerACCUEIL() {
-    window.location.href = '/';
-}
-function redirigerCAPTCHA() {
-    window.location.href = '/captcha';
-}
-
 document.addEventListener('DOMContentLoaded', async function() {
     try {
         const response1 = await fetch('../static/pages/gl_gl2.json');
@@ -242,3 +235,22 @@ async function convertirCode() {
         document.getElementById("resultat3Textarea").value = resultat3Textarea.trim();
     };
 };
+
+document.getElementById("retour").addEventListener("click", function() {
+    window.location.href = '/';
+});
+document.getElementById("form").addEventListener("click", function() {
+    window.location.href = '/captcha';
+});
+document.getElementById("button1").addEventListener("click", function() {
+    convertirCode();
+});
+document.getElementById("button2").addEventListener("click", function() {
+    copierResultat('resultat1Textarea');
+});
+document.getElementById("button3").addEventListener("click", function() {
+    copierResultat('resultat3Textarea');
+});
+document.getElementById("button4").addEventListener("click", function() {
+    copierResultat('resultat2Textarea');
+});
