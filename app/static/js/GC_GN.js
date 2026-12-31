@@ -63,6 +63,9 @@ function appliquerLangue(langue) {
     document.getElementById("qpronoms").innerHTML = trad.qpronoms;
     document.getElementById("qgenre").innerHTML = trad.qgenre;
     document.getElementById("qsexualité").innerHTML = trad.qsexualité;
+    document.getElementById("cgu").innerHTML = trad.cgu;
+    document.getElementById("cred").innerHTML = trad.cred;
+    document.getElementById("home").innerHTML = trad.home;
     
     window.traductionsActuelles = trad; // Stocke les traductions actuelles dans une variable globale
     localStorage.setItem('userLanguage', langue);
@@ -76,13 +79,12 @@ function initialiserLangue() {
     appliquerLangue(langue);
 }
 
-// Fonction pour changer la langue
-function changerLangue() {
+document.getElementById("langue-select").addEventListener("click", function() {
     const select = document.getElementById("langue-select");
     const langue = select.value;
     localStorage.setItem("langue", langue);
     appliquerLangue(langue);
-}
+});
 
 function copierResultat(textareaId) {
     const textarea = document.getElementById(textareaId);

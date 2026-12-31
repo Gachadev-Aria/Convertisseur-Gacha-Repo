@@ -86,7 +86,10 @@ function appliquerLangue(langue) {
         `<input type="checkbox" name="shadow" value="oui" checked> ${trad.oui}`;
     document.getElementById("qhair").innerHTML = trad.qhair
     document.getElementById("hair").innerHTML =
-        `<input type="checkbox" name="hair" value="oui"> ${trad.oui}`;				
+        `<input type="checkbox" name="hair" value="oui"> ${trad.oui}`;	
+    document.getElementById("cgu").innerHTML = trad.cgu;
+    document.getElementById("cred").innerHTML = trad.cred;
+    document.getElementById("home").innerHTML = trad.home;		
         
     window.traductionsActuelles = trad; // Stocke les traductions actuelles dans une variable globale
     localStorage.setItem('userLanguage', langue);
@@ -100,13 +103,12 @@ function initialiserLangue() {
     appliquerLangue(langue);
 };
 
-// Fonction pour changer la langue
-function changerLangue() {
+document.getElementById("langue-select").addEventListener("click", function() {
     const select = document.getElementById("langue-select");
     const langue = select.value;
     localStorage.setItem("langue", langue);
     appliquerLangue(langue);
-};
+});
 
 function copierResultat(textareaId) {
     const textarea = document.getElementById(textareaId);

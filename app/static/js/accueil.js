@@ -12,6 +12,7 @@ for (const [button, chemin] of dico) {
     });
 };
 
+
 document.addEventListener('DOMContentLoaded', async function() {
     try {
         const response = await fetch('../static/pages/accueil.json');
@@ -25,7 +26,7 @@ document.addEventListener('DOMContentLoaded', async function() {
         console.error("Erreur lors du chargement du JSON :", error);
     };
 
-    window.langueActuelle = "fr"; // Valeur par défaut
+    window.langueActuelle = "en"; // Valeur par défaut
     window.traductionsActuelles = {}; // Initialise aussi traductionsActuelles
 
     chargerTraductions();
@@ -33,11 +34,11 @@ document.addEventListener('DOMContentLoaded', async function() {
 
 async function chargerTraductions() {
     try {
-        const langue = localStorage.getItem("langue") || "fr";
+        const langue = localStorage.getItem("langue") || "en";
         window.langueActuelle = langue;
         if (!window.accueil || !window.accueil[langue]) {
-            console.error("window.accueil ou window.accueil[langue] est undefined !");
-            window.langueActuelle = "fr";
+            console.error("window.accueil ou window.accueil[langue] n'est pas défini !");
+            window.langueActuelle = "en";
             initialiserLangue();
         } else {
             window.langueActuelle = langue;
@@ -45,18 +46,21 @@ async function chargerTraductions() {
         };
     } catch (error) {
         console.error("Erreur :", error);
-        window.langueActuelle = "fr";
+        window.langueActuelle = "en";
         initialiserLangue();
     };	
 };
 
 // Fonction pour appliquer la langue
 function appliquerLangue(langue) {
-    const trad = window.accueil[langue] || window.accueil.fr;
+    const trad = window.accueil[langue] || window.accueil.en;
     window.traductionsActuelles = trad;
     
     document.getElementById("titre").innerHTML = trad.titre
-    document.title = trad.html
+    document.title = trad.html;
+    document.getElementById("cgu").innerHTML = trad.cgu;
+    document.getElementById("cred").innerHTML = trad.cred;
+    document.getElementById("home").innerHTML = trad.home;
     
     window.traductionsActuelles = trad;
     localStorage.setItem('userLanguage', langue);
@@ -70,10 +74,10 @@ function initialiserLangue() {
     appliquerLangue(langue);
 }
 
-// Fonction pour changer la langue
-function changerLangue() {
+// Evenement pour changer la langue
+document.getElementById("langue-select").addEventListener("click", function() {
     const select = document.getElementById("langue-select");
     const langue = select.value;
     localStorage.setItem("langue", langue);
     appliquerLangue(langue);
-}
+});
