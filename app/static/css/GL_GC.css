@@ -41,18 +41,18 @@ footer {
     justify-content: center;
     border-radius: 10px;
 }
-#footer {
-    gap: 20px;
+.part {
+    gap: 15px;
     display: flex;
     flex-direction: row;
     justify-content: center;
 }
-footer small {
+.part small {
     color: black;
     text-decoration: none;
     margin-top: 5px;
 }
-footer a {
+.part a {
     animation: changecolorh1 7s infinite;
     transition: opacity 0.5s ease;
     text-decoration: none;

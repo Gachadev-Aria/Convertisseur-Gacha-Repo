@@ -24,8 +24,8 @@ footer {
     justify-content: center;
     border-radius: 10px;
 }
-#footer {
-    gap: 20px;
+.part {
+    gap: 15px;
     display: flex;
     flex-direction: row;
     justify-content: center;
