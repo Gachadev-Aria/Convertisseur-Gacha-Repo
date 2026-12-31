@@ -1,0 +1,21 @@
+{
+	"fr": {
+		"html": "Crédits et Copyright",
+		"titre1": "Copyright",
+		"c1": "Les icônes de Gacha Life, Gacha Club and Gacha Life 2 appartiennt à leurs propriétaires, Lunime compris. C'est un projet non-officiel.",
+		"titre2": "Crédits",
+		"testeurs": "Testeurs", "UI": "Pour l'UI:", "t1": "Hajar - Amie",
+		"auteurs": "Auteurs", "a1": "<a href='https://www.youtube.com/@Emadow_sokai'>Emadow Lunar</a> - une partie des poses GC -> GL2",
+		"cgu": "CGU", "cred": "Crédits et Copyright", "home": "Accueil"
+		
+	},
+	"en": {
+		"html": "Credits and Copyright",
+		"titre1": "Copyright",
+		"c1": "The icons of Gacha Life, Gacha Club and Gacha Life 2 belong to their respective owners, including Lunime. It's an unofficial project.",
+		"titre2": "Credits",
+		"testeurs": "Testors", "UI": "For the UI:", "t1": "Hajar - Friend",
+		"auteurs": "Authors", "a1": "<a href='https://www.youtube.com/@Emadow_sokai'>Emadow Lunar</a> - a part of the poses GC -> GL2",
+		"cgu": "Terms of use", "cred": "Credits and Copyright", "home": "Home"
+	}
+}

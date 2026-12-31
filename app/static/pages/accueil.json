@@ -1,11 +1,13 @@
 {
 	"fr": {
 		"html": "Convertisseur de codes internes Gacha",
-		"titre": "Convertisseur de codes internes Gacha"
+		"titre": "Convertisseur de codes internes Gacha",
+		"cgu": "CGU", "cred": "Crédits et Copyright", "home": "Accueil"
 		
 	},
 	"en": {
 		"html": "Gacha internal codes converter",
-		"titre": "Gacha internal codes converter"
+		"titre": "Gacha internal codes converter",
+		"cgu": "Terms of use", "cred": "Credits and Copyright", "home": "Home"
 	}
 }

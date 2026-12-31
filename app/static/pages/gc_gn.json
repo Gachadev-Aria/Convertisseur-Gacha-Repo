@@ -14,7 +14,8 @@
 			"oui": "Le code a été copié avec succès !",
 			"erreur": "Erreur lors de la copie"
 		},
-		"explications": "Un souci avec la conversion ?</br>Remplis ce formulaire anonyme !", "form": "Formulaire"
+		"explications": "Un souci avec la conversion ?</br>Remplis ce formulaire anonyme !", "form": "Formulaire",
+		"cgu": "CGU", "cred": "Crédits et Copyright", "home": "Acceuil"
 	},
 	"en": {
 		"html": "Gacha Club/Plus to Gacha Nebula codes converter",
@@ -31,6 +32,7 @@
 			"oui": "The code was copied successfully !",
 			"erreur": "Error when copying."
 		},
-		"explications": "A problem with the conversion ?</br>Fill out this anonymous form !", "form": "Form"
+		"explications": "A problem with the conversion ?</br>Fill out this anonymous form !", "form": "Form",
+		"cgu": "Terms of Use", "cred": "Credits and Copyright", "home": "Home"
 	}
 }
