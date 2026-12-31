@@ -65,6 +65,14 @@ def GL_GN():
 def GL_GL2_2():
     return render_template("convertisseur_GL_GL2.html")
 
+@main_bp.route("/cgu")
+def cgu():
+    return render_template("legal/cgu.html")
+
+@main_bp.route("/credits")
+def credits():
+    return render_template("legal/credits.html")
+
 @main_bp.route("/GC_GL2/convertir-GC-GL2", methods=["POST"])
 @rate_limit("7 per minute")
 def convertirGCGL2():
@@ -325,7 +333,7 @@ def verify_recaptcha():
         return jsonify({"success": True})
     else:
         return jsonify({"success": False, "error": "CAPTCHA invalide"}), 400
-
+    
 @main_bp.route("/sitemap.xml")
 def sitemap():
     return render_template("sitemap.xml")
