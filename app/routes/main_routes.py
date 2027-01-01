@@ -2,7 +2,7 @@
             ### Importations de modules internes et externes ###
 ### ----------------------------------------------------------------------- ###
 
-    # Importations de modules externes
+    # Importations de modules et fonctions externes
 from flask import Blueprint, request, render_template, jsonify, Response
 import requests, os, json
 from dotenv import load_dotenv
@@ -17,29 +17,41 @@ from app.services import RA, GL_GL2_POSES, GC_GL2_POSES, RE
 from app import rate_limit
 
 ### ----------------------------------------------------------------------- ###
-                        ###  Routes principales ###
+                        ### Fonction générique ###
+### ----------------------------------------------------------------------- ###
+
+def download_any(jeu: str) -> Response:
+    """Fonction générique pour le téléchargement d'un fichier txt
+    Args:
+        jeu: nom du jeu en initiale
+    Returns:
+        Response: la reponse à renvoyer pour le téléchargement
+    """
+    data = request.get_json()
+    liste_code = data[f"code{jeu}"].split('|')
+    name_file = liste_code[0]
+
+    reponse = Response(
+        data[f"code{jeu}"],
+        status=200,
+        mimetype="text/plain",
+        headers={"Content-Disposition": f"attachment;filename=code_{name_file}_{jeu}.txt"}
+    )
+    reponse.headers["Access-Control-Expose-Headers"] = "Content-Disposition"
+
+    return reponse
+
+### ----------------------------------------------------------------------- ###
+                                ###  Routes ###
 ### ----------------------------------------------------------------------- ###
 
 main_bp = Blueprint('__main__', __name__)
 load_dotenv()
 
+# Routes principales
 @main_bp.route("/captcha")
 def captcha():
     return render_template("captcha.html")
-
-@main_bp.route('/download')
-def telecharger():
-    name_file = request.get_json()
-    if name_file == "gc_gl2_poses":
-        contenu = json.dumps(GC_GL2_POSES)
-    else:
-        contenu = json.dumps(GL_GL2_POSES)
-
-    return Response(
-        contenu,
-        mimetype="text/plain",
-        headers={"Content-Disposition": f"attachment;filename={name_file}.txt"}
-    )
 
 @main_bp.route("/")
 def index():
@@ -47,23 +59,23 @@ def index():
 
 @main_bp.route("/GC_GL2")
 def GC_GL2():
-    return render_template("convertisseur_GC_GL2.html")
+    return render_template("GC_GL2.html")
 
 @main_bp.route("/GC_GN")
 def GC_GN():
-    return render_template("convertisseur_GC_GN.html")
+    return render_template("GC_GN.html")
 
 @main_bp.route("/GL_GC")
 def GL_GC():
-    return render_template("convertisseur_GL_GC.html") 
+    return render_template("GL_GC.html") 
 
 @main_bp.route("/GL_GN")
 def GL_GN():
-    return render_template("convertisseur_GL_GN.html") 
+    return render_template("GL_GN.html") 
 
 @main_bp.route("/GL_GL2")
 def GL_GL2_2():
-    return render_template("convertisseur_GL_GL2.html")
+    return render_template("GL_GL2.html")
 
 @main_bp.route("/cgu")
 def cgu():
@@ -73,6 +85,7 @@ def cgu():
 def credits():
     return render_template("legal/credits.html")
 
+# Routes de conversion
 @main_bp.route("/GC_GL2/convertir-GC-GL2", methods=["POST"])
 @rate_limit("7 per minute")
 def convertirGCGL2():
@@ -90,19 +103,8 @@ def convertirGCGL2():
 
         data_options = data.get('questions', {})
         options = {
-            "pronouns": data_options.get('pronouns'),
             "ears": data_options.get('ears'),
             "custom_pose": data_options.get('custom_pose'),
-            "l_forearm": data_options.get('l_forearm'),
-            "r_forearm": data_options.get('r_forearm'),
-            "l_arm": data_options.get('l_arm'),
-            "r_arm": data_options.get('r_arm'),
-            "l_thigh": data_options.get('l_thigh'),
-            "r_thigh": data_options.get('r_thigh'),
-            "l_calf": data_options.get('l_calf'),
-            "r_calf": data_options.get('r_calf'),
-            "head": data_options.get('head'),
-            "torso": data_options.get('torso'),
             "blush": data_options.get('blush')
         }
 
@@ -139,15 +141,6 @@ def convertirGLGC():
 
         data_options = data.get('data', {})
         options = {
-            "birthday": data_options.get('birthday'),
-            "age": data_options.get('age'),
-            "quote": data_options.get('quote'),
-            "rarete": data_options.get('rarete'),
-            "creator": data_options.get('creator'),
-            "favcolor": data_options.get('fav_color'),
-            "favfood": data_options.get('favfood'),
-            "location": data_options.get('location'),
-            "element": data_options.get('element'),
             "preset": data_options.get('preset'),
             "chin": data_options.get('chin'),
             "shadow": data_options.get('shadow'),
@@ -311,6 +304,8 @@ def convertirGLGN():
     except Exception as e:
         return jsonify({"status": "error", "error": str(e)}), 500
 
+
+# Route CAPTCHA
 @main_bp.route('/verify-recaptcha', methods=['POST'])
 def verify_recaptcha():
     data = request.get_json()
@@ -333,7 +328,8 @@ def verify_recaptcha():
         return jsonify({"success": True})
     else:
         return jsonify({"success": False, "error": "CAPTCHA invalide"}), 400
-    
+
+# Routes annexes
 @main_bp.route("/sitemap.xml")
 def sitemap():
     return render_template("sitemap.xml")
@@ -341,6 +337,42 @@ def sitemap():
 @main_bp.route("/robots.txt")
 def robots():
     return render_template("robots.txt")
+
+
+# Routes de téléchargement
+@main_bp.route('/download', methods=["POST"])
+def telecharger_fichier():
+    data = request.get_json()
+    name_file = data["type"]
+
+    dico = {"gc_gl2_poses": GC_GL2_POSES, "gl_gl2_poses": GL_GL2_POSES}
+    contenu = json.dumps(dico[name_file], indent=2)
+
+    return Response(
+        contenu,
+        mimetype="application/json",
+        headers={"Content-Disposition": f"attachment;filename={name_file}.json"}
+    )
+
+@main_bp.route('/GC_GL2/download', methods=["POST"])
+def telecharger_GC_GL2():
+    download_any("GL2")
+
+@main_bp.route('/GL_GC/download', methods=["POST"])
+def telecharger_GL_GC():
+    download_any("GC")
+
+@main_bp.route('/GL_GL2/download', methods=["POST"])
+def telecharger_GL_GL2():
+    download_any("GL2")
+
+@main_bp.route('/GC_GN/download', methods=["POST"])
+def telecharger_GC_GN():
+    download_any("GN")
+
+@main_bp.route('/GL_GN/download', methods=["POST"])
+def telecharger_GL_GN():
+    download_any("GN")
 
 @main_bp.errorhandler(429)
 def ratelimit_handler(e):
