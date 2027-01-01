@@ -355,13 +355,10 @@ def fix_hand(h: str, lg: str) -> tuple:
     except Exception as e:
         raise Exception(erreur_fct(lg, fix_hand, e))
 
-def fix_forearms(question_l: str, question_r: str, data_gc: dict[str, str], lg: str) -> tuple:
+def fix_forearms(lg: str) -> tuple:
     """
     Positionne les avant-bras droit et gauche GC dans GL2.
     Args:
-        question_l: "S'il n'a pas l'avant-bras de devant, les vêtements sont-ils présents ?"
-        question_r: "S'il n'a pas l'avant-bras de derrière, les vêtements sont-ils présents ?"
-        data_gc: dictionnaire des données du personnage.
         lg: langue du site web.
     Returns:
         tuple: caractéristiques des avant-bras droit et gauche GL2.
@@ -374,11 +371,6 @@ def fix_forearms(question_l: str, question_r: str, data_gc: dict[str, str], lg: 
     xs_r, ys_r = '-20', '20'
     xskew_r, yskew_r = '0', '0'
 
-    if data_gc.get('display_hand') == '0' and question_l == 'oui':
-        xs_l, ys_l = '0', '0'
-    if data_gc.get('display_back_hand') == '0' and question_r == 'oui':
-        xs_r, ys_r = '0', '0'
-
     try:
         return (x_l, x_r, y_l, y_r, rotat_l, rotat_r, xs_l, xs_r, ys_l, ys_r,
             xskew_l, xskew_r, yskew_l, yskew_r
@@ -386,12 +378,10 @@ def fix_forearms(question_l: str, question_r: str, data_gc: dict[str, str], lg: 
     except Exception as e:
         raise Exception(erreur_fct(lg, fix_forearms, e))
 
-def fix_arms(question_l_arm: str, question_r_arm: str, data_gc: dict[str, str], lg: str) -> tuple:
+def fix_arms(lg: str) -> tuple:
     """
     Fonction permettant de positionner les bras droit et gauche GC dans GL2.
     Args:
-        question_l_arm: "S'il n'a pas le bras de devant, les vêtements sont-ils présents ?"
-        question_r_arm: "S'il n'a pas le bras de derrière, les vêtements sont-ils présents ?"
         lg: langue du site web.
     Returns:
         tuple: caractéristiques des bras droit et gauche GL2.
@@ -406,11 +396,6 @@ def fix_arms(question_l_arm: str, question_r_arm: str, data_gc: dict[str, str], 
 
     xskew_r, yskew_r = '0', '0'
 
-    if data_gc.get('display_shoulder') == '0' and question_l_arm == 'oui':
-        xs_l, ys_l = '0', '0'
-    if data_gc.get('display_back_shoulder') == '0' and question_r_arm == 'oui':
-        xs_r, ys_r = '0', '0'
-
     try:
         return (x_l, x_r, y_l, y_r, rotat_l, rotat_r, xs_l, xs_r, ys_l, ys_r,
             xskew_l, xskew_r, yskew_l, yskew_r
@@ -418,13 +403,10 @@ def fix_arms(question_l_arm: str, question_r_arm: str, data_gc: dict[str, str], 
     except Exception as e:
         raise Exception(erreur_fct(lg, fix_arms, e))
 
-def fix_thighs(question_l: str, question_r: str, data_gc: dict[str, str], lg: str) -> tuple:
+def fix_thighs(lg: str) -> tuple:
     """
     Fonction permettant de positionner les cuisses droite et gauche GC dans GL2.
-    ARgs:
-        question_l: "S'il n'a pas la cuisse de devant, les vêtements sont-ils présents ?"
-        question_r: "S'il n'a pas la cuisse de derrière, les vêtements sont-ils présents ?"
-        data_gc: dictionnaire des données du personnage.
+    Args:
         lg: langue du site web.
     Returns:
         tuple: caractéristiques des cuisses droite et gauche GL2.
@@ -437,11 +419,6 @@ def fix_thighs(question_l: str, question_r: str, data_gc: dict[str, str], lg: st
     xs_r, ys_r = '20', '20'
     xskew_r, yskew_r = '5', '0'
 
-    if data_gc.get('display_thigh') == '0' and question_l == 'oui':
-        xs_l, ys_l = '0', '0'
-    if data_gc.get('display_back_thigh') == '0' and question_r == 'oui':
-        xs_r, ys_r = '0', '0'
-
     try:
         return (x_l, x_r, y_l, y_r, rotat_l, rotat_r, xs_l, xs_r, ys_l, ys_r,
             xskew_l, xskew_r, yskew_l, yskew_r
@@ -449,13 +426,10 @@ def fix_thighs(question_l: str, question_r: str, data_gc: dict[str, str], lg: st
     except Exception as e:
         raise Exception(erreur_fct(lg, fix_thighs, e))
 
-def fix_calfs(question_l_calf: str, question_r_calf: str, data_gc: dict[str, str], lg: str) -> tuple:
+def fix_calfs(lg: str) -> tuple:
     """
     Fonction permettant de positionner les mollets droit et gauche GC dans GL2.
     Args:
-        question_l_calf: "S'il n'a pas le mollet de devant, les vêtements sont-ils présents ?"
-        question_r_calf: "S'il n'a pas le mollet de derrière, les vêtements sont-ils présents ?"
-        data_gc: dictionnaire des données du personnage.
         lg: langue du site web.
     Returns:
         tuple: caractéristiques des mollets droit et gauche GL2.
@@ -468,11 +442,6 @@ def fix_calfs(question_l_calf: str, question_r_calf: str, data_gc: dict[str, str
     xs_r, ys_r = '20', '20'
     xskew_r, yskew_r = '5', '0'
 
-    if data_gc.get('display_foot') == '0' and question_l_calf == 'oui':
-        xs_l, ys_l = '0', '0'
-    if data_gc.get('display_back_foot') == '0' and question_r_calf == 'oui':
-        xs_r, ys_r = '0', '0'
-
     try:
         return (x_l, x_r, y_l, y_r, rotat_l, rotat_r, xs_l, xs_r, ys_l, ys_r,
             xskew_l, xskew_r, yskew_l, yskew_r
@@ -480,11 +449,10 @@ def fix_calfs(question_l_calf: str, question_r_calf: str, data_gc: dict[str, str
     except Exception as e:
         raise Exception(erreur_fct(lg, fix_calfs, e))
 
-def fix_head(question: str, data_gc: dict[str, str], lg) -> tuple:
+def fix_head(data_gc: dict[str, str], lg) -> tuple:
     """
     Positionne la tête GC dans GL2.
     Args:
-        question: "Si sa tête n'est pas présente, les cheveux, le visage et les accessoires sont-ils présents ?"
         data_gc: dictionnaire des données du personnage.
         lg: langue du site web.
     Returns:
@@ -498,21 +466,15 @@ def fix_head(question: str, data_gc: dict[str, str], lg) -> tuple:
     if 7 <= int(data_gc.get('rotat_head')) <= 17:
         xs = str(-int(xs))
 
-    if data_gc.get('display_head') == '0' and question == 'oui':
-        xs, ys = '0', '0'
-
     try:
         return x, y, rotation, xs, ys, xskew, yskew
     except Exception as e:
         raise Exception(erreur_fct(lg, fix_head, e))
 
-def fix_torso(question: str, data_gc: dict[str, str], lg: str) -> tuple:
+def fix_torso(lg: str) -> tuple:
     """
     Positionne le torse GC dans GL2.
     Args:
-        question: "Si le torse n'est pas présent, les vêtements sont-ils
-            présents ?"
-        data_gc: dictionnaire des données du personnage.
         lg: langue du site web.
     Returns:
         tuple: caractéristiques du torse GL2.
@@ -520,9 +482,6 @@ def fix_torso(question: str, data_gc: dict[str, str], lg: str) -> tuple:
     x, y, rotat = '0', '0', '0'
     xs, ys = '20', '20'
     xskew, yskew = '0', '0'
-
-    if data_gc.get('display_torso') == '0' and question == 'oui':
-        xs, ys = '0', '0'
 
     try:   
         return x, y, rotat, xs, ys, xskew, yskew
@@ -639,12 +598,11 @@ def fix_line_opacity(a: str, lg: str) -> str:
     except Exception as e:
         raise Exception(erreur_fct(lg, fix_line_opacity, e))
 
-def custom_pose(a: str, questions: dict, data_gc: dict[str, str], lg: str) -> str:
+def custom_pose(a: str, data_gc: dict[str, str], lg: str) -> str:
     """
     Traduit la pose GC dans GL2.
     Args:
         a: valeur de la pose.
-        questions: réponses aux questions concernant le corps.
         data_gc: dictionnaire des données du personnage.
         lg: langue du site web.
     Returns:
@@ -667,23 +625,6 @@ def custom_pose(a: str, questions: dict, data_gc: dict[str, str], lg: str) -> st
         data_poses["ys_l_hand"] = ys_l_hand
         data_poses["xs_l_hand"] = xs_l_hand
         data_poses["ys_r_hand"] = ys_r_hand
-
-        if questions.get('l_forearm') == 'oui' and data_gc.get('display_shoulder') == '0':
-            data_poses["xs_l_forearm"] = '0'
-        if questions.get('r_forearm') == 'oui' and data_gc.get('display_back_shoulder') == '0':
-            data_poses["xs_r_forearm"] = '0'
-        if questions.get('l_arm') == 'oui' and data_gc.get('display_hand') == '0':
-            data_poses["xs_l_arm"] = '0'
-        if questions.get('r_arm') == 'oui' and data_gc.get('display_back_hand') == '0':
-            data_poses["xs_r_arm"] = '0'
-        if questions.get('l_thigh') == 'oui' and data_gc.get('display_thigh') == '0':
-            data_poses["xs_l_thigh"] = '0'
-        if questions.get('r_thigh') == 'oui' and data_gc.get('display_back_thigh') == '0':
-            data_poses["xs_r_thigh"] = '0'
-        if questions.get('l_calf') == 'oui' and data_gc.get('display_calf') == '0':
-            data_poses["xs_l_calf"] = '0'
-        if questions.get('r_calf') == 'oui' and data_gc.get('display_back_calf') == '0':
-            data_poses["xs_r_calf"] = '0'
 
         liste_code_pose_final = []
 
