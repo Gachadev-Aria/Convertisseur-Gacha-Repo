@@ -7,11 +7,10 @@ from app.services import erreur_fct
                       ### Fonction de transcription ###
 ### ----------------------------------------------------------------------- ###
 
-def fix_profil(question: str, data_gc: dict, lg: str) -> tuple:
+def fix_profil(data_gc: dict, lg: str) -> tuple:
     """
     Transcrit le profil GC dans GL2.
     Args:
-        question: "Quels sont les pronoms de ton personnage ?"
         data_gc: dictionnaire des données du personnage.
         lg: langue du siteweb.
     Returns:
@@ -24,7 +23,7 @@ def fix_profil(question: str, data_gc: dict, lg: str) -> tuple:
     creator = data_gc.get('creator', "")
     birthday = data_gc.get('birthday', "")
     age = data_gc.get('age', "")
-    pronouns = question
+    pronouns = ""
     profil = data_gc.get('profil', "")
     icon = str(dico_icon.get(int(data_gc.get('icon', ""))))
     nombre = '13'
