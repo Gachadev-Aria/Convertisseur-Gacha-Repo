@@ -1,14 +1,14 @@
 ### ----------------------------------------------------------------------- ###
-                ### Importation de fonction et dictionnaires ###
+                ### Importation de fonction et de dictionnaires ###
 ### ----------------------------------------------------------------------- ###
 
-from app.services import erreur_fct, DONNEE_GL, gl_gc, DICO_FAV_CHARACTER_NAME
+from app.services import erreur_fct, DONNEE_GL, DICO_FAV_CHARACTER_NAME
 
 ### ----------------------------------------------------------------------- ###
                       ### Fonction de transcription ###
 ### ----------------------------------------------------------------------- ###
 
-def fix_profil(data_gl: dict, formulaire: dict, lg: str) -> tuple:
+def fix_profil(data_gl: dict, lg: str) -> tuple:
     """
     Transcrit le profil GL dans GC/GP.
     Args:
@@ -21,41 +21,19 @@ def fix_profil(data_gl: dict, formulaire: dict, lg: str) -> tuple:
     list_g = ["fr"]
 
     name = data_gl.get("pname", "")[1:-1]
-    birthday = formulaire.get("birthday", "")
-    age = formulaire.get("age", "")
-    quote = formulaire.get("quote", "")
+    birthday = ""
+    age = ""
 
     relation = DONNEE_GL.get(lg, {}).get("relation", {}).get(str(data_gl.get("prelat", "")))
     if lg in list_g and data_gl.get("prelat", "") in [1, 6, 11, 16, 28, 29, 30, 33]:
         relation = relation.get(str(data_gl.get("pgend")))
 
-    if quote == "" and relation == "":
-        profil = ""
-    elif quote == "":
-        profil = f"{DONNEE_GL.get(lg).get("1", "")}{relation}."
-    elif relation == "":
-        if quote[-1] in [".", "?", "!"]:
-            profil = f"{DONNEE_GL.get(lg).get("4", "")}{quote}"
-        else:
-            profil = f"{DONNEE_GL.get(lg).get("4", "")}{quote}."    
-    else:
-        if quote[-1] in [".", "?", "!"]:
-            profil = f"{DONNEE_GL.get(lg).get("1", "")}{relation}. {DONNEE_GL.get(lg).get("4", "")}{quote}"
-        else:
-            profil = f"{DONNEE_GL.get(lg).get("1", "")}{relation}. {DONNEE_GL.get(lg).get("4", "")}{quote}."
-
-    rarete = formulaire.get("rarete", "")
-    dico_rarete = {
-        "1": "50%", "2": "20%", "3": "12%", "4": "8%", "5": "5%", "6": "3%", 
-        "7": "1,5%", "8": "0,5%"
-    }
-    if rarete != "":
-        profil += f" {DONNEE_GL.get(lg).get("5")} {dico_rarete.get(rarete)}." 
+    profil = f"{DONNEE_GL.get(lg).get("1", "")}{relation}."
     
-    creator = formulaire.get("creator", "")
-    fav_color = formulaire.get("favcolor", "")
-    fav_food = formulaire.get("favfood", "")
-    location = formulaire.get("location", "")
+    creator = ""
+    fav_color = ""
+    fav_food = ""
+    location = ""
 
     personnality = DONNEE_GL.get(lg, {}).get("personnality", {}).get(str(data_gl.get("ptrait", "")))
     if (lg in list_g and data_gl.get("ptrait", "") in 
@@ -68,29 +46,13 @@ def fix_profil(data_gl: dict, formulaire: dict, lg: str) -> tuple:
         [1, 2, 4, 7, 8, 10, 13, 14, 15, 17, 18, 19, 21, 22, 23, 25, 26, 30, 32, 33]):
         job = job.get(str(data_gl.get("pgend")))
 
-    club = formulaire.get("element")
+    club = fav_title = 1
 
-    if club not in ["Neutre", "Inconnu", ""]:
-        profil += f" {DONNEE_GL.get(lg).get("6", "")} {club}."
-    else:
-        a = gl_gc.get("fr", {})
-        data_club = {
-            (a.get("e1")): "2", (a.get("e2")): "3", (a.get("e3")): "4", (a.get("e4")): "5", (a.get("e5")): "6" 
-        }
-        club = data_club.get(club)
-    
-    dico_fav_character = {
-        "2": "1", "3": "37", "4": "73", "5": "109", "6": "145"
-    }
-    
-    fav_character = dico_fav_character.get(club)
-    
+    fav_character = 263
     for n in DICO_FAV_CHARACTER_NAME:
         if (isinstance(n, frozenset) and name in n) or name == n:
             fav_character = str(DICO_FAV_CHARACTER_NAME[n])
             break
-
-    fav_title = club
 
     try:
         return (
