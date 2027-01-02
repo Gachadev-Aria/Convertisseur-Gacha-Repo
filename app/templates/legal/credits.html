@@ -9,34 +9,38 @@
 		<title id="html">Crédits et Copyright</title>
 		<link rel="stylesheet" href="{{ url_for('static', filename='css/legal.css') }}">
 
-		{% include "favicon.html" %}
+		{% include "elements/favicon.html" %}
   
 	</head>
 
   <body>
 
-    <div id="bloc">
-        <h1 id="titre1">Copyright</h1>
-		<p id="c1">Les icônes de Gacha Life, Gacha Club and Gacha Life 2 appartiennt à leurs propriétaires, Lunime compris. C'est un projet non-officiel.</p>
-        
-        <h1 id="titre2">Crédits</h1>
+	{% include "elements/header.html" %}
 
-		<h2 id="testeurs">Testeurs</h2>
-		<p id="UI">Pour l'UI:</p>
-		<ul>
-			<li id="t1">Hajar - Amie</li>
-		</ul>
+	<main>
+		<div class="bloc">
+			<h2 id="titre1">Copyright</h1>
+			<p id="c1">Les icônes de Gacha Life, Gacha Club and Gacha Life 2 appartiennt à leurs propriétaires, Lunime compris. C'est un projet non-officiel.</p>
+			
+			<h2 id="titre2">Crédits</h1>
 
-		<h2 id="auteurs">Auteurs</h2>
-		<ul>
-			<li id="a1">Emadow Lunar - une partie des poses</li>
-		</ul>
+			<h3 id="testeurs">Testeurs</h2>
+			<p id="UI">Pour l'UI:</p>
+			<ul>
+				<li id="t1">Hajar - Amie</li>
+			</ul>
 
-    </div>
+			<h3 id="auteurs">Auteurs</h2>
+			<ul>
+				<li id="a1">Emadow Lunar - une partie des poses</li>
+			</ul>
 
-	<script src="{{ url_for('static', filename='js/credits.js') }}"></script>
+		</div>
+	</main>
+
+	<script src="{{ url_for('static', filename='js/legal/credits.js') }}"></script>
   </body>
 
-  {% include "footer.html" %}
+  {% include "elements/footer.html" %}
   
 </html>
