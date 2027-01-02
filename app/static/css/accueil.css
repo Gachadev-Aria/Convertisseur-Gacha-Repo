@@ -18,6 +18,10 @@ body {
     padding: 0;
 }
 
+* {
+    box-sizing: border-box;
+}
+
 main {
     margin: 20px 0px 25px 0px;
     gap: 15px;
