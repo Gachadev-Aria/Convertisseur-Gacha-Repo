@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+	<meta name="csrf-token" content="{{ csrf_token() }}"/>
+	<meta name="color-scheme" content="light">
+    <title id="html">Convertisseur de code GC à GN</title>
+	<link rel="stylesheet" href="{{ url_for('static', filename='css/GC_GN.css') }}">
+
+	{% include "elements/favicon.html" %}
+
+  </head>
+
+  <body>
+
+	{% include "elements/header.html" %}
+
+	<main>
+		<div class="conteneur-parent">
+			<div class="conteneur-gauche">
+				<div class="label-button">
+					<label id="CodeGC" for="codeInput">Code Gacha Club:</label>
+					<button id="button1">Convertir</button>
+				</div>
+				<textarea id="codeInput" rows="8" placeholder="Gacha DJ|Lunime|2/22|20||Gacha DJ (Girl) of Gacha Club|..."></textarea>
+
+
+				<div class="label-button">
+					<label id="rapport" for="resultat3Textarea">Rapport de conversion:</label>
+					<button id="button3">Copier</button>
+				</div>
+				<textarea id="resultat3Textarea" rows="8" readonly></textarea>
+			</div>
+
+			<div class="conteneur-droit">
+				<div class="label-button">
+					<label for="resultat1Textarea" id="CodeGN">Code Gacha Nebula:</label>
+					<button id="download">Télécharger</button>
+					<button id="button2">Copier</button>
+				</div>
+				<textarea id="resultat1Textarea" rows="11" readonly></textarea>
+				<div id="probleme">
+					<label for="form" id="explications">Un souci avec la conversion ?</br>Remplis ce formulaire !</label>
+					<button id="form">Formulaire</button>
+				</div>
+			</div>
+		</div>
+	</main>
+
+	<script src="{{ url_for('static', filename='js/GC_GN.js') }}"></script>
+
+   	{% include "elements/footer.html" %}
+	
+  </body>
+</html>
