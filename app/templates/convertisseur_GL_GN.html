@@ -8,93 +8,21 @@
     <title id="html">Convertisseur de code GL à GN</title>
 	<link rel="stylesheet" href="{{ url_for('static', filename='css/GL_GN.css') }}">
 
-	{% include "favicon.html" %}
+	{% include "elements/favicon.html" %}
 
   </head>
 
   <body>
-	<div class="navbar">
-		<button id="retour">←</button>
-		<div class="title">
-			<h1 id="titre">Convertisseur de code basique Gacha Life à Gacha Nebula</h1>
-		</div>	
-		{% include "select.html" %}
-	</div>
+	{% include "elements/header.html" %}
 
-	<div class="conteneur-haut">
-		<fieldset>
-			<legend><h3 id="formulaire">Remplis le formulaire sur les caractéristiques de ton personnage:</h3></legend>
+	<main>
+		<fieldset class="conteneur-haut">
+			<legend><h3 id="formulaire">Caractéristiques de ton OC:</h3></legend>
 				<form id="formOptions" class="form-horizontal">
 
 					<div class="barform">
 						<div class="question-container">
-							<p id="qbirthday">Date de</br>naissance:</p>
-							<textarea type="text" id="birthday" name="birthday"></textarea>
-						</div>
-
-						<div class="question-container">
-							<p id="qage">Âge:</p>
-							<textarea type="text" id="age" name="age" ></textarea>
-						</div>
-
-						<div class="question-container">
-							<p id="qquote">Petite citation</br>(Short quote):</p>
-							<textarea type="text" id="quote" name="quote" ></textarea>
-						</div>
-
-						<div class="question-container">
-							<p id="qrarete">Rareté (Rarity):</p>
-							<select type="choiceInputs" id="rarete" name="rarete" >
-								<option id="r1" value="1">0</option>
-								<option id="r2" value="2">⭐</option>
-								<option id="r3" value="3">⭐⭐</option>
-								<option id="r4" value="4">⭐⭐⭐</option>
-								<option id="r5" value="5">⭐⭐⭐⭐</option>
-								<option id="r6" value="6">⭐⭐⭐⭐⭐</option>
-								<option id="r7" value="7">⭐⭐⭐⭐⭐⭐</option>
-								<option id="r8" value="8">⭐⭐⭐⭐⭐⭐⭐</option>
-							</select>
-						</div>
-					</div>
-
-					<div class="barform">
-						<div class="question-container">
-							<p id="qcreator">Créateur (Creator):</p>
-							<textarea type="text" id="creator" name="creator" ></textarea>
-						</div>
-						
-						<div class="question-container">
-							<p id="qfavcolor">Couleur préférée</br>(Favorite color):</p>
-							<textarea type="text" id="fav_color" name="fav_color" ></textarea>
-						</div>
-						
-						<div class="question-container">
-							<p id="qfavfood">Nourriture ou boisson préférée</br>(Favorite food or drink):</p>
-							<textarea type="text" id="fav_food" name="favfood" ></textarea>
-						</div>
-		
-						<div class="question-container">
-							<p id="qlocation">Lieu (Location):</p>
-							<textarea type="text" id="location" name="location" ></textarea>
-						</div>
-					</div>
-
-					<div class="barform">
-						<div class="question-container">
-							<p id="qelement">Elément (Element):</p>
-							<select type="choiceInputs" id="element" name="element" >
-								<option id="e1" value="Eau">Eau</option>
-								<option id="e2" value="Vent">Vent</option>
-								<option id="e3" value="Feu">Feu</option>
-								<option id="e4" value="Lumière">Lumière</option>
-								<option id="e5" value="Ténèbres">Ténèbres</option>
-								<option id="e6" value="Neutre">Neutre</option>
-								<option id="e7" value="Inconnu">Inconnu</option>
-							</select>
-						</div>
-
-						<div class="question-container">
-							<p id="qpreset">Yeux prédéfinis</br>(Preset):</p>
+							<label for="preset" id="qpreset" for="preset">Yeux prédéfinis</br>(Preset):</label>
 							<select type="choiceInputs" id="preset" name="preset" >
 								<option value="0">0</option>
 								<option value="1">1</option>
@@ -111,7 +39,7 @@
 						</div>	
 
 						<div class="question-container">
-							<p id="qchin">Menton:</p>
+							<label for="chin" id="qchin">Menton:</label>
 							<select type="choiceInputs" id="chin" name="chin" >
 								<option value="1">1</option>
 								<option value="2">2</option>
@@ -122,7 +50,7 @@
 						</div>	
 
 						<div class="question-container">
-							<p id="qhead">Taille de la tête (Head):</p>
+							<label for="head" id="qhead">Taille de la tête (Head):</label>
 							<select type="choiceInputs" id="head" name="headsize" >
 								<option value="1">1</option>
 								<option value="2">2</option>
@@ -133,73 +61,59 @@
 								<option value="7"></option>
 							</select>
 						</div>	
-					</div>
-
-					<div class="barform">
+				
 						<div class="question-container">
-							<p id="qshadow">Ton personnage a-t-il une ombre ?</p>
+							<label for="shadow" id="qshadow">Ton OC a-t-il une ombre ?</label>
 							<label id="shadow">
 								<input type="checkbox" name="shadow" value="oui" checked>Oui
 							</label>
 						</div>		
 						
 						<div class="question-container">
-							<p id="qhair">Ton personnage</br>a-t-il une seconde</br>couleur de cheveux</br>(fade) ?</p>
+							<label id="qhair" for="hair">Ton OC a-t-il une seconde couleur de cheveux (fade) ?</label>
 							<label id="hair">
 								<input type="checkbox" name="hair" value="oui"> Oui
 							</label>
 						</div>		
 					</div>
-
-					<div class="barform">
-						<div class="question-container">
-							<p id="qpronoms">Quels sont les pronoms du personnage ?</p>
-							<textarea type="text" id="pronoms" name="pronoms"></textarea>
-						</div>
-						
-						<div class="question-container">
-							<p id="qgenre">Quel est le genre du personnage ?</p>
-							<textarea type="text" id="genre" name="genre"></textarea>
-						</div>
-
-						<div class="question-container">
-							<p id="qsexualité">Quelle est l'orientation sexuelle du personnage ?</p>
-							<textarea type="text" id="sexualité" name="sexualité"></textarea>
-						</div>
-					</div>
-					
+			
 				</form>
 		</fieldset>
-	</div>
 
-	<div class="conteneur-parent">
-		<div class="conteneur-gauche">
-		  	<p id="CodeGL">Colle tes deux codes Gacha Life ci-dessous, à la suite:</p>
-		  	<textarea id="codeInput" rows="8" placeholder="pname = 'Picc';pgend = 1;pfron = 125;prear = 0;pback = 0;ppony = 0;..."></textarea>
-		  	<div class="boutons-gauche">
-				<button id="button1">Convertir le code</button>
-				<!-- <button id="buttoninfo">?</button> -->
+		<div class="conteneur-parent">
+			<div class="conteneur-gauche">
+				<div class="label-button">
+					<label for="codeInput" id="CodeGL">Codes Gacha Life:</label>
+					<button id="button1">Convertir</button>
+				</div>
+				<textarea id="codeInput" rows="8" placeholder="pname = 'Picc';pgend = 1;pfron = 125;prear = 0;pback = 0;ppony = 0;..."></textarea>
+			
+				<div class="label-button">
+					<label for="resultat2Textarea" id="rapport">Rapport de conversion:</label>
+					<button id="button3">Copier</button>
+				</div>
+				<textarea id="resultat2Textarea" rows="8" readonly></textarea>
 			</div>
-
-		  <p id="rapport">Rapport sur la conversion:</p>
-		  <textarea id="resultat2Textarea" rows="8" readonly></textarea>
-		  <button id="button3">Copier</button>
-		</div>
-		
-		<div class="conteneur-droit">
-			<p id="CodeGN">Code Gacha Nebula:</p>
-			<textarea id="resultat1Textarea" rows="11" readonly></textarea>
-			<button id="button2">Copier</button>
-			<div id="probleme">
-				<p id="explications">Un souci avec la conversion ?</br>Remplis ce formulaire !</p>
-				<button id="form">Formulaire</button>
+			
+			<div class="conteneur-droit">
+				<div class="label-button">
+					<label for="resultat1Textarer" id="CodeGN">Code Gacha Nebula:</label>
+					<button id="download">Télécharger</button>
+					<button id="button2">Copier</button>
+				</div>
+				<textarea id="resultat1Textarea" rows="11" readonly></textarea>
+				
+				<div class="conteneur">
+					<label for="form" id="explications">Un souci avec la conversion ?</br>Remplis ce formulaire !</label>
+					<button id="form">Formulaire</button>
+				</div>
 			</div>
-		</div>
-	</div>	
+		</div>	
+	</main>
 
 	<script src="{{ url_for('static', filename='js/GL_GN.js') }}"></script>
 	
-    {% include "footer.html" %}
+    {% include "elements/footer.html" %}
 	
   </body>
 </html>
