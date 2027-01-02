@@ -1,7 +1,13 @@
+@import url("elements/footer.css");
+@import url("elements/header.css");
+
 :root {
     color-scheme: light;
     --primary-color: #272727;
     --secondary-color: white;
+    --bg-footer: var(--primary-color);
+    --bg-text-footer: var(--secondary-color);
+    --outline-header: white
 }
 body {
     font-family: 'Comfortaa', sans-serif;
@@ -12,12 +18,8 @@ body {
     padding: 0;
 }
 
-h1 {
-    font-size: 40px;
-    text-align: center;
-    margin: 0;
-    padding: 20px 0;
-    text-shadow: 3px 3px 1px black;
+main {
+    margin: 40px 0px 40px 0px;
 }
 
 p, li {
@@ -25,52 +27,22 @@ p, li {
     letter-spacing: 1px;
 }
 
-#bloc {
+.bloc {
     text-align: left;
     width: 75%;
     place-self: center;
 }
-/* footer */
-footer {
-    background-color: var(--secondary-color);
-    text-align: center;
-    min-height: 100px;
-    gap: 5px;
-    padding: 20px 0;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    border-radius: 10px;
-}
-.part {
-    gap: 15px;
-    display: flex;
-    flex-direction: row;
-    justify-content: center;
-}
-footer a, footer small {
-    color: var(--primary-color);
-    text-decoration: none;
-    margin-top: 5px;
-}
+
 * {
     box-sizing: border-box;
 }
 
-#titre {
-    font-size: 32px;
-    margin: 0;
-    white-space: normal; 
-    text-align: center;
-    width: 100%;
-}
-
 /* Style pour mobile */
 @media (max-width: 768px) {
-    #bloc {
+    .bloc {
         width: 90%;
     }
-    #titre {
-        font-size: 18px; 
+    body {
+        font-size: 15px;
     }
 }
