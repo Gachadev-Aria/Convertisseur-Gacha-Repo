@@ -326,6 +326,7 @@ def fix_logoshirt(a: str, data_gc: dict, lg: str) -> tuple:
 
     z = a
     rotat = 0
+    x, y, xs, ys, xskew, yskew = 0, 0, 20, 20, 0, 0
 
     b = int(data_gc.get('pose_logoshirt'))
 
@@ -339,7 +340,7 @@ def fix_logoshirt(a: str, data_gc: dict, lg: str) -> tuple:
         17: (2, 6, 10, 11, xskew, yskew), 18: (-11, 8, 9, 11, -5, 4)
     }
 
-    x, y, xs, ys, xskew, yskew = dico_cara_logoshirt.get(b, (0, 0, 0, 20, 20, 0, 0))
+    x, y, xs, ys, xskew, yskew = dico_cara_logoshirt.get(b, (0, 0, 20, 20, 0, 0))
     
 
     try:
