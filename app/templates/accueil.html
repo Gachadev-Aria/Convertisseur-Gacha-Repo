@@ -4,6 +4,7 @@
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width" />
 		<meta name="color-scheme" content="light">
+		<meta name="csrf-token" content="{{ csrf_token() }}">
 		<meta name="description" content="Free converter to export OCs between Gacha Life, Gacha Club, Gacha Life 2 and Gacha Nebula">
   		<meta name="author" content="°Gach-Aria°">
 		<meta property="og:title" content="Gacha Internal Codes Gacha">
@@ -17,34 +18,37 @@
 		<title id="html">Convertisseurs de codes internes Gacha</title>
 		<link rel="stylesheet" href="{{ url_for('static', filename='css/accueil.css') }}">
 
-		{% include "favicon.html" %}
+		{% include "elements/favicon.html" %}
   
 	</head>
 
   <body>
-	<div id="navbar">
-		<div class="title">
-			<h1 id="titre">Convertisseurs de codes internes Gacha</h1>
-		</div>	
-		{% include "select.html" %}
-	</div>
+	{% include "elements/header.html" %}
 
-	<div class="navbar">
-		<button type="button" id="button1"></button>
-		<button type="button" id="button2"></button>
-		<button type="button" id="button3"></button>
-	</div>
+	<main>
+		<div class="navbar">
+			<button type="button" id="button1"></button>
+			<button type="button" id="button2"></button>
+			<button type="button" id="button3"></button>
+		</div>
 
-	<div class="navbar">
-		<button type="button" id="button4"></button>
-		<button type="button" id="button5"></button>
-	</div>
+		<div class="navbar">
+			<button type="button" id="button4"></button>
+			<button type="button" id="button5"></button>
+		</div>
+		
+		<div id="down" class="down">
+			<span id="label">Télécharger les poses pour GL2</span>
+			<div class="b">
+				<button type="button" id="download1">Poses GL</button>
+				<button type="button" id="download2">Poses GC</button>
+			</div>
+		</div>
+	</main>
 
-	<div class="navbar">
-	</div>
-		<script src="{{ url_for('static', filename='js/accueil.js') }}"></script>
+	<script src="{{ url_for('static', filename='js/accueil.js') }}"></script>
 
-    {% include "footer.html" %}
+    {% include "elements/footer.html" %}
 	
   </body>
 </html>
