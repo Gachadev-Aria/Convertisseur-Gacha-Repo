@@ -340,7 +340,7 @@ def robots():
 
 @main_bp.route("/.well-known/discord")
 def discord():
-    return render_template(".well-known.txt")
+    return render_template(".well-known/discord.txt")
 
 
 # Routes de téléchargement
