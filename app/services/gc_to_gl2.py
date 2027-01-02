@@ -33,8 +33,8 @@ from app.services.gc_gl2.fct_gc_to_gl2_extra import fix_tail, fix_wings, fix_cap
 from app.services import ATTRIBUTS_GC, erreur_fct, RA
 from app.services.gc_gl2.fct_fix import create_message
 
-    # Importation de module externe
-import random
+    # Importation de fonction externe
+from random import choice
 
 ### ----------------------------------------------------------------------- ###
                         ### Fonction de convertion ###
@@ -61,25 +61,7 @@ def gc_to_gl2(code_gc: str, options: dict, lg: str) -> tuple:
     question_pronouns = options.get("pronouns")
     question_ears = options.get("ears")
     question_custom_pose = options.get("custom_pose")
-    question_l_forearm = options.get("l_forearm")
-    question_r_forearm = options.get("r_forearm")
-    question_l_arm = options.get("l_arm")
-    question_r_arm = options.get("r_arm")
-    question_l_thigh = options.get("l_thigh")
-    question_r_thigh = options.get("r_thigh")
-    question_l_calf = options.get("l_calf")
-    question_r_calf = options.get("r_calf")
-    question_head = options.get("head")
-    question_torso = options.get("torso")
     question_blush = options.get("blush")
-
-    questions_corps = {
-        "l_arm": question_l_arm, "l_calf": question_l_calf,
-        "l_forearm": question_l_forearm, "l_thigh": question_l_thigh,
-        "r_arm": question_r_arm, "r_calf": question_r_calf,
-        "r_forearm": question_r_forearm, "r_thigh": question_r_thigh,
-        "torso": question_torso
-    }
 
     try: # Profil #
         name, creator, birthdate, age, pronouns, profil, icon, nombre = (
@@ -114,7 +96,7 @@ def gc_to_gl2(code_gc: str, options: dict, lg: str) -> tuple:
         elif data_gc.get('tail') == 0 and data_gc.get('cap') != 0:
             ani_cape_tail = fix_ani_hair_cape_tail_wings(data_gc.get('tail'), lg)
         else:
-            choice_ani_cape_tail = random.choice([data_gc.get('ani_cape'), data_gc.get('ani_tail')])
+            choice_ani_cape_tail = choice([data_gc.get('ani_cape'), data_gc.get('ani_tail')])
             ani_cape_tail = fix_ani_hair_cape_tail_wings(choice_ani_cape_tail, lg)
         ani_wings = fix_ani_hair_cape_tail_wings(data_gc.get('ani_wings'), lg)
         skin_display = fix_skin_display(data_gc, lg)
@@ -131,23 +113,16 @@ def gc_to_gl2(code_gc: str, options: dict, lg: str) -> tuple:
         (x_l_forearm, x_r_forearm, y_l_forearm, y_r_forearm, rotat_l_forearm,
             rotat_r_forearm, xs_l_forearm, xs_r_forearm, ys_l_forearm, ys_r_forearm,
             xskew_l_forearm, xskew_r_forearm, yskew_l_forearm, yskew_r_forearm
-        ) = fix_forearms(question_l_forearm, question_r_forearm, data_gc, lg)
-        (x_l_arm, x_r_arm, y_l_arm, y_r_arm, rotat_l_arm, rotat_r_arm, xs_l_arm,
-            xs_r_arm, ys_l_arm, ys_r_arm, xskew_l_arm, xskew_r_arm, yskew_l_arm,
-            yskew_r_arm
-        ) = fix_arms(question_l_arm, question_r_arm, data_gc, lg)
-        (x_l_thigh, x_r_thigh, y_l_thigh, y_r_thigh, rotat_l_thigh, rotat_r_thigh,
-            xs_l_thigh, xs_r_thigh, ys_l_thigh, ys_r_thigh, xskew_l_thigh,
-            xskew_r_thigh, yskew_l_thigh, yskew_r_thigh
-        ) = fix_thighs(question_l_thigh, question_r_thigh, data_gc, lg)
-        (x_l_calf, x_r_calf, y_l_calf, y_r_calf, rotat_l_calf, rotat_r_calf,
-            xs_l_calf, xs_r_calf, ys_l_calf, ys_r_calf, xskew_l_calf, xskew_r_calf,
-            yskew_l_calf, yskew_r_calf
-        ) = fix_calfs(question_l_calf, question_r_calf, data_gc, lg)
-        (x_head, y_head, rotat_head, xs_head, ys_head, xskew_head, yskew_head
-        ) = fix_head(question_head, data_gc, lg)
-        (x_torso, y_torso, rotat_torso, xs_torso, ys_torso, xskew_torso, yskew_torso
-        ) = fix_torso(question_torso, data_gc, lg)
+        ) = fix_forearms(lg)
+        (x_l_arm, x_r_arm, y_l_arm, y_r_arm, rotat_l_arm, rotat_r_arm, xs_l_arm, xs_r_arm, ys_l_arm, 
+            ys_r_arm, xskew_l_arm, xskew_r_arm, yskew_l_arm, yskew_r_arm) = fix_arms(lg)
+        (x_l_thigh, x_r_thigh, y_l_thigh, y_r_thigh, rotat_l_thigh, rotat_r_thigh, xs_l_thigh, 
+            xs_r_thigh, ys_l_thigh, ys_r_thigh, xskew_l_thigh, xskew_r_thigh, yskew_l_thigh, 
+            yskew_r_thigh) = fix_thighs(lg)
+        (x_l_calf, x_r_calf, y_l_calf, y_r_calf, rotat_l_calf, rotat_r_calf, xs_l_calf, xs_r_calf, 
+            ys_l_calf, ys_r_calf, xskew_l_calf, xskew_r_calf, yskew_l_calf, yskew_r_calf) = fix_calfs(lg)
+        x_head, y_head, rotat_head, xs_head, ys_head, xskew_head, yskew_head = fix_head(data_gc, lg)
+        x_torso, y_torso, rotat_torso, xs_torso, ys_torso, xskew_torso, yskew_torso = fix_torso(lg)
     except Exception as e:
         raise Exception(f"{RA.get(lg).get("body_cvrt")} {e}")
 
@@ -399,6 +374,7 @@ def gc_to_gl2(code_gc: str, options: dict, lg: str) -> tuple:
             opacity_r_prop, xskew_r_prop, yskew_r_prop, base_r_prop, trim_r_prop,
             shade_r_prop, line_r_prop
         ) = fix_props('right', data_gc, lg)
+        print(1)
         (cape_f, x_cape_f, y_cape_f, rotat_cape_f, xs_cape_f, ys_cape_f, xskew_cape_f, yskew_cape_f, opacity_cape_f,
             base_cape_f, trim_cape_f, shade_cape_f, line_cape_f, cape_b, x_cape_b, y_cape_b, rotat_cape_b, xs_cape_b, 
             ys_cape_b, xskew_cape_b, yskew_cape_b, opacity_cape_b, base_cape_b, trim_cape_b, shade_cape_b, line_cape_b
@@ -407,6 +383,7 @@ def gc_to_gl2(code_gc: str, options: dict, lg: str) -> tuple:
             base_tail_f, trim_tail_f, shade_tail_f, line_tail_f, tail_b, x_tail_b, y_tail_b, rotat_tail_b, xs_tail_b, 
             ys_tail_b, xskew_tail_b, yskew_tail_b, opacity_tail_b, base_tail_b, trim_tail_b, shade_tail_b, line_tail_b
         ) = fix_tail(data_gc.get('tail'), data_gc, lg)
+        print(1)
         (wings1, x_wings1, y_wings1, rotat_wings1, xs_wings1, ys_wings1,
             opacity_wings1, xskew_wings1, yskew_wings1, base_wings1,
             trim_wings1, shade_wings1, line_wings1, r_wing1, x_r_wing1,
@@ -422,10 +399,12 @@ def gc_to_gl2(code_gc: str, options: dict, lg: str) -> tuple:
         (logoshirt, x_logoshirt, y_logoshirt, rotat_logoshirt, xs_logoshirt,
             ys_logoshirt, xskew_logoshirt, yskew_logoshirt, base_logoshirt
         ) = fix_logoshirt(data_gc.get('logoshirt'), data_gc, lg)
+        print(1)
         (logohat, x_logohat, y_logohat, rotat_logohat, xs_logohat, ys_logohat,
             xskew_logohat, yskew_logohat, base_logohat
         ) = fix_logohat(data_gc, lg)
         opacity_loghat = opacity_logoshirt = '5'
+        print(1)
         (face_acc3, x_face_acc3, y_face_acc3, rotat_face_acc3, xs_face_acc3,
             ys_face_acc3, xskew_face_acc3, yskew_face_acc3, opacity_face_acc3,
             base_face_acc3, trim_face_acc3, shade_face_acc3, line_face_acc3
@@ -434,6 +413,7 @@ def gc_to_gl2(code_gc: str, options: dict, lg: str) -> tuple:
             ys_face_acc4, xskew_face_acc4, yskew_face_acc4, opacity_face_acc4,
             base_face_acc4, trim_face_acc4, shade_face_acc4, line_face_acc4
         ) = fix_face_acc('0', data_gc, question_blush, lg)
+        print(1)
         (fx1, x_FX1, y_FX1, rotat_FX1, xs_FX1, ys_FX1, opacity_FX1, xskew_FX1,
             yskew_FX1, base_FX1, trim_FX1, shade_FX1, line_FX1, fx2, x_FX2, y_FX2,
             rotat_FX2, xs_FX2, ys_FX2, opacity_FX2, xskew_FX2, yskew_FX2, base_FX2,
@@ -444,6 +424,7 @@ def gc_to_gl2(code_gc: str, options: dict, lg: str) -> tuple:
             rotat_FX4, xs_FX4, ys_FX4, opacity_FX4, xskew_FX4, yskew_FX4, base_FX4,
             trim_FX4, shade_FX4, line_FX4
         ) = fix_FXs('behind', data_gc, lg)
+
     except Exception as e:
         raise Exception(f"{RA.get(lg).get("extra_cvrt")} {e}")
 
@@ -659,7 +640,7 @@ def gc_to_gl2(code_gc: str, options: dict, lg: str) -> tuple:
 
     try:
         data_final = "|".join(str(e) for e in liste_elements) # Chaque valeur doit être un string
-        code_pose = custom_pose(data_gc.get('pose'), questions_corps, data_gc, lg)
+        code_pose = custom_pose(data_gc.get('pose'), data_gc, lg)
         message = create_message(data_gc, lg)
         return data_final, code_pose, message
     except Exception as e:
