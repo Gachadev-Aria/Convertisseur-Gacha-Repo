@@ -1,7 +1,8 @@
 {
 	"fr": {
 		"html": "CGU",
-		"titre": "Conditions générales d'utilisation (CGU)",
+		"titre": "Convertisseur de codes internes Gacha",
+		"titre1": "Conditions générales d'utilisation (CGU)",
 		"maj": "Dernière mise à jour: 2026/12/31",
 		"a1": "Article 1 - Objet",
 		"a1-1": "Les présentes CGU ou Conditions Générales d’Utilisation encadrent juridiquement l’utilisation des services du site <i>Convertisseur de codes internes Gacha</i> (ci-après dénommé « le Site »).",
@@ -33,12 +34,14 @@
 		"a8-1": "Le Site est disponible en plusieurs langues. Les CGU sont publiées en français (version de référence) et traduites en anglais. Seule la version française prévaut en cas de divergence, contradiction ou difficulté d'interprétation entre les différentes versions.",
 		"a9": "Article 9 - Droits applicables",
 		"a9-1": "Les CGU sont soumis à la législation française quelle que soit la langue dans laquelle elles sont consultées. L’absence de résolution à l’amiable des cas de litige entre les parties implique le recours aux tribunaux français compétents pour régler le contentieux.",
-		"cgu": "CGU", "cred": "Crédits et Copyright", "home": "Accueil"
+		"cgu": "CGU", "cred": "Crédits et Copyright", 
+		"home": "Accueil", "GLGC": "GLGC", "GCGL2": "GCGL2", "GLGL2": "GLGL2", "GCGN": "GCGN", "GLGN": "GLGN"
 
 	},
 	"en": {
 		"html": "Terms of Use",
-		"titre": "Terms of Use",
+		"titre": "Gacha internal codes converter",
+		"titre1": "Terms of Use",
 		"maj": "Last update: 2026/12/31",
 		"a1": "Article 1 - Subject",
 		"a1-1": "These Terms of us provide a legal framework for the services' us of the website <i>Gacha internal codes converter</i> (hereinafter « the Website »).",
@@ -70,6 +73,7 @@
 		"a8-1": "The Website is accessible in various languages. The Terms of Use are published in french (reference version) and translated in english. Only the french translation prevail in case of divergence, contradiction or difficulty of interpretation between the versions.",
 		"a9": "Article 9 - Applicable law",
 		"a9-1": "The Terms of Use are under the French legislation no matter the language in which they are read. The absence of an amicable resolution to disputes between the parties implies recourse to the competent French courts to settle the dispute.",
-		"cgu": "Terms of use", "cred": "Credits and Copyright", "home": "Home"
+		"cgu": "Terms of use", "cred": "Credits and Copyright", 
+		"home": "Home", "GLGC": "GLGC", "GCGL2": "GCGL2", "GLGL2": "GLGL2", "GCGN": "GCGN", "GLGN": "GLGN"
 	}
 }
