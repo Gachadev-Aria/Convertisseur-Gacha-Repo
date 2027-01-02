@@ -3,7 +3,7 @@
 ### ----------------------------------------------------------------------- ###
 
 from app.services.gc_gl2.fct_fix import fix_xs_ys, fix_x_y, fix_x_y_hair_tip
-from app.services.gc_gl2.fct_fix import fix_rotation_skew
+from app.services.gc_gl2.fct_fix import fix_rotation_skew, fix_rotation
 from app.services import erreur_fct
 
 ### ----------------------------------------------------------------------- ###
