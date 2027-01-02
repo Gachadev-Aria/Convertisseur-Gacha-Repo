@@ -1,9 +1,14 @@
+@import url("elements/footer.css");
+@import url("elements/header.css");
 
 :root {
     color-scheme: light;
     --primary-color: #ffdff6; 
     --secondary-color: #80707b;
     --tertiary-color: #fffcfe;
+    --bg-footer: var(--primary-color);
+    --bg-text-footer: var(--secondary-color);
+    --outline-header: black;
 }
 body {
     font-family: 'Comfortaa', sans-serif;
@@ -14,63 +19,26 @@ body {
     padding: 0;
 }
 
-/* footer */
-footer {
-    background-color: var(--tertiary-color);
-    text-align: center;
-    min-height: 100px;
-    gap: 5px;
-    padding: 20px 0;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    border-radius: 10px;
-}
-.part {
-    gap: 15px;
-    display: flex;
-    flex-direction: row;
-    justify-content: center;
-}
-.part small {
-    color: black;
-    text-decoration: none;
-    margin-top: 5px;
-}
-.part a {
-    color: var(--secondary-color);
-    text-decoration: none;
-    margin-top: 5px;
-}
-
-h1 {
-    font-size: 40px;
-    text-align: center;
-    margin: 0;
-    padding: 20px 0;
-    color: var(--secondary-color);
-    text-shadow: 2px 2px 1px black;
-}
-
 input {
     margin: 0.2rem;
 }
 
-#button1,
-#button2,
-#button3,
-#buttoninfo,
-#retour,
-#form {
+main {
+    margin: 20px 0px 25px 0px
+}
+
+button {
     background-color: var(--secondary-color);
-    border: none;
     padding: 10px 20px;
     font-family: 'Comfortaa', sans-serif;
     font-size: 16px;
-    border-radius: 5px;
+    border-radius: 3px;
     cursor: pointer;
     margin-top: 5px;
     width: fit-content;
+}
+button:hover {
+    box-shadow: 2px 2px 0px black;
 }
 #form {
     place-self: center;
@@ -90,47 +58,41 @@ textarea {
 #resultat1Textarea,
 #resultat2Textarea,
 #codeInput {
-    max-width: 700px;
+    max-width: 720px;
     padding: 10px;
 }
 
-#age {
-    max-width: 70px;
-    padding: 3px;
-}
-
-#birthday,
-#fav_color,
-#pronoms,
-#genre,
-#sexualité {
-    max-width: 100px;
-    padding: 3px;
-}
-
-#quote,
-#creator,
-#fav_food,
-#location {
-    max-width: 200px;
-    padding: 3px;
-}
-
 .conteneur-haut {
-    max-width: 1600px;
-    margin-bottom: 20px;
     font-size: 16px;
+    box-shadow: 6px 6px 0px var(--secondary-color);
+    margin: 0px;
 }
 
 .conteneur-parent {
+    border-radius: 10px;
+    border: 1px solid black;
     display: flex;
-    gap: 25px;
     font-size: 17px;
     flex-wrap: wrap;
-    margin-top: 25px;
-    margin-bottom: 50px;
+    box-shadow: 6px 6px 0px var(--secondary-color);
+    margin-top: 15px;
 }
-.conteneur-gauche, .conteneur-droit {
+.conteneur-gauche {
+    border-radius: 10px 0px 0px 10px;
+    border: 1px solid black;
+    padding: 10px;
+    flex: 1;
+    min-width: 300px;
+    display: flex;
+    flex-direction: column;
+    row-gap: 5px;
+    text-align: left;
+    max-height: 700px;
+}
+.conteneur-droit {
+    border-radius: 0px 10px 10px 0px;
+    border: 1px solid black;
+    padding: 10px;
     flex: 1;
     min-width: 300px;
     display: flex;
@@ -140,65 +102,67 @@ textarea {
     max-height: 700px;
 }
 
-.question-container {
+.label-button {
     display: flex;
-    flex-direction: column; 
-    gap: 1px;
-    max-width: 260px;
+    align-items: center;
+    padding: 5px 0px;
+    gap: 5px;
+    border-bottom: 1px solid black;
+}
+.label-button label {
+    width: 80%;
+}
+.label-button button {
+    width: 25%;
 }
 
+.question-container {
+    display: flex;
+    flex-direction: row; 
+    border-bottom: 1px solid black;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1px;
+}
+.question-container > :last-child {
+    white-space: nowrap;
+    flex-shrink: 0; 
+}
 .form-horizontal {
     display: flex;
-    flex-wrap: wrap; 
-    gap: 25px;
-    align-items: center; 
+    flex-wrap: nowrap; 
+    gap: 15px;
+    align-items: left; 
+    flex-direction: row;
 }
 
 fieldset {
     border-radius: 0.5rem;
-    border-color: black;
-    border-width: thin;
+    border: 2px solid black;
 }
 
-p,
-li {
+label {
     line-height: 1.5;
     letter-spacing: 1px;
     margin: 5px 0;
 }
 
-* {
-    box-sizing: border-box;
-}
     
-img {
-    display: block;
-    margin: 0 auto;
-    max-width: 100%;
-}
 input {
     margin: 0.2rem;
-}
-
-.navbar {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 10px 20px;
-    flex-wrap: wrap; /* Permet au contenu de s'enrouler */
-    gap: 30px;
 }
 
 .barform {
     display: flex;
     justify-content: space-between;
-    align-items: center;
+    align-items: left;
+    flex-direction: column;
     padding: 5px;
     width: 100%;
-    gap: 3px;
+    gap: 5px;
 }
 
-#probleme {
+.conteneur {
     display: grid;
     text-align: center;
     padding: 20px;
@@ -207,26 +171,13 @@ input {
     border-radius: 2em;
     border-width: 2px;
     margin: 20px;
+    box-shadow: 6px 6px 0px var(--secondary-color);
     place-self: center;
+    font-size: 20px;
 }
 
-#titre {
-    font-size: 32px;
-    margin: 0;
-    white-space: normal; 
-    text-align: center; 
-    width: 100%; 
-}
-
-.title {
+h2 {
     text-align: center;
-    flex-grow: 1;
-}
-
-.langue {
-    position: relative;
-    display: inline-block;
-    max-width: 100px;
 }
 
 select {
@@ -235,52 +186,21 @@ select {
     border-radius: 4px;
     border: 1px solid #ccc;
     font-family: 'Comfortaa', sans-serif;
-    background-color: var(--tertiary-color);
 }
 
-h2 {
-    text-align: center;
-}
-
-.boutons-gauche {
-    display: flex;
-    gap: 10px; /* Espace entre button1 et buttoninfo */
-    align-items: center;
-}
 
 /* Style pour mobile */
 @media (max-width: 768px) {
-    .navbar {
-        flex-direction: row;
-        padding: 10px;
-        text-align: center;
+    .conteneur {
+        font-size: 16px;
+        max-width: max-content;
     }
-
     .barform {
         display: contents;
     }
 
-    #titre {
-        font-size: 18px;
-    }
-    #probleme {
-        font-size: 16px;
-    }
-
-    #langue-select {
-        width: 100%;
-        margin-top: 10px;
-        font-size: 16px;
-    }
-
-    .modal-content {
-        max-width: 600px;
-    }
-
     .question-container {
-        align-items: center;
-        text-align: center;
-        max-width: max-content;
+        display: flex;
         font-size: 15px;
         flex-direction: row;
         gap: 8px;
@@ -289,34 +209,38 @@ h2 {
     #formulaire {
         text-align: center;
     }
-    #formOptions {
-        align-items: center;
-        justify-content: center;
-    }
 
     .form-horizontal {
-        text-align: center;
+        text-align: left;
         gap: 15px;
-        display: grid;
-        place-items: center;
-    }
-
-    .conteneur-bas {
-        text-align: center;
+        display: flex;
+        align-items: left;
+        justify-content: left;
+        flex-direction: column;
+        place-items: left;
+        text-align: left;
     }
 
     .conteneur-parent {
-        flex-direction: column; /* Empile les conteneurs verticalement */
+        flex-direction: column;
     }
 
-    .conteneur-gauche, .conteneur-droit {
-        max-width: 100%; /* Prend toute la largeur sur mobile */
+    .conteneur-gauche {
+        border-radius: 10px 10px 0px 0px;
+        max-width: 100%;
         margin-right: 0;
         margin-left: 0;
     }
-
-    /* Boutons côte à côte dans conteneur-gauche */
-    .boutons-gauche {
-        flex-wrap: wrap; /* Permet aux boutons de s'empiler si pas assez de place */
+    .conteneur-droit {
+        border-radius: 0px 0px 10px 10px;
+        max-width: 100%;
+        margin-right: 0;
+        margin-left: 0;
+    }
+    .label-button button {
+        width: 45%;
+    }
+    label, button {
+        font-size: 14px;
     }
 }
