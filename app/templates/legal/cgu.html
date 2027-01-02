@@ -9,14 +9,17 @@
 		<title id="html">CGU</title>
 		<link rel="stylesheet" href="{{ url_for('static', filename='css/legal.css') }}">
 
-		{% include "favicon.html" %}
+		{% include "elements/favicon.html" %}
   
 	</head>
 
   <body>
 
-    <div id="bloc">
-        <h1 id="titre">Conditions générales d'utilisations (CGU)</h1>
+    {% include "elements/header.html" %}
+
+    <main>
+      <div class="bloc">
+        <h2 id="titre1">Conditions générales d'utilisations (CGU)</h1>
         <p id="maj">Dernière mise à jour:</p>
 
         <h3 id="a1">Article 1 - Objet</h3>
@@ -59,12 +62,12 @@
 
         <h3 id="a9">Article 9 - Droits applicables</h3>
         <p id="a9-1">Les CGU sont soumis à la législation française quelle que soit la langue dans laquelle elles sont consultées. L’absence de résolution à l’amiable des cas de litige entre les parties implique le recours aux tribunaux français compétents pour régler le contentieux.</p>
+      </div>
+    </main>
 
-    </div>
-
-	<script src="{{ url_for('static', filename='js/cgu.js') }}"></script>
+	  <script src="{{ url_for('static', filename='js/legal/cgu.js') }}"></script>
   </body>
 
-  {% include "footer.html" %}
+  {% include "elements/footer.html" %}
   
 </html>
