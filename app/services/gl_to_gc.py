@@ -58,7 +58,7 @@ def gl_to_gc(code_gl: str, formulaire: dict, lg: str) -> tuple:
 
     try: # Profil #
         (name, birthday, age, profil, creator, fav_color, fav_food, location, personnality, 
-            job, fav_character, fav_club, fav_title) = fix_profil(data_gl, formulaire, lg)
+            job, fav_character, fav_club, fav_title) = fix_profil(data_gl, lg)
     except Exception as e:
         raise Exception(f"{RA.get(lg).get("profil_cvrt")} {e}")
     
