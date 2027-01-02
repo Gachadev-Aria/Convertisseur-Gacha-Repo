@@ -1,9 +1,14 @@
+@import url("elements/footer.css");
+@import url("elements/header.css");
 
 :root {
     color-scheme: light;
     --primary-color: #99DDFF;
     --secondary-color: #4d6f80;
     --tertiary-color: #f5fcff;
+    --bg-footer: var(--primary-color);
+    --bg-text-footer: var(--secondary-color);
+    --outline-header: black;
 }
 
 body {
@@ -13,56 +18,18 @@ body {
     background-color: var(--primary-color);
     margin: 25px;
     padding: 0;
+    display: grid;
 }
 
-/* footer */
-footer {
-    background-color: var(--tertiary-color);
-    text-align: center;
-    min-height: 100px;
-    gap: 5px;
-    padding: 20px 0;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    border-radius: 10px;
-}
-.part {
-    gap: 15px;
-    display: flex;
-    flex-direction: row;
-    justify-content: center;
-}
-.part small {
-    color: black;
-    text-decoration: none;
-    margin-top: 5px;
-}
-.part a {
-    color: var(--secondary-color);
-    text-decoration: none;
-    margin-top: 5px;
+main {
+    margin: 20px 0px 30px 0px;
 }
 
-h1 {
-    font-size: 40px;
-    text-align: center;
-    margin: 0;
-    padding: 20px 0;
-    color: var(--secondary-color);
-    text-shadow: 2px 2px 1px black;
-    background-color: var(--primary-color);
-}
 
-p,
-li {
+label {
     line-height: 1.5;
     letter-spacing: 1px;
     margin: 5px 0;
-}
-
-* {
-    box-sizing: border-box;
 }
 
 textarea {
@@ -76,8 +43,12 @@ textarea {
     box-sizing: border-box;
 }
 
+#custom_pose {
+    width: 50px;
+}
+
 #codeInput {
-    max-width: 700px;
+    max-width: 720px;
     max-height: 170px;
     padding: 10px;
 }
@@ -85,57 +56,76 @@ textarea {
 #resultat1Textarea,
 #resultat2Textarea,
 #resultat3Textarea {
-    max-width: 700px;
+    max-width: 720px;
     padding: 10px;
 }
 
-img {
-    display: block;
-    margin: 0 auto;
-    max-width: 100%;
-}
 input {
     margin: 0.2rem;
+    width: 10px;
 }
 
 .conteneur-parent {
+    border-radius: 10px;
+    border: 1px solid black;
     display: flex;
-    gap: 25px;
-    margin-top: 10px;
     font-size: 17px;
-    flex-wrap: wrap; /* Permet aux éléments de s'empiler sur mobile */
+    flex-wrap: wrap;
+    box-shadow: 6px 6px 0px var(--secondary-color);
+    margin-top: 15px;
 }
-.conteneur-gauche, .conteneur-droit {
+.conteneur-gauche {
+    border-radius: 10px 0px 0px 10px;
+    border: 1px solid black;
+    padding: 10px;
     flex: 1;
-    min-width: 300px; /* Largeur minimale pour éviter que les conteneurs soient trop étroits */
+    min-width: 300px;
     display: flex;
     flex-direction: column;
     row-gap: 5px;
-    color: black;
     text-align: left;
     max-height: 700px;
 }
-fieldset {
-    border-radius: 0.5rem;
-    border-color: black;
-    border-width: thin;
+.conteneur-droit {
+    border-radius: 0px 10px 10px 0px;
+    border: 1px solid black;
+    padding: 10px;
+    flex: 1;
+    min-width: 300px;
+    display: flex;
+    flex-direction: column;
+    row-gap: 5px;
+    text-align: left;
+    max-height: 700px;
+}
+.label-button {
+    display: flex;
+    align-items: center;
+    padding: 5px 0px;
+    gap: 5px;
+    border-bottom: 1px solid black;
+}
+.label-button label {
+    width: 80%;
+}
+.label-button button {
+    width: 25%;
 }
 
-.navbar {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 10px 20px;
-    flex-wrap: wrap; /* Permet au contenu de s'enrouler */
+
+fieldset {
+    border-radius: 0.5rem;
+    border: 1px solid black;
 }
 
 .barform {
     display: flex;
     justify-content: space-between;
-    align-items: center;
+    align-items: left;
     padding: 5px;
-    width: 100%;
-    gap: 3px;
+    width: 50%;
+    flex-direction: column;
+    gap: 5px;
 }
 
 #probleme {
@@ -150,55 +140,39 @@ fieldset {
     margin: 20px;
     color: black;
     place-self: center;
-}
-
-#titre {
-    font-size: 32px;
-    margin: 0;
-    white-space: normal; /* Permet au texte de s'enrouler */
-    text-align: center; /* Centre le texte */
-    width: 100%; /* Prend toute la largeur disponible */
-}
-
-.title {
-    text-align: center;
-    flex-grow: 1;
-}
-
-.langue {
-    position: relative;
-    display: inline-block;
-    max-width: 100px;
+    font-size: 20px;
 }
 
 .conteneur-haut {
-    max-width: 1600px;
-    margin-bottom: 20px;
     font-size: 16px;
-    color: black;
-}
-.conteneur {
-    display: grid;
+    box-shadow: 6px 6px 0px var(--secondary-color);
+    margin: 0px;
 }
 
-#button1,
-#button2,
-#button3,
-#button4,
-#buttoninfo,
-#retour,
-#form {
+.conteneur {
+    display: grid;
+    text-align: center;
+    padding: 20px;
+    gap: 6px;
+    border: 2px solid;
+    border-radius: 1em;
+    place-self: center;
+    box-shadow: 6px 6px 0px var(--secondary-color);
+    margin-top: 15px;
+    width: max-content;
+}
+
+
+button {
     background-color: var(--secondary-color);
     color: black;
-    border: none;
     padding: 10px 20px;
     font-family: 'Comfortaa', sans-serif;
     font-size: 16px;
-    border-radius: 5px;
+    border-radius: 3px;
     cursor: pointer;
     margin-top: 5px;
     width: fit-content;
-    box-sizing: border-box; /* Inclut le padding dans la largeur */
 }
 
 #form {
@@ -207,53 +181,36 @@ fieldset {
 
 .form-horizontal {
     display: flex;
-    flex-wrap: wrap;
-    gap: 25px;
-    align-items: center;
+    flex-wrap: nowrap;
+    flex-direction: row;
+    gap: 15px;
+    align-items: left;
 }
 
 /* Conteneur de chaque question */
 .question-container {
     display: flex;
-    flex-direction: column;
+    flex-direction: row;
     gap: 1px;
-    color: black;
-    max-width: 305px;
-}	
-#custom_pose,
-#pronoms {
+    align-items: center;
+    place-content: left;
+    border-bottom: 1px solid black;
+    justify-content: space-between;
+}
+.question-container > :last-child {
+    white-space: nowrap;
+    flex-shrink: 0; 
+}
+
+#custom_pose {
     max-width: 100px;
     padding: 3px;
-}
-
-#age {
-    max-width: 70px;
-    padding: 3px;
-}
-
-#birthday,
-#fav_color {
-    max-width: 100px;
-    padding: 3px;
-}
-
-#quote,
-#creator,
-#fav_food, 
-#location,
-#hobby,
-#goal {
-    max-width: 200px;
-    padding: 3px;
-}
-
-select {
-    padding: 8px;
-    font-size: 16px;
-    border-radius: 4px;
-    border: 1px solid #ccc;
+    border-radius: 5px;
+    border: none;
     background-color: var(--tertiary-color);
+    padding: 8px 15px;
     font-family: 'Comfortaa', sans-serif;
+    font-size: 16px;
 }
 
 h2 {
@@ -261,83 +218,69 @@ h2 {
     color: black
 }
 
-.boutons-gauche {
-    display: flex;
-    gap: 10px; /* Espace entre button1 et buttoninfo */
-    align-items: center;
+select {
+    padding: 8px;
+    font-size: 16px;
+    border-radius: 4px;
+    border: 1px solid #ccc;
+    font-family: 'Comfortaa', sans-serif;
 }
 
-/* Style pour mobile */
 @media (max-width: 768px) {
-.navbar {
-    flex-direction: row;
-    padding: 10px;
-    text-align: center;
-}
+    .conteneur {
+        font-size: 16px;
+        max-width: max-content;
+    }
 
-#titre {
-    font-size: 18px;
-}
-#probleme {
-    font-size: 16px;
-}
+    .barform {
+        display: contents;
+    }
 
-.barform {
-    display: contents;
-}
+    .question-container {
+        align-items: center;
+        text-align: left;
+        max-width: 100%;
+        font-size: 14px;
+        display: flex;
+        flex-direction: row;
+        gap: 8px;
+    }
 
-#langue-select {
-    width: 100%;
-    margin-top: 10px;
-    font-size: 16px;
-}
+    .form-horizontal {
+        text-align: center;
+        gap: 15px;
+        display: grid;
+    }
 
-.question-container {
-    align-items: center;
-    text-align: center;
-    max-width: max-content;
-    font-size: 17px;
-    flex-direction: row;
-    gap: 8px;
-    place-self: center;
-}
+    .conteneur-bas {
+        text-align: center;
+    }
 
-#caracteristique {
-    text-align: center;
-}
+    .conteneur-parent {
+        flex-direction: column;
+    }
 
-.form-horizontal {
-    text-align: center;
-    gap: 15px;
-    display: grid;
-    place-content: center;
-}
+    .conteneur-gauche {
+        border-radius: 10px 10px 0px 0px;
+        max-width: 100%;
+        margin-right: 0;
+        margin-left: 0;
+    }
+    .conteneur-droit {
+        border-radius: 0px 0px 10px 10px;
+        max-width: 100%;
+        margin-right: 0;
+        margin-left: 0;
+    }
+    .label-button button {
+        width: 45%;
+    }
+    
+    textarea, input {
+        font-size: 16px;
+    }
 
-.conteneur-bas {
-    text-align: center;
-}
-
-.conteneur-parent {
-    flex-direction: column; /* Empile les conteneurs verticalement */
-}
-
-.conteneur-gauche, .conteneur-droit {
-    max-width: 100%; /* Prend toute la largeur sur mobile */
-    margin-right: 0;
-    margin-left: 0;
-}
-
-/* Boutons côte à côte dans conteneur-gauche */
-.boutons-gauche {
-    flex-wrap: wrap; /* Permet aux boutons de s'empiler si pas assez de place */
-}
-
-/* Réduit la taille des textarea sur mobile */
-textarea {
-    font-size: 16px; /* Taille de police adaptée */
-}
-
-#formOptions {
-    justify-content: center; /* Centre le formulaire sur mobile */
-}
+    #formOptions {
+        justify-content: left;
+    }
 }
