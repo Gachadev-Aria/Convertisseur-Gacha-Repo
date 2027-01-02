@@ -2,50 +2,43 @@
 	"fr": {
 		"titre": "Convertisseur de codes Gacha Life à Gacha Club/Plus",
 		"html": "Convertisseur de codes Gacha Life à Gacha Club/Plus",
-		"formulaire": "Remplis le formulaire sur les caractéristiques de ton personnage:",
-		"CodeGL": "Colle tes codes Gacha Life ci-dessous, à la suite:",
-		"button1": "Convertir le code", "button2": "Copier", "button3": "Copier",
-		"rapport": "Rapport sur la conversion:", "CodeGC": "Code Offline Gacha Club/Plus:",
-		"qshadow": "Ton personnage a-t-il une ombre ?", "oui": "Oui", "ou": "Ou",
-		"qbirthday": "Date de naissance:", "qage": "Âge:", "qquote": "Petite citation (Short quote):",
-		"qrarete": "Rareté (Rarity):", "qcreator": "Créateur (Creator):",
-		"qfavcolor": "Couleur préférée (Favorite color):", "qpreset": "Yeux prédéfinis (Preset):",
-		"qfavfood": "Nourriture ou boisson favorite (Favorite food or drink):",
-		"qlocation": "Lieu (Location):", "qelement": "Elément (Element):", "qhead": "La taille de la tête (Head):",
-		"qhair": "Ton personnage a-t-il une seconde couleur de cheveux (fade) ?",
-		"qview": "Ton personnage regarde-t-il du côté droit ?", "qchin": "Menton:", "cvrt": "Conversion",
-		"e1": "Eau", "e2": "Vent", "e3": "Feu", "e4": "Lumière", "e5":"Ténèbres", "e6": "Neutre", "e7": "Inconnu",
-		"qhighlight": "Ton personnage a-t-il un reflet dans ses yeux ?", "tuto": "Tutoriel",
+		"formulaire": "Caractéristiques de ton OC:",
+		"CodeGL": "Codes Gacha Life:",
+		"button1": "Convertir", "button2": "Copier", "button3": "Copier", "download": "Télécharger",
+		"rapport": "Rapport de conversion:", "CodeGC": "Code Gacha Club/Plus:",
+		"qshadow": "Est-ce que ton OC a une ombre ?", "oui": "Oui",
+		"qhead": "La taille de la tête (Head):",
+		"qhair": "Est-ce que ton OC a une 2nde couleur de cheveux (fade) ?",
+		"qview": "Est-ce que ton OC regarde du côté droit ?", "qchin": "Menton:",
+		"qpreset": "Yeux prédéfinis (Preset):",
+		"qhighlight": "Est-ce que ton OC a un reflet dans ses yeux ?", "tuto": "Tutoriel",
 		"copier": {
 			"oui": "Le code a été copié avec succès !",
 			"erreur": "Erreur lors de la copie"
 		},
-		"explications": "Un souci avec la conversion ?</br>Remplis ce formulaire anonyme !", "form": "Formulaire",
-		"cgu": "CGU", "cred": "Crédits et Copyright", "home": "Accueil"
+		"explications": "Un souci avec la conversion ?</br>Remplis ce formulaire !", "form": "Formulaire",
+		"cgu": "CGU", "cred": "Crédits et Copyright", 
+		"home": "Accueil", "GLGC": "GLGC", "GCGL2": "GCGL2", "GLGL2": "GLGL2", "GCGN": "GCGN", "GLGN": "GLGN"
 		
 	},
 	"en":{
 		"titre": "Gacha Life to Gacha Club/Plus codes converter",
 		"html": "Gacha Life to Gacha Club/Plus codes converter",
-		"CodeGL": "Paste below your Gacha Life codes in the sequence: ",
-		"button1": "Convert the code", "button2": "Copy", "button3": "Copy",
-		"rapport": "Conversion report:", "CodeGC": "Offline Gacha Club/Plus code:",
-		"qshadow": "Does your character have a shadow ?", "oui": "Yes", "ou": "Or",
-		"qbirthday": "Birthdate:", "qage": "Age:", "qquote": "Short quote:",
-		"qrarete": "Rarity:", "qcreator": "Creator:", "qchin": "Chin:",
-		"qfavcolor": "Favorite color:", "qfavfood": "Favorite food or drink:",
-		"qlocation": "Location:", "qelement": "Element:", "qpreset": "Preset:",
-		"formulaire": "Fill out the form about the attributes of your character:",
-		"qhair": "Does your character have a second hair color (fade) ?", "qhead": "The headsize (Head):",
-		"qview": "Is your character looking to the right side ?", "cvrt": "Convertion",
-		"qhighlight": "Does your character have eyes highlight ?", "tuto": "Tutorial",
-		"e1": "Water", "e2": "Wind", "e3": "Fire", "e4": "Light", "e5":"Dark", "e6": "Neutral", "e7": "Unknown",
+		"CodeGL": "Gacha Life codes: ",
+		"button1": "Convert", "button2": "Copy", "button3": "Copy", "download": "Download",
+		"rapport": "Conversion report:", "CodeGC": "Gacha Club/Plus code:",
+		"qshadow": "Does your OC have a shadow ?", "oui": "Yes",
+		"formulaire": "Attributes of your OC:",
+		"qhair": "Does your OC have a 2nd hair color (fade) ?", "qhead": "The headsize (Head):",
+		"qview": "Is your OC looking to the right side ?", "qpreset": "Eyes' preset:",
+		"qhighlight": "Does your OC have eyes highlight ?", "tuto": "Tutorial", "qchin": "Chin:",
 		"copier": {
 			"oui": "The code was copied successfully !",
 			"erreur": "Error when copying."
 		},
-		"explications": "A problem with the conversion ?</br>Fill out this anonymous form !", "form": "Form",
-		"cgu": "Terms of Use", "cred": "Credits and Copyright", "home": "Home"
+		"explications": "A problem with the conversion ?</br>Fill out this form !", "form": "Form",
+		"cgu": "Terms of Use", "cred": "Credits and Copyright", 
+		"home": "Home", "GLGC": "GLGC", "GCGL2": "GCGL2", "GLGL2": "GLGL2", "GCGN": "GCGN", "GLGN": "GLGN"
 		
 	}
 }
