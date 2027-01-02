@@ -19,6 +19,10 @@ body {
     padding: 0;
 }
 
+* {
+    box-sizing: border-box;
+}
+
 input {
     margin: 0.2rem;
 }
@@ -181,7 +185,8 @@ h2 {
 }
 
 select {
-    padding: 8px;
+    padding: 4px 8px;
+    margin: 2px 0px 2px 0px;
     font-size: 16px;
     border-radius: 4px;
     border: 1px solid #ccc;
