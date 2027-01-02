@@ -1,4 +1,3 @@
-
 document.addEventListener('DOMContentLoaded', async function() {
     try {
         const response1 = await fetch('../static/pages/gc_gl2.json');
@@ -58,6 +57,7 @@ function appliquerLangue(langue) {
     document.getElementById("button3").textContent = trad.button3;
     document.getElementById("CodeGL2").textContent = trad.CodeGL2;
     document.getElementById("button2").textContent = trad.button2;
+    document.getElementById("download").textContent = trad.download;
     document.getElementById("code_poseGL2").textContent = trad.code_poseGL2;
     document.getElementById("button4").textContent = trad.button4;
     document.getElementById("explications").innerHTML = trad.explications;
@@ -65,46 +65,20 @@ function appliquerLangue(langue) {
     document.getElementById("V1").innerHTML =
         `<input type="checkbox" name="ears" checked value="oui"> ${trad.oui}`;
     document.getElementById("V2").innerHTML =
-        `<input type="checkbox" name="blush" checked value="oui"> ${trad.oui}`;
-    document.getElementById("V3").innerHTML =
-        `<input type="checkbox" name="l_forearm" value="oui"> ${trad.oui}`;
-    document.getElementById("V4").innerHTML =
-        `<input type="checkbox" name="r_forearm" value="oui"> ${trad.oui}`;
-    document.getElementById("V5").innerHTML =
-        `<input type="checkbox" name="l_arm" value="oui"> ${trad.oui}`;
-    document.getElementById("V6").innerHTML =
-        `<input type="checkbox" name="r_arm" value="oui"> ${trad.oui}`;
-    document.getElementById("V7").innerHTML =
-        `<input type="checkbox" name="l_thigh" value="oui"> ${trad.oui}`;
-    document.getElementById("V8").innerHTML =
-        `<input type="checkbox" name="r_thigh" value="oui"> ${trad.oui}`;
-    document.getElementById("V9").innerHTML =
-        `<input type="checkbox" name="l_calf" value="oui"> ${trad.oui}`;
-    document.getElementById("V10").innerHTML =
-        `<input type="checkbox" name="r_calf" value="oui"> ${trad.oui}`;
-    document.getElementById("V11").innerHTML =
-        `<input type="checkbox" name="head" value="oui"> ${trad.oui}`;
-    document.getElementById("V12").innerHTML =
-        `<input type="checkbox" name="torso" value="oui"> ${trad.oui}`;	
-    document.getElementById("qpronoms").innerHTML = trad.qpronoms;
+        `<input type="checkbox" name="blush" checked value="oui"> ${trad.oui}`;	
     document.getElementById("qoreille").innerHTML = trad.qoreille;
     document.getElementById("qcustom_pose").innerHTML = trad.qcustom_pose;
     document.getElementById("qblush").innerHTML = trad.qblush;
-    document.getElementById("qavant_bras_dev").innerHTML = trad.qavant_bras_dev;
-    document.getElementById("qavant_bras_der").innerHTML = trad.qavant_bras_der;
-    document.getElementById("qbras_dev").innerHTML = trad.qbras_dev;
-    document.getElementById("qbras_der").innerHTML = trad.qbras_der;
-    document.getElementById("qcuisse_dev").innerHTML = trad.qcuisse_dev;
-    document.getElementById("qcuisse_der").innerHTML = trad.qcuisse_der;
-    document.getElementById("qmollet_dev").innerHTML = trad.qmollet_dev;
-    document.getElementById("qmollet_der").innerHTML = trad.qmollet_der;
-    document.getElementById("qtete").innerHTML = trad.qtete;
-    document.getElementById("qtorse").innerHTML = trad.qtorse;
     document.getElementById("cgu").innerHTML = trad.cgu;
     document.getElementById("cred").innerHTML = trad.cred;
     document.getElementById("home").innerHTML = trad.home;
+    document.getElementById("GLGC").innerHTML = trad["GLGC"];
+    document.getElementById("GLGL2").innerHTML = trad["GLGL2"];
+    document.getElementById("GCGL2").innerHTML = trad["GCGL2"];
+    document.getElementById("GLGN").innerHTML = trad["GLGN"];
+    document.getElementById("GCGN").innerHTML = trad["GCGN"];
 
-    window.traductionsActuelles = trad; // Stocke les traductions actuelles dans une variable globale
+    window.traductionsActuelles = trad;
     localStorage.setItem('userLanguage', langue);
 }
 
@@ -112,16 +86,8 @@ function appliquerLangue(langue) {
 function initialiserLangue() {
     const langue = localStorage.getItem("langue") || "fr";
     window.langueActuelle = langue;
-    document.getElementById("langue-select").value = langue;
     appliquerLangue(langue);
 }
-
-document.getElementById("langue-select").addEventListener("click", function() {
-    const select = document.getElementById("langue-select");
-    const langue = select.value;
-    localStorage.setItem("langue", langue);
-    appliquerLangue(langue);
-});
 
 function copierResultat(textareaId) {
     const textarea = document.getElementById(textareaId);
@@ -148,7 +114,7 @@ async function convertirCode() {
     if (!codeGC.trim()) {
         document.getElementById("resultat3Textarea").value = `${trad.code_gc_vide}`;
         return;
-        }
+    }
     const checkboxes = document.querySelectorAll('input[type="checkbox"]');
     const numberInputs = document.querySelectorAll('input[type="number"]');
     const textInputs = document.querySelectorAll('input[type="text"], textarea');
@@ -226,14 +192,43 @@ async function convertirCode() {
     };
 };
 
-document.getElementById("retour").addEventListener("click", function() {
-    window.location.href = '/';
-});
-document.getElementById("form").addEventListener("click", function() {
-    window.location.href = '/captcha';
-});
+async function download() {
+    
+    const codeGL2 = document.getElementById("resultat1Textarea").value;
+    const csrfToken = document.querySelector('meta[name="csrf-token"]').content;
+
+    console.log("Données envoyées :", { codeGL2: codeGL2 });
+    fetch('GC_GL2/download', {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "X-CSRFToken": csrfToken},
+        body: JSON.stringify({ codeGL2: codeGL2 })
+    }).then(response => {
+        if (!response.ok) throw new Error("Erreur serveur");
+
+        const disposition = response.headers.get("Content-Disposition");
+        let nomFichier = "codeOC_GL2.txt"; 
+        if (disposition && disposition.includes("filename=")) {
+            nomFichier = disposition.split("filename=")[1].replace(/"/g, "").trim();
+        }
+        return response.blob().then(blob => ({ blob, nomFichier }));
+    }).then(({ blob, nomFichier })=> {
+        // Créer un lien temporaire pour déclencher le téléchargement
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = nomFichier;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);        // nettoyage
+    }).catch(err => console.error(err));
+};
+
 document.getElementById("button1").addEventListener("click", function() {
     convertirCode();
+});
+document.getElementById("download").addEventListener("click", function() {
+    download();
 });
 document.getElementById("button2").addEventListener("click", function() {
     copierResultat('resultat1Textarea');
@@ -244,3 +239,5 @@ document.getElementById("button3").addEventListener("click", function() {
 document.getElementById("button4").addEventListener("click", function() {
     copierResultat('resultat2Textarea');
 });
+
+document.getElementById("langue-select").style.display = 'none';
