@@ -25,6 +25,9 @@ main {
     margin: 20px 0px 30px 0px;
 }
 
+* {
+    box-sizing: border-box;
+}
 
 label {
     line-height: 1.5;
@@ -115,7 +118,7 @@ input {
 
 fieldset {
     border-radius: 0.5rem;
-    border: 1px solid black;
+    border: 2px solid black;
 }
 
 .barform {
@@ -219,7 +222,7 @@ h2 {
 }
 
 select {
-    padding: 8px;
+    padding: 4px 8px;
     font-size: 16px;
     border-radius: 4px;
     border: 1px solid #ccc;
