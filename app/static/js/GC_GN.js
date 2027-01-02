@@ -51,23 +51,25 @@ function appliquerLangue(langue) {
     // Met à jour les éléments HTML
     document.getElementById("titre").innerHTML = trad.titre;
     document.title = trad.html;
-    document.getElementById("caracteristique").innerHTML = trad.caracteristique;
     document.getElementById("CodeGC").textContent = trad.CodeGC;
     document.getElementById("button1").textContent = trad.button1;
     document.getElementById("rapport").textContent = trad.rapport;
     document.getElementById("button3").textContent = trad.button3;
     document.getElementById("CodeGN").textContent = trad.CodeGN;
     document.getElementById("button2").textContent = trad.button2;
+    document.getElementById("download").textContent = trad.download;
+    document.getElementById("form").textContent = trad.form;
     document.getElementById("explications").innerHTML = trad.explications;
-    document.getElementById("form").innerHTML = trad.form || "";
-    document.getElementById("qpronoms").innerHTML = trad.qpronoms;
-    document.getElementById("qgenre").innerHTML = trad.qgenre;
-    document.getElementById("qsexualité").innerHTML = trad.qsexualité;
     document.getElementById("cgu").innerHTML = trad.cgu;
     document.getElementById("cred").innerHTML = trad.cred;
     document.getElementById("home").innerHTML = trad.home;
+    document.getElementById("GLGC").innerHTML = trad["GLGC"];
+    document.getElementById("GLGL2").innerHTML = trad["GLGL2"];
+    document.getElementById("GCGL2").innerHTML = trad["GCGL2"];
+    document.getElementById("GLGN").innerHTML = trad["GLGN"];
+    document.getElementById("GCGN").innerHTML = trad["GCGN"];
     
-    window.traductionsActuelles = trad; // Stocke les traductions actuelles dans une variable globale
+    window.traductionsActuelles = trad;
     localStorage.setItem('userLanguage', langue);
 }
 
@@ -75,16 +77,8 @@ function appliquerLangue(langue) {
 function initialiserLangue() {
     const langue = localStorage.getItem("langue") || "en";
     window.langueActuelle = langue;
-    document.getElementById("langue-select").value = langue;
     appliquerLangue(langue);
 }
-
-document.getElementById("langue-select").addEventListener("click", function() {
-    const select = document.getElementById("langue-select");
-    const langue = select.value;
-    localStorage.setItem("langue", langue);
-    appliquerLangue(langue);
-});
 
 function copierResultat(textareaId) {
     const textarea = document.getElementById(textareaId);
@@ -111,49 +105,38 @@ async function convertirCode() {
         return;
         };
     
-    const choiceInputs = document.querySelectorAll('input[type="choiceInputs"], select');
-    const textInputs = document.querySelectorAll('input[type="text"], textarea');
     const csrfToken = document.querySelector('meta[name="csrf-token"]').content;
 
-    const data = {};
     const errors = [];
-
-    textInputs.forEach(input => {
-        data[input.name] = input.value.trim() || "";
-    });
-    choiceInputs.forEach(input => {
-            data[input.name] = input.value.trim() || "";
-    });
 
     if (errors.length > 0) {
         alert("Erreurs:\n" + errors.join("\n"));
         return;
     };
     
-    console.log("Données envoyées :", { langue: langue, code_gc: codeGC, options: data });
+    console.log("Données envoyées :", { langue: langue, code_gc: codeGC});
     // Envoie les données pour conversion et attend la réponse
-        const response = await fetch('GC_GN/convertir-GC-GN', {
-            method: "POST",
-            headers: { "Content-Type": "application/json", "X-CSRFToken": csrfToken},
-            body: JSON.stringify({langue: langue, code_gc: codeGC, options: data})
-        });
-        console.log("Données envoyées :", { langue: langue, code_gc: codeGC, options: data });
-        // Affiche le statut et le contenu brut
-        console.log("Statut HTTP :", response.status);
-        if (!response.ok) {
-            const errorData = await response.json();
-            if (response.status === 429) {
-                resultat3Textarea = `${errorData.error}\n\n`;
-                document.getElementById("resultat3Textarea").value = resultat3Textarea.trim();
-                return;
-                };
-            resultat3Textarea = `${trad.erreur.conversion} ${errorData.error}\n\n`;
+    const response = await fetch('GC_GN/convertir-GC-GN', {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "X-CSRFToken": csrfToken},
+        body: JSON.stringify({langue: langue, code_gc: codeGC})
+    });
+    // Affiche le statut et le contenu brut
+    console.log("Statut HTTP :", response.status);
+    if (!response.ok) {
+        const errorData = await response.json();
+        if (response.status === 429) {
+            resultat3Textarea = `${errorData.error}\n\n`;
             document.getElementById("resultat3Textarea").value = resultat3Textarea.trim();
             return;
-        };
+            };
+        resultat3Textarea = `${trad.erreur.conversion} ${errorData.error}\n\n`;
+        document.getElementById("resultat3Textarea").value = resultat3Textarea.trim();
+        return;
+    };
 
-        const retour = await response.json();
-        console.log("Données reçues :", retour);
+    const retour = await response.json();
+    console.log("Données reçues :", retour);
     
     try {
         
@@ -181,14 +164,43 @@ async function convertirCode() {
     };
 };
 
-document.getElementById("retour").addEventListener("click", function() {
-    window.location.href = '/';
-});
-document.getElementById("form").addEventListener("click", function() {
-    window.location.href = '/captcha';
-});
+async function download() {
+    
+    const codeGN = document.getElementById("resultat1Textarea").value;
+    const csrfToken = document.querySelector('meta[name="csrf-token"]').content;
+
+    console.log("Données envoyées :", { codeGN: codeGN });
+    fetch('GC_GN/download', {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "X-CSRFToken": csrfToken},
+        body: JSON.stringify({ codeGN: codeGN })
+    }).then(response => {
+        if (!response.ok) throw new Error("Erreur serveur");
+
+        const disposition = response.headers.get("Content-Disposition");
+        let nomFichier = "codeOC_GL2.txt"; 
+        if (disposition && disposition.includes("filename=")) {
+            nomFichier = disposition.split("filename=")[1].replace(/"/g, "").trim();
+        }
+        return response.blob().then(blob => ({ blob, nomFichier }));
+    }).then(({ blob, nomFichier })=> {
+        // Créer un lien temporaire pour déclencher le téléchargement
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = nomFichier;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);        // nettoyage
+    }).catch(err => console.error(err));
+};
+
 document.getElementById("button1").addEventListener("click", function() {
     convertirCode();
+});
+document.getElementById("download").addEventListener("click", function() {
+    download();
 });
 document.getElementById("button2").addEventListener("click", function() {
     copierResultat('resultat1Textarea');
@@ -196,3 +208,5 @@ document.getElementById("button2").addEventListener("click", function() {
 document.getElementById("button3").addEventListener("click", function() {
     copierResultat('resultat3Textarea');
 });
+
+document.getElementById("langue-select").style.display = 'none';
