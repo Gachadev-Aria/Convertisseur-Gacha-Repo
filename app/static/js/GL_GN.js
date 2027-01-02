@@ -51,37 +51,18 @@ function appliquerLangue(langue) {
     document.getElementById("titre").innerHTML = trad.titre;
     document.title = trad.html;
     document.getElementById("formulaire").innerHTML = trad.formulaire;
-    document.getElementById("qbirthday").innerHTML = trad.qbirthday;
-    document.getElementById("qage").innerHTML = trad.qage;
-    document.getElementById("qquote").innerHTML = trad.qquote;
-    document.getElementById("qrarete").innerHTML = trad.qrarete;
-    document.getElementById("qcreator").innerHTML = trad.qcreator;
-    document.getElementById("qfavcolor").innerHTML = trad.qfavcolor;
-    document.getElementById("qfavfood").innerHTML = trad.qfavfood;
-    document.getElementById("qlocation").innerHTML = trad.qlocation;
-    document.getElementById("qelement").innerHTML = trad.qelement;
     document.getElementById("explications").innerHTML = trad.explications;
     document.getElementById("form").innerHTML = trad.form;
     document.getElementById("qhead").innerHTML = trad.qhead;
-    document.getElementById("e1").innerHTML = `<option id="e1" value="${trad.e1}">${trad.e1}</option>`;
-    document.getElementById("e2").innerHTML = `<option id="e2" value="${trad.e2}">${trad.e2}</option>`;
-    document.getElementById("e3").innerHTML = `<option id="e3" value="${trad.e3}">${trad.e3}</option>`;
-    document.getElementById("e4").innerHTML = `<option id="e4" value="${trad.e4}">${trad.e4}</option>`;
-    document.getElementById("e5").innerHTML = `<option id="e5" value="${trad.e5}">${trad.e5}</option>`;
-    document.getElementById("e6").innerHTML = `<option id="e6" value="${trad.e6}">${trad.e6}</option>`;
-    document.getElementById("e7").innerHTML = `<option id="e7" value="${trad.e7}">${trad.e7}</option>`;
-    document.getElementById("CodeGL").innerHTML = trad.CodeGL;
     document.getElementById("button1").innerHTML = trad.button1;
     document.getElementById("button2").innerHTML = trad.button2;
     document.getElementById("button3").innerHTML = trad.button3;
+    document.getElementById("download").textContent = trad.download;
     document.getElementById("CodeGN").innerHTML = trad.CodeGN;
     document.getElementById("rapport").innerHTML = trad.rapport;
     document.getElementById("qshadow").innerHTML = trad.qshadow;
     document.getElementById("qpreset").innerHTML = trad.qpreset;
-    document.getElementById("qchin").innerHTML = trad.qchin;
-    document.getElementById("qpronoms").innerHTML = trad.qpronoms;
-    document.getElementById("qgenre").innerHTML = trad.qgenre;
-    document.getElementById("qsexualité").innerHTML = trad.qsexualité;						
+    document.getElementById("qchin").innerHTML = trad.qchin;					
     document.getElementById("shadow").innerHTML =
         `<input type="checkbox" name="shadow" value="oui" checked> ${trad.oui}`;
     document.getElementById("qhair").innerHTML = trad.qhair
@@ -89,7 +70,12 @@ function appliquerLangue(langue) {
         `<input type="checkbox" name="hair" value="oui"> ${trad.oui}`;	
     document.getElementById("cgu").innerHTML = trad.cgu;
     document.getElementById("cred").innerHTML = trad.cred;
-    document.getElementById("home").innerHTML = trad.home;		
+    document.getElementById("home").innerHTML = trad.home;
+    document.getElementById("GLGC").innerHTML = trad["GLGC"];
+    document.getElementById("GLGL2").innerHTML = trad["GLGL2"];
+    document.getElementById("GCGL2").innerHTML = trad["GCGL2"];
+    document.getElementById("GLGN").innerHTML = trad["GLGN"];
+    document.getElementById("GCGN").innerHTML = trad["GCGN"];		
         
     window.traductionsActuelles = trad; // Stocke les traductions actuelles dans une variable globale
     localStorage.setItem('userLanguage', langue);
@@ -99,22 +85,14 @@ function appliquerLangue(langue) {
 function initialiserLangue() {
     const langue = localStorage.getItem("langue") || "en";
     window.langueActuelle = langue;
-    document.getElementById("langue-select").value = langue;
     appliquerLangue(langue);
 };
-
-document.getElementById("langue-select").addEventListener("click", function() {
-    const select = document.getElementById("langue-select");
-    const langue = select.value;
-    localStorage.setItem("langue", langue);
-    appliquerLangue(langue);
-});
 
 function copierResultat(textareaId) {
     const textarea = document.getElementById(textareaId);
     textarea.select();
     navigator.clipboard.writeText(textarea.value).catch(err => {
-            console.error("Erreur lors de la copie:", err);
+        console.error("Erreur lors de la copie:", err);
     });
 };
 
@@ -135,17 +113,12 @@ async function convertirCode() {
         return;
         }
     // Récupère tous les champs texte et textarea et token
-    const textInputs = document.querySelectorAll('input[type="text"], textarea');
     const choiceInputs = document.querySelectorAll('input[type="choiceInputs"], select');
     const checkboxes = document.querySelectorAll('input[type="checkbox"]');
     const csrfToken = document.querySelector('meta[name="csrf-token"]').content;
     
     const data = {};
     const errors = [];
-
-    textInputs.forEach(input => {
-        data[input.name] = input.value.trim() || "";
-    });
 
     choiceInputs.forEach(input => {
         data[input.name] = input.value.trim() || "";
@@ -207,14 +180,43 @@ async function convertirCode() {
     };
 };
 
-document.getElementById("retour").addEventListener("click", function() {
-    window.location.href = '/';
-});
-document.getElementById("form").addEventListener("click", function() {
-    window.location.href = '/captcha';
-});
+async function download() {
+    
+    const codeGN = document.getElementById("resultat1Textarea").value;
+    const csrfToken = document.querySelector('meta[name="csrf-token"]').content;
+
+    console.log("Données envoyées :", { codeGN: codeGN });
+    fetch('GL_GN/download', {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "X-CSRFToken": csrfToken},
+        body: JSON.stringify({ codeGN: codeGN })
+    }).then(response => {
+        if (!response.ok) throw new Error("Erreur serveur");
+
+        const disposition = response.headers.get("Content-Disposition");
+        let nomFichier = "codeOC_GN.txt"; 
+        if (disposition && disposition.includes("filename=")) {
+            nomFichier = disposition.split("filename=")[1].replace(/"/g, "").trim();
+        }
+        return response.blob().then(blob => ({ blob, nomFichier }));
+    }).then(({ blob, nomFichier })=> {
+        // Créer un lien temporaire pour déclencher le téléchargement
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = nomFichier;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);        // nettoyage
+    }).catch(err => console.error(err));
+};
+
 document.getElementById("button1").addEventListener("click", function() {
     convertirCode();
+});
+document.getElementById("download").addEventListener("click", function() {
+    download();
 });
 document.getElementById("button2").addEventListener("click", function() {
     copierResultat('resultat1Textarea');
@@ -222,3 +224,5 @@ document.getElementById("button2").addEventListener("click", function() {
 document.getElementById("button3").addEventListener("click", function() {
     copierResultat('resultat2Textarea');
 });
+
+document.getElementById("langue-select").style.display = 'none';
