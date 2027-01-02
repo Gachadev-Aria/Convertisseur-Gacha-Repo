@@ -338,11 +338,6 @@ def sitemap():
 def robots():
     return render_template("robots.txt")
 
-@main_bp.route("/.well-known/discord")
-def discord():
-    return render_template(".well-known/discord.txt")
-
-
 # Routes de téléchargement
 @main_bp.route('/download', methods=["POST"])
 def telecharger_fichier():
