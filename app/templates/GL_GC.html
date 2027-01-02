@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+	<meta name="csrf-token" content="{{ csrf_token() }}" />
+	<meta name="color-scheme" content="light">
+    <title id="html">Convertisseur de codes Gacha Life à Gacha Club/Plus</title>
+	<link rel="stylesheet" href="{{ url_for('static', filename='css/GL_GC.css') }}">
+	
+	{% include "elements/favicon.html" %}
+  </head>
+
+  <body>
+
+	{% include "elements/header.html" %}
+
+	<main>
+		<fieldset class="conteneur-haut">
+			<legend><h3 id="formulaire">Cractéristiques de ton OC:</h3></legend>
+			<form id="formOptions" class="form-horizontal">
+				<div class="barform">
+					<div class="question-container">
+						<label for="preset" id="qpreset">Yeux prédéfinis (Preset):</label>
+						<select type="choiceInputs" id="preset" name="preset" >
+							<option value="0">0</option>
+							<option value="1">1</option>
+							<option value="2">2</option>
+							<option value="3">3</option>
+							<option value="4">4</option>
+							<option value="5">5</option>
+							<option value="6">6</option>
+							<option value="7">7</option>
+							<option value="8">8</option>
+							<option value="9">9</option>
+							<option value="10">10</option>
+						</select>
+					</div>	
+
+					<div class="question-container">
+						<label for="chin" id="qchin">Menton:</label>
+						<select type="choiceInputs" id="chin" name="chin" >
+							<option value="1">1</option>
+							<option value="2">2</option>
+							<option value="3">3</option>
+							<option value="4">4</option>
+							<option value="5">5</option>
+						</select>
+					</div>	
+					<div class="question-container">
+						<label for="head" id="qhead">Taille de la tête (Head):</label>
+						<select type="choiceInputs" id="head" name="headsize" >
+							<option value="1">1</option>
+							<option value="2">2</option>
+							<option value="3">3</option>
+							<option value="4">4</option>
+							<option value="5">5</option>
+							<option value="6">6</option>
+							<option value="7"></option>
+						</select>
+					</div>
+				</div>
+
+				<div class="barform">
+					<div class="question-container">
+						<label for="shadow" id="qshadow">Ton OC a-t-il une ombre ?</label>
+						<label id="shadow">
+							<input type="checkbox" name="shadow" value="oui" checked>Oui
+						</label>
+					</div>								
+					<div class="question-container">
+						<label for="hair" id="qhair">Ton OC a-t-il une 2nde couleur de cheveux (fade) ?</label>
+						<label id="hair">
+							<input type="checkbox" name="hair" value="oui">Oui
+						</label>
+					</div>		
+					<div class="question-container">
+						<label id="qhighlight">Ton personnage a-t-il un reflet dans ses yeux ?</label>
+						<label id="highlight">
+							<input type="checkbox" name="highlight" value="oui">Oui
+						</label>
+					</div>						
+					<div class="question-container">
+						<label for="view" id="qview">Ton personnage regarde-t-il du côté droit ?</label>
+						<label id="view">
+							<input type="checkbox" name="view" value="oui">Oui
+						</label>
+					</div>
+				</div>
+				
+			</form>
+		</fieldset>
+
+		<div class="conteneur-parent">
+			<div class="conteneur-gauche">
+				<div class="label-button">
+					<label for="codeInput" id="CodeGL">Codes Gacha Life:</label>
+					<button id="button1">Convertir</button>
+				</div>
+				<textarea id="codeInput" rows="8" placeholder="pname = 'Picc';pgend = 1;pfron = 125;prear = 0;pback = 0;ppony = 0;..."></textarea>
+			
+				<div class="label-button">
+					<label for="resultat2Textarea" id="rapport">Rapport de conversion:</label>
+					<button id="button3">Copier</button>
+				</div>
+				<textarea id="resultat2Textarea" rows="8" readonly></textarea>
+			</div>
+			
+			<div class="conteneur-droit">
+				<div class="label-button">
+					<label for="resultat1Textarea" id="CodeGC">Code Gacha Club/Plus:</label>
+					<button id="download">Télécharger</button>
+					<button id="button2">Copier</button>
+				</div>
+				<textarea id="resultat1Textarea" rows="11" readonly></textarea>
+				<div id="probleme">
+					<label for="form" id="explications">Un souci avec la conversion ?</br>Remplis ce formulaire !</label>
+					<button id="form">Formulaire</button>
+				</div>
+			</div>
+		</div>
+
+	</main>
+
+	<script src="{{ url_for('static', filename='js/GL_GC.js') }}"></script>
+
+    {% include "elements/footer.html" %}
+	
+  </body>
+  
+</html>
