@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+	<meta name="csrf-token" content="{{ csrf_token() }}">
+	<meta name="color-scheme" content="light">
+    <title id="html">Convertisseur de code GC à GL2</title>
+	<link rel="stylesheet" href="{{ url_for('static', filename='css/GC_GL2.css') }}">
+
+	{% include "elements/favicon.html" %}
+
+  </head>
+
+  <body>
+
+	{% include "elements/header.html" %}
+	
+	<main>
+		<fieldset class="conteneur-haut">
+			<legend><h3 id="caracteristique">Caractéristiques de ton OC:</h3></legend>
+			<form id="formOptions" class="form-horizontal">
+				<div class="barform">
+					<div class="question-container">
+						<label id="qoreille" for="V1">Est-ce que ton OC a des oreilles humaines ?</label>
+						<label id="V1">
+							<input type="checkbox" name="ears" checked value="oui"> Oui
+						</label>
+					</div>
+					<div class="question-container">
+						<label id="qcustom_pose" for="custom_pose">Pour éviter de supprimer une de tes custom pose, tape un numéro de custom pose.</label>
+						<input type="number" id="custom_pose" name="custom_pose"></input>
+					</div>
+					<div class="question-container">
+						<label id="qblush" for="V2">Le blush a-t-il la priorité sur l'ombre du visage ?</label>
+						<label id="V2">
+							<input type="checkbox" name="blush" checked value="oui"> Oui
+						</label>
+					</div>
+				</div>
+			</form>
+		</fieldset>
+
+		<div class="conteneur-parent">
+			<div class="conteneur-gauche">
+				<div class="label-button">
+					<label id="CodeGC" for="codeInput">Code Gacha Club:</label>
+					<button id="button1">Convertir</button>
+				</div>
+				<textarea id="codeInput" rows="8" placeholder="Gacha DJ|Lunime|2/22|20||Gacha DJ (Girl) of Gacha Club|..."></textarea>
+
+				<div class="label-button">
+					<label id="rapport" for="resultat3Textarea">Rapport de conversion:</label>
+					<button id="button3">Copier</button>
+				</div>
+				<textarea id="resultat3Textarea" rows="8" readonly></textarea>
+			</div>
+
+			<div class="conteneur-droit">
+				<div class="label-button">
+					<label id="CodeGL2" for="resultat1Textarea">Code Gacha Life 2:</label>
+					<button id="download">Télécharger</button>
+					<button id="button2">Copier</button>
+				</div>
+				<textarea id="resultat1Textarea" rows="11" readonly></textarea>
+
+				<div class="label-button">
+					<label id="code_poseGL2" for="resultat2Textarea">Code Gacha Life 2 de la custom pose:</label>
+					<button id="button4">Copier</button>
+				</div>
+				<textarea id="resultat2Textarea" rows="3" readonly></textarea>
+			</div>
+		</div>
+
+		<div class="conteneur">
+			<label id="explications" for="form">Un souci avec la conversion ?</br>Remplis ce formulaire !</label>
+			<button id="form">Formulaire</button>
+		</div>
+	</main>
+	
+	<script src="{{ url_for('static', filename='js/GC_GL2.js') }}"></script>
+
+    {% include "elements/footer.html" %}
+
+  </body>
+  
+</html>
