@@ -1,6 +1,6 @@
 document.addEventListener('DOMContentLoaded', async function() {
     try {
-        const response = await fetch('../static/pages/credits.json');
+        const response = await fetch('../static/pages/legal/credits.json');
         if (!response.ok) {
             throw new Error(`Fichier JSON introuvable (${response.status})`);
         };
@@ -40,6 +40,7 @@ function appliquerLangue(langue) {
     const trad = window.cgu[langue] || window.cgu.en;
     window.traductionsActuelles = trad;
     document.title = trad.html;
+    document.getElementById("titre").innerHTML = trad.titre;
     document.getElementById("titre1").innerHTML = trad.titre1;
     document.getElementById("c1").innerHTML = trad.c1;
     document.getElementById("titre2").innerHTML = trad.titre2;
@@ -59,3 +60,5 @@ function initialiserLangue() {
     window.langueActuelle = langue;
     appliquerLangue(langue);
 }
+
+document.getElementById("langue-select").style.display = 'none';
